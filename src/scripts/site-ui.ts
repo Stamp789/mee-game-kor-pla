@@ -155,11 +155,18 @@ function updateScheduledUnlocks() {
     if (now >= Date.parse(el.dataset.unlockVersion!)) el.textContent = el.dataset.unlockedVersion || 'v1.0';
   });
   document.querySelectorAll<HTMLElement>('[data-unlock-footnote]').forEach(el => {
-    if (now >= Date.parse(el.dataset.unlockFootnote!)) el.textContent = 'เปิดหน้าดาวน์โหลดต้นทาง เช็กไฟล์ล่าสุดก่อนลง';
+    if (now >= Date.parse(el.dataset.unlockFootnote!)) {
+      el.textContent = el.dataset.unlockedFootnote || 'เปิดหน้าดาวน์โหลดต้นทาง เช็กไฟล์ล่าสุดก่อนลง';
+    }
   });
   document.querySelectorAll<HTMLElement>('[data-unlock-badge]').forEach(el => {
     if (now >= Date.parse(el.dataset.unlockBadge!)) {
       el.textContent = el.dataset.unlockedText || 'v1.0';
+    }
+  });
+  document.querySelectorAll<HTMLElement>('[data-unlock-source-at]').forEach(el => {
+    if (now >= Date.parse(el.dataset.unlockSourceAt!) && el.dataset.unlockSource) {
+      el.dataset.source = el.dataset.unlockSource;
     }
   });
 }

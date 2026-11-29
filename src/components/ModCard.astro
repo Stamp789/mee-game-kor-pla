@@ -9,7 +9,7 @@ const sched = getScheduledUnlock(mod);
 const isComingSoon = mod.statusText === 'เร็ว ๆ นี้';
 const isNew = !isComingSoon && Date.now() - new Date(`${mod.date}T00:00:00+07:00`).getTime() < 30 * 864e5;
 ---
-<article class:list={['game-card', 'case', { 'archive-card': archive }]} style={`--c0:${mod.colors[0]};--c1:${mod.colors[1] || mod.colors[0]}`} data-id={mod.id} data-order={index} data-search={searchTerms(mod)} data-source={mod.source} data-genres={modGenres(mod).join(' ')} data-category={mod.category} data-date={mod.date} data-title={mod.title}>
+<article class:list={['game-card', 'case', { 'archive-card': archive }]} style={`--c0:${mod.colors[0]};--c1:${mod.colors[1] || mod.colors[0]}`} data-id={mod.id} data-order={index} data-search={searchTerms(mod)} data-source={sched ? 'scheduled' : mod.source} data-unlock-source={sched ? mod.source : undefined} data-unlock-source-at={sched?.iso} data-genres={modGenres(mod).join(' ')} data-category={mod.category} data-date={mod.date} data-title={mod.title}>
   <div class="case-3d">
     <a class="case-front" href={modUrl(mod)} tabindex="-1" aria-hidden="true">
       <span class="case-band"><span>มีเกมก็แปล</span><span data-unlock-badge={sched?.iso} data-unlocked-text="แปลไทย">{sched ? sched.shortLabel : isComingSoon ? 'COMING SOON' : 'แปลไทย'}</span></span>
@@ -22,7 +22,7 @@ const isNew = !isComingSoon && Date.now() - new Date(`${mod.date}T00:00:00+07:00
   <div class="case-label">
     <h3><a href={modUrl(mod)}>{mod.title}</a></h3>
     <p class="game-thai">{mod.thaiTitle}</p>
-    <p class="case-meta"><span data-unlock-badge={sched?.iso} data-unlocked-text={version(mod.version)}>{sched ? `${version(mod.version)} · เปิดโหลด ${sched.shortLabel}` : isComingSoon ? 'Coming Soon · เร็ว ๆ นี้' : version(mod.version)}</span><span>{mod.gameBuild}</span>{archive && <span class="archive-card-date">{isComingSoon ? 'เร็ว ๆ นี้ (ยังไม่มีให้โหลด)' : <>{provider(mod.source)} · <time datetime={mod.date}>{date(mod.date)}</time></>}</span>}</p>
+    <p class="case-meta"><span data-unlock-badge={sched?.iso} data-unlocked-text={version(mod.version)}>{sched ? `${version(mod.version)} · เปิดโหลด ${sched.shortLabel}` : isComingSoon ? 'Coming Soon · เร็ว ๆ นี้' : version(mod.version)}</span><span>{mod.gameBuild}</span>{archive && <span class="archive-card-date" data-unlock-badge={sched?.iso} data-unlocked-text={`${provider(mod.source)} · ${date(mod.date)}`}>{sched ? `รอเผยช่องทาง · ${sched.shortLabel}` : isComingSoon ? 'เร็ว ๆ นี้ (ยังไม่มีให้โหลด)' : <>{provider(mod.source)} · <time datetime={mod.date}>{date(mod.date)}</time></>}</span>}</p>
   </div>
   <button class="round-button favorite-button" data-favorite={mod.id} aria-label={`จองแผ่น ${mod.title}`} aria-pressed="false" type="button"><Icon name="heart" size={15} /></button>
 </article>
