@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { modUrl, version, type Mod } from '../lib/mods';
+import { modUrl, cover, version, getScheduledUnlock, type Mod } from '../lib/mods';
 
 interface Props {
   mods: Mod[];
@@ -255,22 +255,27 @@ const finalChapters = sortedPool.map((item, idx) => {
   const isFinale = disc === targetCount;
   const shutterPct = Math.round(64 + ((idx + 1) / totalFinal) * 36);
   const timeLeftLabel = clockMarks[idx] || clockMarks[clockMarks.length - 1];
-  const badge = item.released
-    ? `✓ แผ่นที่ ${disc} · พร้อมดาวน์โหลดแล้ว (${version(item.matchedMod!.version)})`
-    : isFinale
-      ? `แผ่นที่ ${disc} · ปัจฉิมบทปิดตำนานร้าน`
-      : countdown === 2
-        ? `แผ่นรองสุดท้าย · เหลืออีก 2 แผ่น`
-        : `นับถอยหลังอีก ${countdown} แผ่นสุดท้าย`;
+  const sched = getScheduledUnlock(item.matchedMod);
+  const badge = sched
+    ? `⏳ แผ่นที่ ${disc} · เปิดให้โหลด ${sched.shortLabel} (${version(item.matchedMod!.version)})`
+    : item.released
+      ? `✓ แผ่นที่ ${disc} · พร้อมดาวน์โหลดแล้ว (${version(item.matchedMod!.version)})`
+      : isFinale
+        ? `แผ่นที่ ${disc} · ปัจฉิมบทปิดตำนานร้าน`
+        : countdown === 2
+          ? `แผ่นรองสุดท้าย · เหลืออีก 2 แผ่น`
+          : `นับถอยหลังอีก ${countdown} แผ่นสุดท้าย`;
 
   return {
     ...item,
+    image: item.matchedMod ? cover(item.matchedMod) : item.image,
     disc,
     stepNo: idx + 1,
     countdown,
     isFinale,
     shutterPct,
     timeLeftLabel,
+    sched,
     badge,
     stage: `บทอำลาที่ ${idx + 1}/${totalFinal} · ${item.stageTitle}`,
     downloadHref: item.released && item.matchedMod ? modUrl(item.matchedMod) : null,
@@ -412,7 +417,7 @@ const displayShutterPct = Math.round((currentCount / targetCount) * 100);
             role="tab"
             aria-selected="false"
           >
-            <small>{item.released ? '✓ พร้อมโหลดแล้ว' : item.isFinale ? '🕯️ FINAL DISC' : `นับถอยหลัง -${String(item.countdown).padStart(2, '0')}`}</small>
+            <small data-unlock-badge={item.sched?.iso} data-unlocked-text="✓ พร้อมโหลดแล้ว">{item.sched ? `⏳ ${item.sched.shortLabel}` : item.released ? '✓ พร้อมโหลดแล้ว' : item.isFinale ? '🕯️ FINAL DISC' : `นับถอยหลัง -${String(item.countdown).padStart(2, '0')}`}</small>
             <strong>แผ่นที่ {item.disc}</strong>
           </button>
         ))}
@@ -428,8 +433,8 @@ const displayShutterPct = Math.round((currentCount / targetCount) * 100);
         >
           <div class="farewell-disc-badge" aria-hidden="true">
             <span class="disc-no">แผ่นที่ <b>{item.disc}</b></span>
-            <span class="disc-count">
-              {item.released ? '✓ พร้อมโหลด' : item.isFinale ? '🕯️ แผ่นสุดท้าย' : `เหลืออีก ${item.countdown} แผ่น`}
+            <span class="disc-count" data-unlock-badge={item.sched?.iso} data-unlocked-text="✓ พร้อมโหลด">
+              {item.sched ? `⏳ ${item.sched.shortLabel}` : item.released ? '✓ พร้อมโหลด' : item.isFinale ? '🕯️ แผ่นสุดท้าย' : `เหลืออีก ${item.countdown} แผ่น`}
             </span>
             <span class="disc-clock">{item.timeLeftLabel.split(' · ')[0]}</span>
           </div>
@@ -444,7 +449,7 @@ const displayShutterPct = Math.round((currentCount / targetCount) * 100);
                 loading="lazy"
                 referrerpolicy="no-referrer"
               />
-              <span class:list={['farewell-status-ribbon', { 'is-ready': item.released }]}>{item.badge}</span>
+              <span class:list={['farewell-status-ribbon', { 'is-ready': item.released && !item.sched }]} data-unlock-badge={item.sched?.iso} data-unlocked-text={`✓ แผ่นที่ ${item.disc} · พร้อมดาวน์โหลดแล้ว (${item.matchedMod ? version(item.matchedMod.version) : 'v1.0'})`}>{item.badge}</span>
             </div>
             <div class="farewell-tags">
               {item.tags.map(tag => <span>{tag}</span>)}
@@ -474,8 +479,8 @@ const displayShutterPct = Math.round((currentCount / targetCount) * 100);
 
             <div class="farewell-card-actions">
               {item.downloadHref ? (
-                <a href={item.downloadHref} class="bb-cta">
-                  รับแผ่นที่ {item.disc} · ดาวน์โหลดม็อดแปลไทย <Icon name="right" size={17} />
+                <a href={item.downloadHref} class="bb-cta" data-unlock-badge={item.sched?.iso} data-unlocked-text={`รับแผ่นที่ ${item.disc} · ดาวน์โหลดม็อดแปลไทย →`}>
+                  {item.sched ? `ดูหน้าเกมแผ่นที่ ${item.disc} (เปิดโหลด ${item.sched.shortLabel})` : `รับแผ่นที่ ${item.disc} · ดาวน์โหลดม็อดแปลไทย`} <Icon name="right" size={17} />
                 </a>
               ) : (
                 <span class="farewell-coming-chip">

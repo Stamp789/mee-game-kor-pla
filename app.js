@@ -1,5 +1,65 @@
 const mods = [
   {
+    "id": "langrisser-i-and-ii",
+    "title": "Langrisser I & II",
+    "thaiTitle": "แลงกริสเซอร์ I & II",
+    "code": "LG-046",
+    "version": "1.0",
+    "gameBuild": "Steam · PC",
+    "platform": "pc",
+    "source": "nexus",
+    "store": "https://store.steampowered.com/app/1060220/Langrisser_I__II/",
+    "purchaseLinks": [
+      {
+        "label": "ซื้อบน Steam",
+        "href": "https://store.steampowered.com/app/1060220/Langrisser_I__II/"
+      },
+      {
+        "label": "เปรียบเทียบราคาจากร้านทางการ",
+        "href": "https://isthereanydeal.com/search/?q=Langrisser%20I%20%26%20II"
+      }
+    ],
+    "statusText": "พร้อมโหลด",
+    "date": "2026-11-30",
+    "popularity": 100,
+    "size": "ดูที่ Nexus Mods",
+    "translator": "มีเกมก็แปล By.Stamp Nattakit",
+    "category": "action",
+    "tags": [
+      "Tactical RPG",
+      "Strategy",
+      "JRPG",
+      "แปลครบ"
+    ],
+    "colors": [
+      "#191c38",
+      "#eab308"
+    ],
+    "cover": "assets/cover-langrisser-i-and-ii.png",
+    "gallery": [
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1060220/ss_fc4fd20f7b1f66aef71c5b6cdebf64e2293f3b4e.600x338.jpg?t=1732585229",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1060220/ss_cdcc70f53f0ab8a649a935f3713455218970afdb.600x338.jpg?t=1732585229",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1060220/ss_9c3b74199c45e608e3c0207182497f336df8abc5.600x338.jpg?t=1732585229"
+    ],
+    "trailerTitle": "Langrisser I & II — Official Steam Trailer",
+    "description": "ม็อดภาษาไทยสำหรับ Langrisser I & II มหากาพย์เกมวางแผนกลยุทธ์สงคราม Tactical SRPG ระดับตำนานฉบับรีเมก HD ครบทั้ง 2 ภาคในชุดเดียว สัมผัสศึกชิงดาบศักดิ์สิทธิ์ Langrisser และดาบมาร Alhazard ตั้งแต่การกอบกู้อาณาจักรของเจ้าชาย Ledin ในภาคที่ 1 สู่ชะตากรรมหลายเส้นทางของ Elwin ในภาคที่ 2 ที่ทุกการตัดสินใจเปลี่ยนฝั่งพันธมิตรและฉากจบได้อย่างอิสระ แปลไทยจัดเต็มครบทั้ง Langrisser I และ Langrisser II เนื้อเรื่องหลักทุกเส้นทาง ตัวเลือกแตกแขนงชะตากรรม บทสนทนา ระบบเปลี่ยนคลาส ผังสายอาชีพ ทหารรับจ้าง เวทมนตร์ สกิล ไอเทม เมนู และ UI ทั้งหมด 100% พร้อมฟอนต์ไทยคมชัดสวยงาม (แผ่นที่ 46 แห่งโปรเจกต์ส่งท้าย 54 เกม · เปิดให้โหลด 1 ธ.ค. เวลา 21:00 น.)",
+    "changelog": [
+      "เผยแพร่ม็อดภาษาไทยเวอร์ชัน 1.0 สำหรับ Steam บน Nexus Mods (แผ่นที่ 46 แห่งโปรเจกต์ส่งท้าย 54 เกม · เปิดให้ดาวน์โหลดวันที่ 1 ธันวาคม เวลา 21:00 น.)",
+      "แปลเนื้อเรื่องหลักครบทั้งภาค Langrisser I และ Langrisser II รวมถึงเส้นทางเนื้อเรื่องแยกทุกสายและฉากจบทั้งหมด",
+      "แปลระบบเปลี่ยนคลาส ผังสายอาชีพ ทหารรับจ้าง สกิล เวทมนตร์ อุปกรณ์ ไอเทม เมนู และ UI ครบ 100%"
+    ],
+    "install": [
+      "ดาวน์โหลดม็อดจากแท็บ Files บน Nexus Mods (เปิดให้ดาวน์โหลดวันที่ 1 ธันวาคม เวลา 21:00 น.) และแตกไฟล์ .zip",
+      "นำไฟล์หรือโฟลเดอร์ภาษาไทยไปวางทับในโฟลเดอร์ตัวเกมหลัก (Steam: คลิกขวาที่ชื่อเกม > จัดการ > เปิดดูไฟล์ในเครื่อง)",
+      "เปิดเกม Langrisser I & II ผ่าน Steam แล้วบัญชาการศึกดาบศักดิ์สิทธิ์เป็นภาษาไทยได้ทันที"
+    ],
+    "sha": "ตรวจสอบรายละเอียดไฟล์บน Nexus Mods",
+    "nexus": "https://www.nexusmods.com/mods/1?game_id=11301&tab=files",
+    "drive": "",
+    "mediafire": "",
+    "post": "https://www.nexusmods.com/mods/1?game_id=11301&published=1"
+  },
+  {
     "id": "disgaea-2-pc",
     "title": "Disgaea 2 PC",
     "thaiTitle": "ดิสไกอา 2 พีซี",
