@@ -1,30 +1,46 @@
 ---
 import Icon from './Icon.astro';
+import { modUrl, version, type Mod } from '../lib/mods';
 
 interface Props {
-  currentCount: number;
+  mods: Mod[];
 }
 
-const { currentCount = 44 } = Astro.props;
-const targetCount = 51;
-const remainingCount = Math.max(0, targetCount - currentCount);
+const { mods = [] } = Astro.props;
+const targetCount = 54;
+const startDisc = 45;
 
-const finalChapters = [
+interface RawChapter {
+  steamAppId: string;
+  plannedOrder: number;
+  pinFinale?: boolean;
+  title: string;
+  thaiTitle: string;
+  stageTitle: string;
+  chapterTitle: string;
+  story: string;
+  quote: string;
+  secretLetter: string;
+  tags: string[];
+  store: string;
+  image: string;
+  c0: string;
+  c1: string;
+}
+
+const rawPool: RawChapter[] = [
   {
-    disc: 45,
-    countdown: 7,
-    shutterPct: 88,
-    timeLeftLabel: '21:00 น. · เริ่มเก็บป้ายหน้าร้าน',
-    badge: 'นับถอยหลังอีก 7 แผ่นสุดท้าย',
-    stage: 'บทอำลาที่ 1/7 · เสียงหัวเราะสุดท้ายก่อนคืนอำลา',
+    steamAppId: '495280',
+    plannedOrder: 1,
     title: 'Disgaea 2 PC',
     thaiTitle: 'ดิสไกอา 2 พีซี',
+    stageTitle: 'เสียงหัวเราะและพันธสัญญาในโลกปีศาจ',
     chapterTitle: '“ต่อให้คำสาปของการจากลาจะใกล้เข้ามา... เราก็จะรักษาคำสัญญาจนวินาทีสุดท้าย”',
     story:
-      'เมื่อเข็มนาฬิกาของร้านเริ่มนับถอยหลังเข้าสู่ 7 แผ่นสุดท้าย... แผ่นที่ 45 คือเรื่องราวของ Adell ชายหนุ่มเพียงคนเดียวที่ไม่ยอมก้มหัวให้คำสาปในโลกปีศาจ Veldime เขาออกเดินทางด้วย “คำสัญญาของลูกผู้ชาย” แม้ทุกคนจะบอกว่าไม่มีทางเป็นไปได้ เหมือนกับวันที่ร้านเล็ก ๆ แห่งนี้สัญญาว่าจะแปลเกมยาก ๆ ให้คนไทยได้เล่น ก่อนที่ไฟร้านจะค่อย ๆ หรี่ลง เราขอเปิดฉากบทอำลาด้วยรอยยิ้มและเสียงหัวเราะเป็นครั้งสุดท้าย เพื่อให้คุณจำได้ว่าครั้งหนึ่งร้านนี้เคยบ้าบิ่นแค่ไหน',
+      'เปิดฉากการนับถอยหลังสู่บทส่งท้ายของร้าน ด้วยเรื่องราวของ Adell ชายหนุ่มเพียงคนเดียวที่ไม่ยอมก้มหัวให้คำสาปในโลกปีศาจ Veldime เขาออกเดินทางด้วย “คำสัญญาของลูกผู้ชาย” แม้ทุกคนจะบอกว่าไม่มีทางเป็นไปได้ เหมือนกับวันที่ร้านเล็ก ๆ แห่งนี้สัญญาว่าจะแปลเกมยาก ๆ ให้คนไทยได้เล่น ก่อนที่ไฟร้านจะค่อย ๆ หรี่ลง เราขอเปิดบทอำลาด้วยรอยยิ้มและเสียงหัวเราะ เพื่อให้คุณจำได้ว่าครั้งหนึ่งร้านนี้เคยบ้าบิ่นแค่ไหน',
     quote: '“สัญญาแล้วว่าจะอยู่ด้วยกันจนจบ... ต่อให้ต้องฝ่าด่านอีกกี่พันบรรทัดก็ตาม”',
     secretLetter:
-      'ถึงลูกค้าที่หยิบแผ่นที่ 45... ตอนที่เริ่มแปล Disgaea 2 ผมนั่งมองชั้นวางแผ่นในร้านแล้วใจหายนิด ๆ เพราะรู้ว่านี่คือจุดเริ่มต้นของ “7 แผ่นสุดท้าย” แล้วจริง ๆ อยากให้แผ่นนี้เป็นเสียงหัวเราะที่ดังที่สุดในร้าน ก่อนที่บทต่อ ๆ ไปจะพาเราเข้าสู่ช่วงเวลาแห่งการบอกลาอย่างแท้จริงครับ',
+      'ถึงลูกค้าที่หยิบแผ่น Disgaea 2 PC... ตอนที่ทำแผ่นนี้เสร็จ ผมนั่งมองชั้นวางแผ่นในร้านแล้วใจหายนิด ๆ เพราะรู้ว่านี่คือก้าวแรกของขบวนส่งท้ายก่อนปิดร้านแล้วจริง ๆ อยากให้แผ่นนี้เป็นเสียงหัวเราะที่ดังที่สุดในร้าน ก่อนที่บทต่อ ๆ ไปจะพาเราเข้าสู่ช่วงเวลาแห่งการบอกลาอย่างแท้จริงครับ',
     tags: ['Tactical RPG', 'พันธสัญญา', 'Nippon Ichi'],
     store: 'https://store.steampowered.com/app/495280/Disgaea_2_PC/',
     image: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/495280/header.jpg?t=1732584321',
@@ -32,20 +48,17 @@ const finalChapters = [
     c1: '#be123c',
   },
   {
-    disc: 46,
-    countdown: 6,
-    shutterPct: 90,
-    timeLeftLabel: '21:30 น. · ฝนเริ่มโปรยปรายนอกกระจกร้าน',
-    badge: 'นับถอยหลังอีก 6 แผ่นสุดท้าย',
-    stage: 'บทอำลาที่ 2/7 · คำถามถึงวันเวลาที่กำลังจะผ่านไป',
+    steamAppId: '658620',
+    plannedOrder: 2,
     title: 'Wonderful Everyday Down the Rabbit-Hole',
     thaiTitle: 'วันเดอร์ฟูล เอฟวรีเดย์: โพรงกระต่ายสู่ฟากฟ้าและโลกใบเดิม',
+    stageTitle: 'คำถามถึงวันเวลาที่กำลังจะผ่านไป',
     chapterTitle: '“เมื่อร้านนี้ปิดลง... โลกใบเดิมของคุณจะยังงดงามเหมือนวันที่เราอ่านเรื่องราวด้วยกันไหม?”',
     story:
-      'เหลืออีกเพียง 6 แผ่นก่อนปิดร้าน... นิยายภาพปรัชญาและจิตวิทยาที่พาเราดำดิ่งลงสู่โพรงกระต่ายแห่งตัวตนและความทรงจำ เพื่อถามคำถามที่เรียบง่ายแต่กรีดลึกถึงหัวใจว่า “การใช้ชีวิตอย่างมีความสุขคืออะไร?” ตลอดเวลาที่เปิดร้านมีเกมก็แปล ความสุขของเจ้าของร้านคือการได้เห็นคนเล่นเข้าใจทุกประโยคที่ตัวละครพูด แม้ในวันที่ร้านต้องปิดตัวลงและกลายเป็นเพียงอดีต ขอให้ทุกวันที่คุณตื่นขึ้นมาเล่นเกม ยังคงเป็น “วันธรรมดาที่แสนอัศจรรย์” เสมอ',
+      'นิยายภาพปรัชญาและจิตวิทยาที่พาเราดำดิ่งลงสู่โพรงกระต่ายแห่งตัวตนและความทรงจำ เพื่อถามคำถามที่เรียบง่ายแต่กรีดลึกถึงหัวใจว่า “การใช้ชีวิตอย่างมีความสุขคืออะไร?” ตลอดเวลาที่เปิดร้านมีเกมก็แปล ความสุขของเจ้าของร้านคือการได้เห็นคนเล่นเข้าใจทุกประโยคที่ตัวละครพูด แม้ในวันที่ร้านต้องปิดตัวลงและกลายเป็นเพียงอดีต ขอให้ทุกวันที่คุณตื่นขึ้นมาเล่นเกม ยังคงเป็น “วันธรรมดาที่แสนอัศจรรย์” เสมอ',
     quote: '“จงใช้ชีวิตอย่างมีความสุขเถิด... แม้ในวันที่ไม่มีไฟนีออนของร้านนี้ส่องสว่างแล้วก็ตาม”',
     secretLetter:
-      'ถึงลูกค้าที่หยิบแผ่นที่ 46... เกมนี้มีประโยคหนึ่งที่ผมแปลไปน้ำตาซึมไป คือเรื่องของ “ขีดจำกัดของภาษาคือขีดจำกัดของโลกของเรา” ขอบคุณที่ให้โอกาสภาษาไทยของร้านเล็ก ๆ แห่งนี้ ได้ขยายโลกของคุณให้กว้างขึ้นอีกนิดนะครับ',
+      'ถึงลูกค้าที่เปิดกล่องเกมนี้... มีประโยคหนึ่งที่ผมแปลไปน้ำตาซึมไป คือเรื่องของ “ขีดจำกัดของภาษาคือขีดจำกัดของโลกของเรา” ขอบคุณที่ให้โอกาสภาษาไทยของร้านเล็ก ๆ แห่งนี้ ได้ขยายโลกของคุณให้กว้างขึ้นอีกนิดนะครับ',
     tags: ['Visual Novel', 'ปรัชญาชีวิต', 'ความทรงจำสีจาง'],
     store: 'https://store.steampowered.com/app/658620/Wonderful_Everyday_Down_the_RabbitHole/',
     image: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/658620/header.jpg?t=1790569056',
@@ -53,20 +66,17 @@ const finalChapters = [
     c1: '#3b82f6',
   },
   {
-    disc: 47,
-    countdown: 5,
-    shutterPct: 92,
-    timeLeftLabel: '22:00 น. · ปิดไฟตู้โชว์ฝั่งซ้าย',
-    badge: 'นับถอยหลังอีก 5 แผ่นสุดท้าย',
-    stage: 'บทอำลาที่ 3/7 · ขบวนรถไฟสายสุดท้ายที่ไม่ยอมจอดกลางทาง',
+    steamAppId: '1357860',
+    plannedOrder: 3,
     title: 'Fuga: Melodies of Steel',
     thaiTitle: 'ฟูกะ: ท่วงทำนองแห่งเหล็กกล้า',
+    stageTitle: 'ขบวนรถไฟสายสุดท้ายที่ไม่ยอมจอดกลางทาง',
     chapterTitle: '“ทุกการเดินทางไปข้างหน้า... ต้องแลกมาด้วยบางสิ่งที่เราไม่อาจหวนคืน”',
     story:
-      'เข้าสู่แผ่นที่ 47 เมื่อกลุ่มเด็กตัวเล็ก ๆ ต้องก้าวขึ้นรถถังยักษ์โบราณ Taranis ฝ่าเปลวเพลิงสงครามที่บีบคั้นหัวใจ ทุกก้าวที่ล้อเหล็กหมุนไปข้างหน้าแลกมาด้วยการสูญเสียและหยาดน้ำตา... ไม่ต่างจากความรู้สึกของคนทำม็อดในโค้งสุดท้าย ที่รู้ดีว่ายิ่งแปลเสร็จไปทีละเกม เวลาของร้านก็ยิ่งเหลือน้อยลงทุกที แต่ท่วงทำนองแห่งเหล็กกล้าแผ่นนี้จะยังคงบรรเลงต่อไป เพื่อส่งผู้โดยสารทุกคนให้ถึงสถานีปลายทางอย่างสมบูรณ์ที่สุด',
-    quote: '“แม้รู้ว่าปลายทางคือการร่ำลา... แต่ขบวนรถไฟสายนี้จะไม่หยุดวิ่งจนกว่าจะถึงสถานีที่ 51”',
+      'เมื่อกลุ่มเด็กตัวเล็ก ๆ ต้องก้าวขึ้นรถถังยักษ์โบราณ Taranis ฝ่าเปลวเพลิงสงครามที่บีบคั้นหัวใจ ทุกก้าวที่ล้อเหล็กหมุนไปข้างหน้าแลกมาด้วยการสูญเสียและหยาดน้ำตา... ไม่ต่างจากความรู้สึกของคนทำม็อดในโค้งสุดท้าย ที่รู้ดีว่ายิ่งแปลเสร็จไปทีละเกม เวลาของร้านก็ยิ่งเหลือน้อยลงทุกที แต่ท่วงทำนองแห่งเหล็กกล้าแผ่นนี้จะยังคงบรรเลงต่อไป เพื่อส่งผู้โดยสารทุกคนให้ถึงสถานีปลายทางอย่างสมบูรณ์ที่สุด',
+    quote: '“แม้รู้ว่าปลายทางคือการร่ำลา... แต่ขบวนรถไฟสายนี้จะไม่หยุดวิ่งจนกว่าจะถึงสถานีที่ 54”',
     secretLetter:
-      'ถึงลูกค้าที่หยิบแผ่นที่ 47... ยิ่งแปลแผ่นนี้เสร็จ ประตูเหล็กร้านก็เหมือนเลื่อนลงมาเกือบครึ่งบานแล้ว หลายคืนที่เหนื่อยจนอยากพัก แต่พอนึกถึงคนที่ยังรออ่านซับไทยของร้านอยู่ ก็เหมือนได้ยินเสียงเพลงของเด็ก ๆ ในเกมนี้คอยปลุกให้ไปต่อจนจบครับ',
+      'ถึงลูกค้าที่หยิบแผ่น Fuga... ยิ่งแปลเสร็จไปทีละเกม ประตูเหล็กร้านก็ยิ่งเลื่อนต่ำลงเรื่อย ๆ หลายคืนที่เหนื่อยจนอยากพัก แต่พอนึกถึงคนที่ยังรออ่านซับไทยของร้านอยู่ ก็เหมือนได้ยินเสียงเพลงของเด็ก ๆ ในเกมนี้คอยปลุกให้ไปต่อจนจบครับ',
     tags: ['Tactical RPG', 'ดราม่าบีบหัวใจ', 'ท่วงทำนองอำลา'],
     store: 'https://store.steampowered.com/app/1357860/Fuga_Melodies_of_Steel/',
     image: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1357860/header.jpg?t=1795047038',
@@ -74,20 +84,17 @@ const finalChapters = [
     c1: '#d97706',
   },
   {
-    disc: 48,
-    countdown: 4,
-    shutterPct: 94,
-    timeLeftLabel: '22:30 น. · เช็ดฝุ่นบนชั้นวางไม้เป็นครั้งสุดท้าย',
-    badge: 'นับถอยหลังอีก 4 แผ่นสุดท้าย',
-    stage: 'บทอำลาที่ 4/7 · คำสัญญาแด่เรื่องราวที่เคยถูกทอดทิ้ง',
+    steamAppId: '470310',
+    plannedOrder: 4,
     title: 'TROUBLESHOOTER: Abandoned Children',
     thaiTitle: 'ทรับเบิลชูตเตอร์: เหล่าเด็กผู้ถูกทอดทิ้ง',
+    stageTitle: 'คำสัญญาแด่เรื่องราวที่เคยถูกทอดทิ้ง',
     chapterTitle: '“ก่อนที่ร้านจะกลายเป็นความทรงจำ... เราจะไม่ทิ้งใครไว้ข้างหลังเพียงลำพัง”',
     story:
-      'เหลืออีก 4 แผ่นสุดท้าย... ท่ามกลางมหานคร Valhalla อันหนาวเหน็บที่ผู้คนต่างแบกรับบาดแผลและการถูกทอดทิ้ง เกมวางแผนกลยุทธ์ที่มีบทสนทนามหาศาลและปมชีวิตที่ลึกซึ้งราวกับนิยายเล่มใหญ่ หลายคนเคยถอดใจเพราะกำแพงภาษาที่สูงชัน แต่ก่อนที่ร้านมีเกมก็แปลจะปิดประตูลงอย่างถาวร เราขอทุ่มแรงกายที่เหลือทลายกำแพงนั้นลง เพื่อให้เรื่องราวของ “เด็กผู้ถูกทอดทิ้ง” ได้มีบ้านภาษาไทยที่อบอุ่นคอยโอบกอดพวกเขาไว้ตลอดกาล',
+      'ท่ามกลางมหานคร Valhalla อันหนาวเหน็บที่ผู้คนต่างแบกรับบาดแผลและการถูกทอดทิ้ง เกมวางแผนกลยุทธ์ที่มีบทสนทนามหาศาลและปมชีวิตที่ลึกซึ้งราวกับนิยายเล่มใหญ่ หลายคนเคยถอดใจเพราะกำแพงภาษาที่สูงชัน แต่ก่อนที่ร้านมีเกมก็แปลจะปิดประตูลงอย่างถาวร เราขอทุ่มแรงกายที่เหลือทลายกำแพงนั้นลง เพื่อให้เรื่องราวของ “เด็กผู้ถูกทอดทิ้ง” ได้มีบ้านภาษาไทยที่อบอุ่นคอยโอบกอดพวกเขาไว้ตลอดกาล',
     quote: '“ร้านอาจกำลังจะปิดตัวลง... แต่เราจะไม่ปล่อยให้เรื่องราวดี ๆ ต้องอยู่อย่างโดดเดี่ยว”',
     secretLetter:
-      'ถึงลูกค้าที่หยิบแผ่นที่ 48... ตัวอักษรของเกมนี้มหาศาลมากครับ เป็นหนึ่งในงานที่หนักที่สุดก่อนปิดร้าน แต่ผมไม่อยากให้เกมดีขนาดนี้ถูกลืมเลือนไปโดยไม่มีภาษาไทย ถือเป็นของขวัญชิ้นใหญ่จากหยาดเหงื่อของร้านเลยครับ',
+      'ถึงลูกค้าที่หยิบแผ่น TROUBLESHOOTER... ตัวอักษรของเกมนี้มหาศาลมากครับ เป็นหนึ่งในงานที่หนักที่สุดก่อนปิดร้าน แต่ผมไม่อยากให้เกมดีขนาดนี้ถูกลืมเลือนไปโดยไม่มีภาษาไทย ถือเป็นของขวัญชิ้นใหญ่จากหยาดเหงื่อของร้านเลยครับ',
     tags: ['Tactical Turn-Based', 'บาดแผลและสายใย', 'มหากาพย์ชีวิต'],
     store: 'https://store.steampowered.com/app/470310/TROUBLESHOOTER_Abandoned_Children/',
     image: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/470310/header.jpg?t=1747107944',
@@ -95,20 +102,17 @@ const finalChapters = [
     c1: '#7c3aed',
   },
   {
-    disc: 49,
-    countdown: 3,
-    shutterPct: 96,
-    timeLeftLabel: '23:00 น. · เหลือเพียงแสงไฟสลัวหน้าเคาน์เตอร์',
-    badge: 'นับถอยหลังอีก 3 แผ่นสุดท้าย',
-    stage: 'บทอำลาที่ 5/7 · ภาพจำวัยเยาว์หน้าจอทีวีตู้ปลาที่กำลังจะเลือนหาย',
+    steamAppId: '330390',
+    plannedOrder: 5,
     title: 'GRANDIA II HD Remaster',
     thaiTitle: 'แกรนเดีย II เอชดี รีมาสเตอร์',
+    stageTitle: 'ภาพจำวัยเยาว์หน้าจอทีวีตู้ปลาที่กำลังจะเลือนหาย',
     chapterTitle: '“คิดถึงวันวาน... วันที่เราเคยนั่งเปิดดิกชันนารีแปลเกมทีละคำด้วยแววตาเป็นประกาย”',
     story:
-      'เหลือเพียง 3 แผ่นสุดท้ายก่อนปิดม่าน... แผ่นที่ 49 พาเราย้อนเวลากลับไปสู่ยุคทองของ JRPG กับการเดินทางของ Ryudo, Elena และ Millennia กลิ่นอายของการผจญภัยครั้งเก่าทำให้นึกถึงภาพเด็กคนหนึ่งที่เคยนั่งหน้าทีวีในร้านเกมหน้าปากซอย เปิดพจนานุกรมเล่มหนาแปลคำศัพท์ภาษาอังกฤษทีละคำด้วยความฝันว่า “ถ้าเกมนี้มีภาษาไทยก็คงดี” วันนี้เด็กคนนั้นได้ทำตามความฝันจนครบแล้ว... และถึงเวลาต้องโบกมือลาความฝันนั้นอย่างอ่อนโยน',
+      'พาเราย้อนเวลากลับไปสู่ยุคทองของ JRPG กับการเดินทางของ Ryudo, Elena และ Millennia กลิ่นอายของการผจญภัยครั้งเก่าทำให้นึกถึงภาพเด็กคนหนึ่งที่เคยนั่งหน้าทีวีในร้านเกมหน้าปากซอย เปิดพจนานุกรมเล่มหนาแปลคำศัพท์ภาษาอังกฤษทีละคำด้วยความฝันว่า “ถ้าเกมนี้มีภาษาไทยก็คงดี” วันนี้เด็กคนนั้นได้ทำตามความฝันจนครบแล้ว... และถึงเวลาต้องโบกมือลาความฝันนั้นอย่างอ่อนโยน',
     quote: '“แด่เด็กน้อยหน้าจอทีวีในวันวาน... วันนี้ความฝันของนายกลายเป็นจริงครบทุกบรรทัดแล้วนะ”',
     secretLetter:
-      'ถึงลูกค้าที่หยิบแผ่นที่ 49... การแปล GRANDIA II ในช่วงท้ายของร้าน เหมือนการได้กลับไปกอดตัวเองในวัยเด็กเป็นครั้งสุดท้าย ก่อนจะวางมือและเก็บกล่องแผ่นเกมเข้าตู้ ขอบคุณที่เติบโตมาด้วยกันกับเกมยุคทองเหล่านี้นะครับ',
+      'ถึงลูกค้าที่หยิบแผ่น GRANDIA II... การแปลเกมนี้ในช่วงท้ายของร้าน เหมือนการได้กลับไปกอดตัวเองในวัยเด็กเป็นครั้งสุดท้าย ก่อนจะวางมือและเก็บกล่องแผ่นเกมเข้าตู้ ขอบคุณที่เติบโตมาด้วยกันกับเกมยุคทองเหล่านี้นะครับ',
     tags: ['Classic JRPG', 'ความคิดถึงวัยเยาว์', 'จดหมายรักยุคทอง'],
     store: 'https://store.steampowered.com/app/330390/GRANDIA_II_HD_Remaster/',
     image: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/330390/header.jpg?t=1791225085',
@@ -116,49 +120,168 @@ const finalChapters = [
     c1: '#0284c7',
   },
   {
-    disc: 50,
-    countdown: 2,
-    shutterPct: 98,
-    timeLeftLabel: '23:45 น. · ประตูเหล็กเลื่อนลงเกือบชิดพื้น',
-    badge: 'แผ่นรองสุดท้าย · เหลืออีก 2 แผ่น',
-    stage: 'บทอำลาที่ 6/7 · เปลวเทียนแห่งความหวังก่อนความมืดมิด',
+    steamAppId: '555950',
+    plannedOrder: 6,
     title: 'Danganronpa Another Episode: Ultra Despair Girls',
     thaiTitle: 'ดันกันรอนปะ อะนาเธอร์ เอพพิโซด: อัลตร้า เดสแพร์ เกิร์ลส์',
+    stageTitle: 'เปลวเทียนแห่งความหวังท่ามกลางคืนมืดมิด',
     chapterTitle: '“ต่อให้ค่ำคืนแห่งการจากลาจะมืดมิดเพียงใด... ความหวังจะยังส่องสว่างอยู่ในมือคุณ”',
     story:
-      'แผ่นที่ 50 — แผ่นรองสุดท้ายก่อนที่ทุกอย่างจะยุติลง! ท่ามกลางเมือง Towa City ที่จมดิ่งสู่ความสิ้นหวัง Komaru Naegi และ Toko Fukawa ต้องจับมือกันก้าวผ่านความมืดมิดเพื่อรักษาความหวังชิ้นสุดท้ายเอาไว้ เมื่อเดินทางมาถึงแผ่นที่ 50 ความใจหายก็ถาโถมเข้ามาเต็มอก เพราะหลังจากแผ่นนี้ไป จะเหลือเพียง “แผ่นสุดท้ายแผ่นเดียวเท่านั้น” ขอให้เรื่องราวของการจับมือฝ่าความสิ้นหวังนี้ เป็นเครื่องเตือนใจว่าคุณไม่ได้เดินลำพัง',
-    quote: '“เหลืออีกเพียงก้าวเดียวก็จะถึงบทสุดท้าย... ช่วยจับมือร้านนี้ไว้จนถึงวินาทีปิดไฟด้วยนะ”',
+      'ท่ามกลางเมือง Towa City ที่จมดิ่งสู่ความสิ้นหวัง Komaru Naegi และ Toko Fukawa ต้องจับมือกันก้าวผ่านความมืดมิดเพื่อรักษาความหวังชิ้นสุดท้ายเอาไว้ เมื่อเดินทางมาถึงครึ่งหลังของบทอำลา ความใจหายก็ยิ่งชัดเจนขึ้นทุกขณะ ขอให้เรื่องราวของการจับมือฝ่าความสิ้นหวังนี้ เป็นเครื่องเตือนใจว่าแม้ในวันที่ร้านปิดไฟ คุณก็ไม่ได้เดินลำพัง',
+    quote: '“ยิ่งค่ำคืนมืดมิดเท่าไร แสงไฟดวงเล็ก ๆ ที่เรามอบให้กันยิ่งชัดเจนขึ้นเท่านั้น”',
     secretLetter:
-      'ถึงลูกค้าที่หยิบแผ่นที่ 50... เลข 50 ที่เคยคิดว่าเป็นเส้นชัย พอมาถึงจริง ๆ กลับรู้สึกโหวงในอกอย่างบอกไม่ถูก เหลืออีกแค่แผ่นเดียวแล้วจริง ๆ ครับ ขอบคุณที่ยังยืนอยู่หน้าร้านในคืนที่ดึกขนาดนี้',
-    tags: ['Action Adventure', 'ความหวังสุดท้าย', 'ก่อนปิดม่าน'],
+      'ถึงลูกค้าที่หยิบแผ่น Danganronpa Ultra Despair Girls... ตอนแรกนึกว่าจะจบที่ราว ๆ ห้าสิบแผ่น แต่เพราะยังมีเกมที่ผูกพันและอยากส่งมอบให้ครบจริง ๆ ร้านจึงขอต่อเวลาความทรงจำออกไปอีกนิด ขอบคุณที่ยังอยู่เป็นเพื่อนกันในคืนดึกนี้นะครับ',
+    tags: ['Action Adventure', 'ความหวังสุดท้าย', 'Danganronpa'],
     store: 'https://store.steampowered.com/app/555950/Danganronpa_Another_Episode_Ultra_Despair_Girls/',
     image: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/555950/header.jpg?t=1715701294',
     c0: '#261020',
     c1: '#db2777',
   },
   {
-    disc: 51,
-    countdown: 1,
-    shutterPct: 100,
-    timeLeftLabel: '00:00 น. · ปิดไฟนีออนหน้าร้าน "มีเกมก็แปล"',
-    badge: 'แผ่นที่ 51 · ปัจฉิมบทปิดตำนานร้าน',
-    stage: 'FINAL CURTAIN · บทที่ 7/7 — หม้อปรุงยาใบสุดท้ายในห้วงความฝัน',
+    steamAppId: '1060220',
+    plannedOrder: 7,
+    title: 'Langrisser I & II',
+    thaiTitle: 'แลงกริสเซอร์ I & II',
+    stageTitle: 'บทเพลงแห่งดาบศักดิ์สิทธิ์และทางแยกของโชคชะตา',
+    chapterTitle: '“ทุกทางเลือกมีบทสรุปของมันเอง... เช่นเดียวกับเส้นทางของร้านที่เลือกจบลงอย่างงดงาม”',
+    story:
+      'มหากาพย์เกมวางแผนกลยุทธ์สงครามระดับตำนานฉบับรีเมก 2 ภาคควบ เรื่องราวการปะทะกันระหว่างดาบศักดิ์สิทธิ์ Langrisser และดาบมาร Alhazard ที่ทุกการตัดสินใจจะแตกแขนงชะตากรรมออกไปหลายเส้นทาง เหมือนกับเส้นทางของร้านมีเกมก็แปลที่ผ่านการเลือกสรรมาตลอดหลายสิบเกม จนมาบรรจบที่โค้งสุดท้ายแห่งการอำลาอย่างสง่างาม',
+    quote: '“ไม่ว่าคุณจะเลือกเดินเส้นทางไหน ขอให้ตำนานบทนี้จารึกไว้ว่าเราเคยออกรบเคียงข้างกัน”',
+    secretLetter:
+      'ถึงลูกค้าที่หยิบแผ่น Langrisser I & II... นี่คือหนึ่งในเกมวางแผนระดับขึ้นหิ้งที่ผมอยากทำซับไทยเก็บไว้ในคลังก่อนวางมือมากที่สุด ดีใจที่ได้นำทั้งภาค 1 และภาค 2 มามอบไว้ให้ทุกคนก่อนดึงประตูร้านลงครับ',
+    tags: ['Tactical SRPG', 'ตำนานดาบศักดิ์สิทธิ์', 'หลายเส้นทางจบ'],
+    store: 'https://store.steampowered.com/app/1060220/Langrisser_I__II/',
+    image: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1060220/header.jpg?t=1732585229',
+    c0: '#191c38',
+    c1: '#eab308',
+  },
+  {
+    steamAppId: '1351630',
+    plannedOrder: 8,
+    title: 'Ys IX: Monstrum Nox',
+    thaiTitle: 'อีส IX: มอนสตรัม น็อกซ์ — ราตรีแห่งเหล่าต้องสาป',
+    stageTitle: 'คำสาปแห่งรัตติกาลและการโบยบินเหนือกำแพงเมือง',
+    chapterTitle: '“แม้ต้องติดอยู่ในค่ำคืนอันยาวนาน... เราก็จะโบยบินข้ามกำแพงไปส่งคำอำลาให้ถึงคุณ”',
+    story:
+      'สานต่อการเดินทางของนักผจญภัยผมแดง Adol Christin สู่เมืองคุกยักษ์ Balduq เมื่อคำสาปเปลี่ยนเขาให้กลายเป็น Monstrum ผู้มีพลังเหนือธรรมชาติออกสำรวจความลับใต้เงามืดของเมือง ในยามที่รัตติกาลของร้านมีเกมก็แปลกำลังดำเนินมาถึงช่วงท้ายสุด แผ่นนี้คือการออกทะยานครั้งสำคัญของนักผจญภัยที่ไม่เคยหยุดฝัน แม้จะรู้ว่าสมุดบันทึกเล่มนี้ใกล้ถึงหน้าสุดท้ายแล้วก็ตาม',
+    quote: '“นักผจญภัยตัวจริงไม่เคยเสียใจที่ออกเดินทาง... แม้เมื่อถึงเวลาต้องเก็บดาบเข้าฝัก”',
+    secretLetter:
+      'ถึงลูกค้าที่หยิบแผ่น Ys IX: Monstrum Nox... หลังจากพาทุกคนไปติดเกาะไซเรนในภาค VIII มาแล้ว ผมทำใจทิ้งการเดินทางของ Adol ไว้ครึ่ง ๆ กลาง ๆ ไม่ลงจริง ๆ เลยขอหยิบภาค IX มาแปลฝากไว้เป็นของดูต่างหน้าอีกหนึ่งชิ้นก่อนปิดร้านครับ',
+    tags: ['Action JRPG', 'รัตติกาลต้องสาป', 'Nihon Falcom'],
+    store: 'https://store.steampowered.com/app/1351630/Ys_IX_Monstrum_Nox/',
+    image: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1351630/header.jpg?t=1770428482',
+    c0: '#1c1226',
+    c1: '#ef4444',
+  },
+  {
+    steamAppId: '1502970',
+    plannedOrder: 9,
+    title: 'Atelier Sophie: The Alchemist of the Mysterious Book DX',
+    thaiTitle: 'อเทลิเยร์ โซฟี: นักเล่นแร่แปรธาตุแห่งตำราพิศวง DX',
+    stageTitle: 'แผ่นรองสุดท้าย · เปิดหน้าแรกของตำราแห่งความทรงจำ',
+    chapterTitle: '“ก่อนจะถึงความฝันบทสุดท้าย... ขอย้อนกลับไปเปิดตำราเล่มแรกที่จุดประกายปาฏิหาริย์”',
+    story:
+      'แผ่นรองสุดท้ายก่อนปิดตำนานร้าน! เรื่องราวอบอุ่นหัวใจของโซฟี นักเล่นแร่แปรธาตุฝึกหัดที่ได้พบกับ Plachta ตำราพูดได้ที่สูญเสียความทรงจำ ทุกสูตรยาที่เธอค่อย ๆ เขียนลงในหน้ากระดาษว่างเปล่า ก็เหมือนกับวันที่ร้านมีเกมก็แปลค่อย ๆ เติมคำแปลภาษาไทยลงไปทีละบรรทัด เพื่อคืนชีวิตและความทรงจำให้ตำราพิศวงเล่มนี้ ก่อนที่เราจะก้าวไปสู่บทอวสานในภาคที่ 2 ร่วมกัน',
+    quote: '“ทุกหน้ากระดาษที่เขียนด้วยความรัก จะไม่มีวันเลือนหายไปจากความทรงจำ”',
+    secretLetter:
+      'ถึงลูกค้าที่หยิบแผ่น Atelier Sophie DX... ก่อนจะจบที่ภาค 2 เป็นแผ่นสุดท้าย ผมอยากให้ทุกคนได้สัมผัสจุดเริ่มต้นของโซฟีกับตำราแห่งความทรงจำเล่มนี้เป็นภาษาไทยครบสมบูรณ์เสียก่อน เหลืออีกเพียงแผ่นเดียวเท่านั้นก็จะถึงเวลาปิดร้านแล้วนะครับ',
+    tags: ['Alchemy JRPG', 'ตำราแห่งความทรงจำ', 'บทนำก่อนปัจฉิมบท'],
+    store: 'https://store.steampowered.com/app/1502970/Atelier_Sophie_The_Alchemist_of_the_Mysterious_Book_DX/',
+    image: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1502970/header.jpg?t=1793770941',
+    c0: '#241634',
+    c1: '#ec4899',
+  },
+  {
+    steamAppId: '1621310',
+    plannedOrder: 10,
+    pinFinale: true,
     title: 'Atelier Sophie 2: The Alchemist of the Mysterious Dream',
     thaiTitle: 'อเทลิเยร์ โซฟี 2: นักเล่นแร่แปรธาตุแห่งความฝันอันลึกลับ',
+    stageTitle: 'FINAL CURTAIN · หม้อปรุงยาใบสุดท้ายในห้วงความฝัน',
     chapterTitle: '“เมื่อตื่นจากความฝันอันแสนยาวนาน... ขอบคุณที่ครั้งหนึ่งเราเคยได้พบกันในร้านแห่งนี้”',
     story:
-      'และแล้วเข็มนาฬิกาก็หยุดลงที่ แผ่นที่ 51 — แผ่นสุดท้ายในชีวิตของร้านมีเกมก็แปล... ในโลกแห่งความฝัน Erde Wiege ที่โซฟีได้พบพานและต้องเอ่ยคำร่ำลากับคนสำคัญ การเล่นแร่แปรธาตุครั้งสุดท้ายนี้คือการหลอมรวม “หยาดเหงื่อ ความรัก ความทรงจำ และคำขอบคุณตลอด 51 เกม” ลงในหม้อปรุงยาใบสุดท้าย ทันทีที่แผ่นที่ 51 วางลงบนชั้น ไฟนีออนหน้าร้านจะค่อย ๆ ดับลง และประตูเหล็กจะปิดสนิท... แต่ทุกครั้งที่คุณคิดถึงและเปิดเกมเหล่านี้ขึ้นมาเล่น เสียงของร้านมีเกมก็แปลจะยังคงกระซิบอยู่ในทุกบรรทัดภาษาไทย... ตลอดไป',
-    quote: '“ลาก่อนนะลูกค้าที่รักทุกคน... ขอบคุณที่แวะมาทำให้ความฝันทั้ง 51 แผ่นของร้านนี้มีความหมาย”',
+      'และแล้วเข็มนาฬิกาก็หยุดลงที่ แผ่นที่ 54 — แผ่นสุดท้ายในชีวิตของร้านมีเกมก็แปล... ในโลกแห่งความฝัน Erde Wiege ที่โซฟีได้พบพานและต้องเอ่ยคำร่ำลากับคนสำคัญ การเล่นแร่แปรธาตุครั้งสุดท้ายนี้คือการหลอมรวม “หยาดเหงื่อ ความรัก ความทรงจำ และคำขอบคุณตลอด 54 เกม” ลงในหม้อปรุงยาใบสุดท้าย ทันทีที่แผ่นที่ 54 วางลงบนชั้น ไฟนีออนหน้าร้านจะค่อย ๆ ดับลง และประตูเหล็กจะปิดสนิท... แต่ทุกครั้งที่คุณคิดถึงและเปิดเกมเหล่านี้ขึ้นมาเล่น เสียงของร้านมีเกมก็แปลจะยังคงกระซิบอยู่ในทุกบรรทัดภาษาไทย... ตลอดไป',
+    quote: '“ลาก่อนนะลูกค้าที่รักทุกคน... ขอบคุณที่แวะมาทำให้ความฝันทั้ง 54 แผ่นของร้านนี้มีความหมาย”',
     secretLetter:
-      'ถึงคุณ... คนที่เปิดอ่านจดหมายฉบับสุดท้ายของแผ่นที่ 51 ในวันที่ร้านปิดตัวลงอย่างสมบูรณ์ ผมอยากบอกว่าการได้แปลเกมทั้ง 51 เกมให้ทุกคนเล่นฟรี คือช่วงเวลาที่มีความสุขและภาคภูมิใจที่สุดครั้งหนึ่งในชีวิต แม้วันนี้เจ้าของร้านจะต้องวางปากกาและดึงประตูเหล็กลงแล้ว แต่เว็บไซต์นี้และม็อดทั้ง 51 แผ่นจะยังถูกเก็บรักษาไว้ที่นี่เสมอ... ลาก่อน และขอบคุณจากหัวใจครับ — Stamp Nattakit (มีเกมก็แปล)',
-    tags: ['Alchemy JRPG', 'ความฝันครั้งสุดท้าย', 'ลาก่อนที่แผ่นที่ 51'],
+      'ถึงคุณ... คนที่เปิดอ่านจดหมายฉบับสุดท้ายของแผ่นที่ 54 ในวันที่ร้านปิดตัวลงอย่างสมบูรณ์ ผมอยากบอกว่าการได้แปลเกมทั้ง 54 เกมให้ทุกคนเล่นฟรี คือช่วงเวลาที่มีความสุขและภาคภูมิใจที่สุดครั้งหนึ่งในชีวิต แม้วันนี้เจ้าของร้านจะต้องวางปากกาและดึงประตูเหล็กลงแล้ว แต่เว็บไซต์นี้และม็อดทั้ง 54 แผ่นจะยังถูกเก็บรักษาไว้ที่นี่เสมอ... ลาก่อน และขอบคุณจากหัวใจครับ — Stamp Nattakit (มีเกมก็แปล)',
+    tags: ['Alchemy JRPG', 'ความฝันครั้งสุดท้าย', 'ลาก่อนที่แผ่นที่ 54'],
     store: 'https://store.steampowered.com/app/1621310/Atelier_Sophie_2_The_Alchemist_of_the_Mysterious_Dream/',
     image: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1621310/header.jpg?t=1793770763',
     c0: '#1a102b',
     c1: '#d97706',
-    isFinale: true,
   },
 ];
+
+// Helper: extract Steam App ID & numeric mod code so whichever game gets its download link first automatically swaps up!
+const extractAppId = (href = '') => href.match(/\/app\/(\d+)/)?.[1] || '';
+const codeNum = (code = '') => Number(code.match(/\d+/)?.[0] || 999);
+const hasDownload = (mod?: Mod) =>
+  Boolean(mod && mod.statusText !== 'เร็ว ๆ นี้' && (mod.nexus || mod.drive || mod.mediafire));
+
+const enriched = rawPool.map(entry => {
+  const matchedMod = mods.find(m => extractAppId(m.store) === entry.steamAppId);
+  const released = hasDownload(matchedMod);
+  return { ...entry, matchedMod, released };
+});
+
+// Dynamic disc assignment rule:
+// Any game in the farewell pool that gets its download link added FIRST automatically swaps up to the earliest disc slot (45, 46, ...),
+// ordered by release order (code number / date), followed by unreleased games in their planned order!
+const sortedPool = enriched.slice().sort((a, b) => {
+  if (a.released !== b.released) return a.released ? -1 : 1;
+  if (a.released && b.released) {
+    return codeNum(a.matchedMod?.code) - codeNum(b.matchedMod?.code) || a.matchedMod!.date.localeCompare(b.matchedMod!.date);
+  }
+  return a.plannedOrder - b.plannedOrder;
+});
+
+const totalFinal = sortedPool.length; // 10 chapters (45..54)
+const clockMarks = [
+  '20:30 น. · เปิดฉากขบวนอำลา',
+  '21:00 น. · ฝนเริ่มโปรยปรายนอกกระจกร้าน',
+  '21:30 น. · ปิดไฟตู้โชว์ฝั่งซ้าย',
+  '22:00 น. · เช็ดฝุ่นบนชั้นวางไม้',
+  '22:30 น. · เก็บป้ายไฟหน้าร้านเข้าด้านใน',
+  '22:50 น. · เหลือเพียงแสงไฟสลัวหน้าเคาน์เตอร์',
+  '23:10 น. · ตรวจเช็กกล่องแผ่นเกมชุดสุดท้าย',
+  '23:30 น. · เสียงเพลงอำลาดังแผ่วเบาในร้าน',
+  '23:50 น. · ประตูเหล็กเลื่อนลงเกือบชิดพื้น',
+  '00:00 น. · ปิดไฟนีออนหน้าร้าน "มีเกมก็แปล"',
+];
+
+const finalChapters = sortedPool.map((item, idx) => {
+  const disc = startDisc + idx;
+  const countdown = targetCount - disc + 1;
+  const isFinale = disc === targetCount;
+  const shutterPct = Math.round(64 + ((idx + 1) / totalFinal) * 36);
+  const timeLeftLabel = clockMarks[idx] || clockMarks[clockMarks.length - 1];
+  const badge = item.released
+    ? `✓ แผ่นที่ ${disc} · พร้อมดาวน์โหลดแล้ว (${version(item.matchedMod!.version)})`
+    : isFinale
+      ? `แผ่นที่ ${disc} · ปัจฉิมบทปิดตำนานร้าน`
+      : countdown === 2
+        ? `แผ่นรองสุดท้าย · เหลืออีก 2 แผ่น`
+        : `นับถอยหลังอีก ${countdown} แผ่นสุดท้าย`;
+
+  return {
+    ...item,
+    disc,
+    stepNo: idx + 1,
+    countdown,
+    isFinale,
+    shutterPct,
+    timeLeftLabel,
+    badge,
+    stage: `บทอำลาที่ ${idx + 1}/${totalFinal} · ${item.stageTitle}`,
+    downloadHref: item.released && item.matchedMod ? modUrl(item.matchedMod) : null,
+  };
+});
+
+const currentCount = mods.length;
+const releasedInFinal = finalChapters.filter(c => c.released).length;
+const remainingCount = finalChapters.filter(c => !c.released).length;
+const baseShutterPct = Math.min(96, Math.round((currentCount / targetCount) * 76));
+const displayShutterPct = Math.round((currentCount / targetCount) * 100);
 ---
 
 <section class="shop-section farewell-section" id="final-countdown" aria-labelledby="farewell-title" data-farewell>
@@ -168,15 +291,17 @@ const finalChapters = [
       <div class="shutter-top-bar">
         <span class="shutter-indicator">
           <i class="shutter-dot"></i>
-          <span data-shutter-time>20:45 น. · ประตูเหล็กร้านเลื่อนลงแล้ว 86% ({currentCount}/{targetCount} แผ่น)</span>
+          <span data-shutter-time>
+            20:45 น. · ประตูเหล็กร้านเลื่อนลงแล้ว {displayShutterPct}% ({currentCount}/{targetCount} แผ่น · ส่งมอบในบทอำลาแล้ว {releasedInFinal}/{totalFinal} แผ่น)
+          </span>
         </span>
-        <span class="shutter-hint">คลิกเลือกแผ่นที่ 45 → 51 ด้านล่าง เพื่อดูฉากประตูร้านค่อย ๆ ปิดลงทีละบท</span>
+        <span class="shutter-hint">คลิกเลือกแผ่นที่ 45 → 54 ด้านล่าง เพื่อดูฉากประตูร้านค่อย ๆ ปิดลงทีละบท (เกมที่พร้อมโหลดจะสลับขึ้นลำดับแผ่นแรกอัตโนมัติ)</span>
       </div>
       <div class="shutter-window">
-        <div class="shutter-curtain" data-shutter-curtain style="height: 62%">
+        <div class="shutter-curtain" data-shutter-curtain style={`height: ${baseShutterPct}%`}>
           <div class="shutter-slats"></div>
           <div class="shutter-handle">
-            <span>มีเกมก็แปล · เตรียมปิดกิจการเมื่อครบ 51 เกม</span>
+            <span>มีเกมก็แปล · เตรียมปิดกิจการเมื่อครบ {targetCount} เกม</span>
           </div>
         </div>
         <div class="shutter-interior-glow">
@@ -190,9 +315,9 @@ const finalChapters = [
     <!-- Top Control Bar: Music Box + Candle Ceremony + Theme Switcher -->
     <div class="farewell-marquee">
       <div class="farewell-marquee-left">
-        <span class="neon-mini farewell-neon">🕯️ THE FINAL CURTAIN · ปัจฉิมบท 51 เกม ก่อนปิดร้าน</span>
+        <span class="neon-mini farewell-neon">🕯️ THE FINAL CURTAIN · ปัจฉิมบท {targetCount} เกม ก่อนปิดร้าน</span>
         <span class="farewell-counter-pill">
-          วางบนชั้นแล้ว <b>{currentCount}</b> / {targetCount} แผ่น · นับถอยหลัง <b>{remainingCount}</b> บทสุดท้าย
+          วางบนชั้นแล้ว <b>{currentCount}</b> / {targetCount} แผ่น · เหลืออีก <b>{remainingCount}</b> บทสุดท้ายก่อนปิดไฟ
         </span>
       </div>
 
@@ -219,68 +344,75 @@ const finalChapters = [
       <div class="farewell-title-wrap">
         <p class="hand farewell-kicker">บันทึกหน้าสุดท้ายของเจ้าของร้าน — ก่อนดึงประตูเหล็กปิดสนิท</p>
         <h2 id="farewell-title" class="painted-head">
-          นับถอยหลัง 51 เกม<br /><span>ก่อนไฟนีออนร้านนี้จะดับลง</span>
+          นับถอยหลัง {targetCount} เกม<br /><span>ก่อนไฟนีออนร้านนี้จะดับลง</span>
         </h2>
         <p class="farewell-sub-elegy">
-          “ทุกงานเลี้ยงย่อมมีวันเลิกรา... และร้านเกมเล็ก ๆ หน้าปากซอยแห่งนี้ ก็เดินทางมาถึงค่ำคืนสุดท้ายแล้ว”
+          “ทุกงานเลี้ยงย่อมมีวันเลิกรา... และร้านเกมเล็ก ๆ หน้าปากซอยแห่งนี้ ก็เดินทางเข้าสู่ 10 แผ่นสุดท้ายแล้ว”
         </p>
       </div>
       <div class="farewell-prologue">
-        <span class="prologue-stamp">ประกาศแจ้งปิดร้านถาวร · DISC 45 – 51</span>
+        <span class="prologue-stamp">ประกาศแจ้งปิดร้านถาวร · DISC 45 – {targetCount}</span>
         <p>
           จากแผ่นที่ 01 ที่เริ่มต้นด้วยความฝันเล็ก ๆ ว่าอยากเห็นเกมที่เรารักพูดภาษาไทย...
           วันนี้ชั้นไม้ในร้านเดินทางมาถึง <strong>แผ่นที่ {currentCount}</strong> แล้วครับ
-          ก่อนที่ไฟนีออนหน้าร้าน <strong>มีเกมก็แปล</strong> จะค่อย ๆ หรี่แสงลงและดึงประตูเหล็กปิดร้านเมื่อครบ <strong>51 เกม</strong>
-          เจ้าของร้านขอใช้เวลาช่วงสุดท้ายนี้ บรรจงแปลและเรียบเรียง <strong>7 แผ่นสุดท้าย (แผ่นที่ 45 – 51)</strong>
-          พร้อมสอด <em>“จดหมายสั่งลา”</em> ไว้ในกล่องทุกแผ่น เพื่อแทนคำขอบคุณจากหัวใจถึงลูกค้าทุกคนที่เคยแวะมา
+          ก่อนที่ไฟนีออนหน้าร้าน <strong>มีเกมก็แปล</strong> จะค่อย ๆ หรี่แสงลงและดึงประตูเหล็กปิดร้านเมื่อครบ <strong>{targetCount} เกม</strong>
+          เจ้าของร้านขอตั้งใจปรุง <strong>10 แผ่นสุดท้าย (แผ่นที่ 45 – {targetCount})</strong>
+          โดยหากเกมไหนแปลเสร็จและพร้อมปล่อยลิงก์ดาวน์โหลดก่อน จะถูกขยับสลับขึ้นมาวางบนชั้นเป็นลำดับแผ่นถัดไปทันที
+          พร้อมสอด <em>“จดหมายสั่งลา”</em> ไว้ในกล่องทุกแผ่น เพื่อแทนคำขอบคุณจากหัวใจถึงลูกค้าทุกคน
         </p>
       </div>
     </header>
 
-    <div class="farewell-meter" aria-label="แถบนับถอยหลังสู่เกมที่ 51">
+    <div class="farewell-meter" aria-label={`แถบนับถอยหลังสู่เกมที่ ${targetCount}`}>
       <div class="farewell-meter-top">
         <span class="farewell-meter-label">
-          ความทรงจำที่ผ่านพ้น: <strong>แผ่นที่ 01 — {currentCount} (วางอยู่บนชั้นในร้าน)</strong>
+          ความทรงจำบนชั้นวาง: <strong>วางจำหน่ายแล้ว {currentCount} / {targetCount} แผ่น</strong>
         </span>
         <span class="farewell-meter-target">
-          ลมหายใจสุดท้ายของร้าน: <strong>แผ่นที่ 45 → 51 (คลิกแต่ละแผ่นเพื่ออ่านบันทึกอำลา)</strong>
+          ขบวนส่งท้ายก่อนปิดร้าน: <strong>แผ่นที่ 45 → {targetCount} (เหลืออีก {remainingCount} แผ่นกำลังจัดทำ)</strong>
         </span>
       </div>
       <div class="farewell-track" role="progressbar" aria-valuenow={currentCount} aria-valuemin={0} aria-valuemax={targetCount}>
         <div class="farewell-track-fill" style={`width:${Math.min(100, (currentCount / targetCount) * 100)}%`}>
-          <span>{currentCount} แผ่นที่ร่วมเดินทางกันมา</span>
+          <span>{currentCount} แผ่นพร้อมโหลดแล้วบนชั้น</span>
         </div>
         <div class="farewell-track-remaining">
-          <span>เหลืออีก {remainingCount} แผ่นสุดท้ายก่อนปิดร้าน</span>
+          <span>อีก {remainingCount} แผ่นสุดท้ายก่อนปิดร้าน</span>
         </div>
       </div>
 
-      <div class="farewell-steps" role="tablist" aria-label="เลือกอ่านเรื่องราว 7 แผ่นสุดท้าย">
+      <div class="farewell-steps" role="tablist" aria-label={`เลือกอ่านเรื่องราว ${totalFinal} แผ่นสุดท้าย`}>
         <button
           type="button"
           class="farewell-step is-active"
           data-disc-filter="all"
-          data-shutter="62"
-          data-time="20:45 น. · ประตูเหล็กร้านเลื่อนลงแล้ว 86% (44/51 แผ่น)"
-          data-caption="แสงไฟสุดท้ายจากในร้าน... ยังคงเปิดรอส่งมอบอีก 7 แผ่นสุดท้ายให้ถึงมือคุณ"
+          data-shutter={String(baseShutterPct)}
+          data-time={`20:45 น. · ประตูเหล็กร้านเลื่อนลงแล้ว ${displayShutterPct}% (${currentCount}/${targetCount} แผ่น)`}
+          data-caption={`แสงไฟสุดท้ายจากในร้าน... ยังคงเปิดรอส่งมอบอีก ${remainingCount} แผ่นสุดท้ายให้ถึงมือคุณ`}
           role="tab"
           aria-selected="true"
         >
           <small>อ่านเรียงทุกบท</small>
-          <strong>ครบทั้ง 7 บทอำลา</strong>
+          <strong>ครบทั้ง {totalFinal} บทอำลา</strong>
         </button>
         {finalChapters.map(item => (
           <button
             type="button"
-            class:list={['farewell-step', { 'is-finale': item.isFinale }]}
+            class:list={['farewell-step', { 'is-finale': item.isFinale, 'is-released': item.released }]}
             data-disc-filter={String(item.disc)}
-            data-shutter={String(62 + (item.disc - 44) * 5)}
-            data-time={`${item.timeLeftLabel} (${item.disc}/51 แผ่น)`}
-            data-caption={item.isFinale ? 'ประตูเหล็กปิดลงสนิท... แต่เรื่องราวทั้ง 51 เกมจะอยู่ในความทรงจำตลอดไป' : `แผ่นที่ ${item.disc}: ${item.chapterTitle}`}
+            data-shutter={String(item.shutterPct)}
+            data-time={`${item.timeLeftLabel} (แผ่นที่ ${item.disc}/${targetCount})`}
+            data-caption={
+              item.isFinale
+                ? `ประตูเหล็กปิดลงสนิท... แต่เรื่องราวทั้ง ${targetCount} เกมจะอยู่ในความทรงจำตลอดไป`
+                : item.released
+                  ? `แผ่นที่ ${item.disc} (${item.title}) วางบนชั้นพร้อมให้ดาวน์โหลดแล้ว!`
+                  : `แผ่นที่ ${item.disc}: ${item.chapterTitle}`
+            }
             role="tab"
             aria-selected="false"
           >
-            <small>{item.isFinale ? '🕯️ FINAL DISC' : `นับถอยหลัง -0${item.countdown}`}</small>
+            <small>{item.released ? '✓ พร้อมโหลดแล้ว' : item.isFinale ? '🕯️ FINAL DISC' : `นับถอยหลัง -${String(item.countdown).padStart(2, '0')}`}</small>
             <strong>แผ่นที่ {item.disc}</strong>
           </button>
         ))}
@@ -290,13 +422,15 @@ const finalChapters = [
     <ol class="farewell-timeline">
       {finalChapters.map(item => (
         <li
-          class:list={['farewell-card', { 'farewell-card--finale': item.isFinale }]}
+          class:list={['farewell-card', { 'farewell-card--finale': item.isFinale, 'farewell-card--released': item.released }]}
           style={`--fc0:${item.c0};--fc1:${item.c1}`}
           data-disc-card={String(item.disc)}
         >
           <div class="farewell-disc-badge" aria-hidden="true">
             <span class="disc-no">แผ่นที่ <b>{item.disc}</b></span>
-            <span class="disc-count">{item.isFinale ? '🕯️ แผ่นสุดท้าย' : `เหลืออีก ${item.countdown} แผ่น`}</span>
+            <span class="disc-count">
+              {item.released ? '✓ พร้อมโหลด' : item.isFinale ? '🕯️ แผ่นสุดท้าย' : `เหลืออีก ${item.countdown} แผ่น`}
+            </span>
             <span class="disc-clock">{item.timeLeftLabel.split(' · ')[0]}</span>
           </div>
 
@@ -310,7 +444,7 @@ const finalChapters = [
                 loading="lazy"
                 referrerpolicy="no-referrer"
               />
-              <span class="farewell-status-ribbon">{item.badge}</span>
+              <span class:list={['farewell-status-ribbon', { 'is-ready': item.released }]}>{item.badge}</span>
             </div>
             <div class="farewell-tags">
               {item.tags.map(tag => <span>{tag}</span>)}
@@ -334,14 +468,22 @@ const finalChapters = [
               </summary>
               <div class="secret-letter-paper">
                 <p>{item.secretLetter}</p>
-                <span class="secret-letter-sign">— บันทึกจากโต๊ะแปลเกมคืนสุดท้าย · แผ่นที่ {item.disc}/51</span>
+                <span class="secret-letter-sign">— บันทึกจากโต๊ะแปลเกมคืนสุดท้าย · แผ่นที่ {item.disc}/{targetCount}</span>
               </div>
             </details>
 
             <div class="farewell-card-actions">
-              <span class="farewell-coming-chip">
-                {item.isFinale ? '🕯️ แผ่นที่ 51 · ปัจฉิมบทปิดร้านถาวร (Coming Soon)' : `⏳ บทอำลาแผ่นที่ ${item.disc}/51 (Coming Soon)`}
-              </span>
+              {item.downloadHref ? (
+                <a href={item.downloadHref} class="bb-cta">
+                  รับแผ่นที่ {item.disc} · ดาวน์โหลดม็อดแปลไทย <Icon name="right" size={17} />
+                </a>
+              ) : (
+                <span class="farewell-coming-chip">
+                  {item.isFinale
+                    ? `🕯️ แผ่นที่ ${item.disc} · ปัจฉิมบทปิดร้านถาวร (Coming Soon)`
+                    : `⏳ บทอำลาแผ่นที่ ${item.disc}/${targetCount} (Coming Soon)`}
+                </span>
+              )}
               <a href={item.store} target="_blank" rel="noopener noreferrer" class="shop-link">
                 ดูเกมบน Steam <Icon size={15} />
               </a>
@@ -354,17 +496,17 @@ const finalChapters = [
     <footer class="farewell-epilogue">
       <div class="farewell-ticket">
         <div class="farewell-ticket-body">
-          <span class="farewell-ticket-kicker">ตั๋วที่ระลึกรอบสุดท้าย · THE 51ST GAME FINAL CURTAIN CALL</span>
-          <h3>“ไฟหน้าร้านอาจมีวันดับลง... แต่ 51 โลกภาษาไทยจะไม่มีวันจางหายไป”</h3>
+          <span class="farewell-ticket-kicker">ตั๋วที่ระลึกรอบสุดท้าย · THE {targetCount}TH GAME FINAL CURTAIN CALL</span>
+          <h3>“ไฟหน้าร้านอาจมีวันดับลง... แต่ {targetCount} โลกภาษาไทยจะไม่มีวันจางหายไป”</h3>
           <p>
-            แม้วันที่แผ่นที่ 51 เสร็จสมบูรณ์จะเป็นวันที่ร้าน <strong>มีเกมก็แปล</strong> ดึงประตูเหล็กปิดตัวลงอย่างเป็นทางการ
-            แต่ม็อดทุกชิ้นตั้งแต่แผ่นที่ 1 ถึงแผ่นที่ 51 จะยังคงถูกเก็บรักษาไว้บนหน้าเว็บนี้ให้ทุกคนดาวน์โหลดฟรีตลอดไป
+            แม้วันที่แผ่นที่ {targetCount} เสร็จสมบูรณ์จะเป็นวันที่ร้าน <strong>มีเกมก็แปล</strong> ดึงประตูเหล็กปิดตัวลงอย่างเป็นทางการ
+            แต่ม็อดทุกชิ้นตั้งแต่แผ่นที่ 1 ถึงแผ่นที่ {targetCount} จะยังคงถูกเก็บรักษาไว้บนหน้าเว็บนี้ให้ทุกคนดาวน์โหลดฟรีตลอดไป
             ขอบคุณที่เคยแวะมาพูดคุย เคยโหลดม็อด และเคยร่วมเดินทางในความฝันเล็ก ๆ แห่งนี้ด้วยกันนะครับ
           </p>
         </div>
         <div class="farewell-ticket-actions">
           <button type="button" class="bb-cta" data-support-open>
-            หยอดตู้ช่วยค่าไฟ 7 แผ่นสุดท้าย <Icon name="right" size={18} />
+            หยอดตู้ช่วยค่าไฟ {remainingCount} แผ่นสุดท้าย <Icon name="right" size={18} />
           </button>
           <a href="https://www.facebook.com/profile.php?id=61593924362608" target="_blank" rel="noopener noreferrer" class="shop-link">
             เขียนข้อความอำลาที่หน้าเพจ <Icon size={16} />
@@ -450,7 +592,7 @@ const finalChapters = [
       }
       syncRestoreLabel();
       const isNowBright = document.documentElement.dataset.theme === 'light';
-      toast(isNowBright ? '☀️ สลับกลับมาใช้ธีมสดใสเดิม (โหมดวันวาน) แล้ว' : '🕯️ เข้าสู่ธีมเตรียมจากลา (โปรเจกต์ส่งท้าย 51 เกม)');
+      toast(isNowBright ? '☀️ สลับกลับมาใช้ธีมสดใสเดิม (โหมดวันวาน) แล้ว' : '🕯️ เข้าสู่ธีมเตรียมจากลา (โปรเจกต์ส่งท้าย 54 เกม)');
     });
     document.querySelector('.lights-toggle')?.addEventListener('click', () => setTimeout(syncRestoreLabel, 10));
 
@@ -462,7 +604,6 @@ const finalChapters = [
     let rainNode: AudioNode | null = null;
     let playing = false;
 
-    // Melancholic music-box melody in A minor (slow farewell lullaby)
     const notes = [
       440.0, 523.25, 659.25, 587.33, 523.25, 493.88, 440.0, 392.0,
       349.23, 440.0, 523.25, 493.88, 440.0, 392.0, 329.63, 293.66,
