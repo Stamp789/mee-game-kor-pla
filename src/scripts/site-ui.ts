@@ -139,6 +139,7 @@ function updateScheduledUnlocks() {
   });
   document.querySelectorAll<HTMLElement>('[data-unlock-placeholder]').forEach(el => {
     const unlockMs = Date.parse(el.dataset.unlockPlaceholder!);
+    const label = el.dataset.unlockLabel || 'ตามเวลาที่กำหนด';
     const diff = unlockMs - now;
     if (diff <= 0) {
       el.remove();
@@ -147,11 +148,11 @@ function updateScheduledUnlocks() {
       const hrs = Math.floor(totalSec / 3600);
       const mins = Math.floor((totalSec % 3600) / 60);
       const secs = totalSec % 60;
-      el.textContent = `⏳ เปิดให้โหลด 23/11/69 เวลา 12:00 น. (อีก ${hrs} ชม. ${mins} นาที ${secs} วินาที)`;
+      el.textContent = `⏳ เปิดให้โหลด ${label} (อีก ${hrs} ชม. ${mins} นาที ${secs} วินาที)`;
     }
   });
   document.querySelectorAll<HTMLElement>('[data-unlock-version]').forEach(el => {
-    if (now >= Date.parse(el.dataset.unlockVersion!)) el.textContent = 'v1.0';
+    if (now >= Date.parse(el.dataset.unlockVersion!)) el.textContent = el.dataset.unlockedVersion || 'v1.0';
   });
   document.querySelectorAll<HTMLElement>('[data-unlock-footnote]').forEach(el => {
     if (now >= Date.parse(el.dataset.unlockFootnote!)) el.textContent = 'เปิดหน้าดาวน์โหลดต้นทาง เช็กไฟล์ล่าสุดก่อนลง';

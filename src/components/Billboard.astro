@@ -1,16 +1,19 @@
 ---
 import Icon from './Icon.astro';
-import { cover, modUrl, version, date, type Mod } from '../lib/mods';
+import { cover, modUrl, version, date, getScheduledUnlock, type Mod } from '../lib/mods';
 interface Props { mods: Mod[]; heading?: 'h1' | 'h2'; detail?: boolean; total?: number; }
 const { mods, heading = 'h2', detail = false, total = mods.length } = Astro.props;
 const data = mods.map(mod => {
   const comingSoon = mod.statusText === 'เร็ว ๆ นี้';
+  const sched = getScheduledUnlock(mod);
   return {
     id: mod.id, title: mod.title, thai: mod.thaiTitle, cover: cover(mod),
     href: detail ? '#download-panel' : modUrl(mod), c0: mod.colors[0], c1: mod.colors[1] || mod.colors[0],
-    shots: mod.gallery.slice(0, 4), date: comingSoon ? 'สถานะ: เร็ว ๆ นี้ (Coming Soon)' : `เข้าฉาย ${date(mod.date)}`,
+    shots: mod.gallery.slice(0, 4),
+    date: sched ? `เปิดให้โหลด ${sched.fullLabel}` : comingSoon ? 'สถานะ: เร็ว ๆ นี้ (Coming Soon)' : `เข้าฉาย ${date(mod.date)}`,
     version: comingSoon ? 'ยังไม่มีให้โหลด' : version(mod.version), tags: mod.tags.slice(0, 2).join(' · '),
     comingSoon,
+    scheduled: Boolean(sched),
   };
 });
 const g = data[0];
