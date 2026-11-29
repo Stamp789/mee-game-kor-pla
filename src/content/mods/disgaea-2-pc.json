@@ -1,0 +1,60 @@
+{
+  "id": "disgaea-2-pc",
+  "title": "Disgaea 2 PC",
+  "thaiTitle": "ดิสไกอา 2 พีซี",
+  "code": "DG-045",
+  "version": "1.0",
+  "gameBuild": "Steam · PC",
+  "platform": "pc",
+  "source": "nexus",
+  "store": "https://store.steampowered.com/app/495280/Disgaea_2_PC/",
+  "purchaseLinks": [
+    {
+      "label": "ซื้อบน Steam",
+      "href": "https://store.steampowered.com/app/495280/Disgaea_2_PC/"
+    },
+    {
+      "label": "เปรียบเทียบราคาจากร้านทางการ",
+      "href": "https://isthereanydeal.com/search/?q=Disgaea%202%20PC"
+    }
+  ],
+  "statusText": "พร้อมโหลด",
+  "date": "2026-11-29",
+  "popularity": 100,
+  "size": "ดูที่ Nexus Mods",
+  "translator": "มีเกมก็แปล By.Stamp Nattakit",
+  "category": "action",
+  "tags": [
+    "Tactical RPG",
+    "Turn-Based",
+    "Anime",
+    "แปลครบ"
+  ],
+  "colors": [
+    "#24101c",
+    "#e11d48"
+  ],
+  "cover": "assets/cover-disgaea-2-pc.png",
+  "gallery": [
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/495280/ss_7941f43faecef7b9597d607b4f36c94e04f02c1e.600x338.jpg?t=1732584321",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/495280/ss_4c5fcecba5b8220e7c32f0c2232f8329c6eb2d3f.600x338.jpg?t=1732584321",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/495280/ss_a454462b76caf368269a4496f8093a096ac9c7d7.600x338.jpg?t=1732584321"
+  ],
+  "trailerTitle": "Disgaea 2 PC — Official Steam Trailer",
+  "description": "ม็อดภาษาไทยสำหรับ Disgaea 2 PC สุดยอดเกม Tactical Turn-Based RPG ระดับตำนานจาก Nippon Ichi Software เมื่อคำสาปของจอมมาร Zenon เปลี่ยนผู้คนในโลก Veldime ให้กลายเป็นปีศาจ ยกเว้นเพียง Adell ชายหนุ่มผู้ยึดมั่นในคำสัญญาที่ตัดสินใจทำพิธีอัญเชิญจอมมารออกมาปราบ แต่กลับได้ตัว Rozalin ลูกสาวจอมมารผู้เอาแต่ใจมาแทน! แปลไทยจัดเต็มครบทั้งเนื้อเรื่องหลักของ Adell โหมดเนื้อเรื่องเสริม Axel Mode คัตซีน มุกตลกสุดกวน ระบบสภามืด (Dark Assembly) โลกไอเทม (Item World) ศาลปีศาจ สกิล ท่าไม้ตาย อาวุธ อุปกรณ์ เมนู และ UI ทั้งหมด 100% พร้อมฟอนต์ไทยคมชัดอ่านง่าย (แผ่นที่ 45 แห่งโปรเจกต์ส่งท้าย 54 เกม)",
+  "changelog": [
+    "เผยแพร่ม็อดภาษาไทยเวอร์ชัน 1.0 สำหรับ Steam บน Nexus Mods (เปิดฉากแผ่นที่ 45 ของโปรเจกต์ส่งท้าย 54 เกม)",
+    "แปลเนื้อเรื่องหลัก เนื้อเรื่องเสริม Axel Mode บทสนทนาตัวละคร และมุกตลกครบทุกฉาก",
+    "แปลระบบการต่อสู้ สกิล ท่าไม้ตาย Dark Assembly Item World ไอเทม เมนู และ UI ครบ 100%"
+  ],
+  "install": [
+    "ดาวน์โหลดม็อดจากแท็บ Files บน Nexus Mods และแตกไฟล์ .zip",
+    "นำไฟล์หรือโฟลเดอร์ภาษาไทยไปวางทับในโฟลเดอร์ตัวเกมหลัก (Steam: คลิกขวาที่ชื่อเกม > จัดการ > เปิดดูไฟล์ในเครื่อง)",
+    "เปิดเกม Disgaea 2 PC ผ่าน Steam แล้วลุยโลกปีศาจเป็นภาษาไทยได้ทันที"
+  ],
+  "sha": "ตรวจสอบรายละเอียดไฟล์บน Nexus Mods",
+  "nexus": "https://www.nexusmods.com/disgaea2pc/mods/3?tab=files",
+  "drive": "",
+  "mediafire": "",
+  "post": "https://www.nexusmods.com/disgaea2pc/mods/3?published=1"
+}

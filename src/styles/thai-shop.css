@@ -1335,3 +1335,32 @@ canvas.motes {
 :root[data-theme="dark"] .secret-letter-sign {
   color: #ffd23f;
 }
+
+/* Released disc highlight in Farewell Countdown */
+.farewell-step.is-released {
+  border-color: #10b981;
+  background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+}
+.farewell-step.is-released small {
+  color: #047857;
+  font-weight: 700;
+}
+.farewell-step.is-released.is-active {
+  background: #10b981;
+  color: #fff;
+  border-color: #1a1206;
+}
+.farewell-step.is-released.is-active small {
+  color: #ecfdf5;
+}
+.farewell-status-ribbon.is-ready {
+  background: #10b981;
+  color: #fff;
+}
+.farewell-card--released {
+  border-color: #10b981;
+}
+:root[data-theme="dark"] .farewell-card--released {
+  border-color: rgba(16, 185, 129, .65);
+  box-shadow: 6px 6px 0 #000, 0 0 28px -10px rgba(16, 185, 129, .35);
+}
