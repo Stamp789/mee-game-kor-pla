@@ -42,14 +42,14 @@ const mods = [
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1060220/ss_9c3b74199c45e608e3c0207182497f336df8abc5.600x338.jpg?t=1732585229"
     ],
     "trailerTitle": "Langrisser I & II — Official Steam Trailer",
-    "description": "ม็อดภาษาไทยสำหรับ Langrisser I & II มหากาพย์เกมวางแผนกลยุทธ์สงคราม Tactical SRPG ระดับตำนานฉบับรีเมก HD ครบทั้ง 2 ภาคในชุดเดียว สัมผัสศึกชิงดาบศักดิ์สิทธิ์ Langrisser และดาบมาร Alhazard ตั้งแต่การกอบกู้อาณาจักรของเจ้าชาย Ledin ในภาคที่ 1 สู่ชะตากรรมหลายเส้นทางของ Elwin ในภาคที่ 2 ที่ทุกการตัดสินใจเปลี่ยนฝั่งพันธมิตรและฉากจบได้อย่างอิสระ แปลไทยจัดเต็มครบทั้ง Langrisser I และ Langrisser II เนื้อเรื่องหลักทุกเส้นทาง ตัวเลือกแตกแขนงชะตากรรม บทสนทนา ระบบเปลี่ยนคลาส ผังสายอาชีพ ทหารรับจ้าง เวทมนตร์ สกิล ไอเทม เมนู และ UI ทั้งหมด 100% พร้อมฟอนต์ไทยคมชัดสวยงาม (แผ่นที่ 46 แห่งโปรเจกต์ส่งท้าย 54 เกม · เปิดให้โหลด 1 ธ.ค. เวลา 21:00 น.)",
+    "description": "ม็อดภาษาไทยสำหรับ Langrisser I & II มหากาพย์เกมวางแผนกลยุทธ์สงคราม Tactical SRPG ระดับตำนานฉบับรีเมก HD ครบทั้ง 2 ภาคในชุดเดียว สัมผัสศึกชิงดาบศักดิ์สิทธิ์ Langrisser และดาบมาร Alhazard ตั้งแต่การกอบกู้อาณาจักรของเจ้าชาย Ledin ในภาคที่ 1 สู่ชะตากรรมหลายเส้นทางของ Elwin ในภาคที่ 2 ที่ทุกการตัดสินใจเปลี่ยนฝั่งพันธมิตรและฉากจบได้อย่างอิสระ แปลไทยจัดเต็มครบทั้ง Langrisser I และ Langrisser II เนื้อเรื่องหลักทุกเส้นทาง ตัวเลือกแตกแขนงชะตากรรม บทสนทนา ระบบเปลี่ยนคลาส ผังสายอาชีพ ทหารรับจ้าง เวทมนตร์ สกิล ไอเทม เมนู และ UI ทั้งหมด 100% พร้อมฟอนต์ไทยคมชัดสวยงาม (แผ่นที่ 46 แห่งโปรเจกต์ส่งท้าย 54 เกม · เปิดให้โหลด 3 ธ.ค. เวลา 21:00 น.)",
     "changelog": [
-      "เผยแพร่ม็อดภาษาไทยเวอร์ชัน 1.0 สำหรับ Steam (แผ่นที่ 46 แห่งโปรเจกต์ส่งท้าย 54 เกม · เปิดให้ดาวน์โหลดวันที่ 1 ธันวาคม เวลา 21:00 น.)",
+      "เผยแพร่ม็อดภาษาไทยเวอร์ชัน 1.0 สำหรับ Steam (แผ่นที่ 46 แห่งโปรเจกต์ส่งท้าย 54 เกม · เปิดให้ดาวน์โหลดวันที่ 3 ธันวาคม เวลา 21:00 น.)",
       "แปลเนื้อเรื่องหลักครบทั้งภาค Langrisser I และ Langrisser II รวมถึงเส้นทางเนื้อเรื่องแยกทุกสายและฉากจบทั้งหมด",
       "แปลระบบเปลี่ยนคลาส ผังสายอาชีพ ทหารรับจ้าง สกิล เวทมนตร์ อุปกรณ์ ไอเทม เมนู และ UI ครบ 100%"
     ],
     "install": [
-      "กดรับไฟล์ม็อดภาษาไทยจากปุ่มดาวน์โหลดที่จะปรากฏเมื่อถึงเวลาเปิดโหลด (วันที่ 1 ธันวาคม เวลา 21:00 น.) และแตกไฟล์ .zip",
+      "กดรับไฟล์ม็อดภาษาไทยจากปุ่มดาวน์โหลดที่จะปรากฏเมื่อถึงเวลาเปิดโหลด (วันที่ 3 ธันวาคม เวลา 21:00 น.) และแตกไฟล์ .zip",
       "นำไฟล์หรือโฟลเดอร์ภาษาไทยไปวางทับในโฟลเดอร์ตัวเกมหลัก (Steam: คลิกขวาที่ชื่อเกม > จัดการ > เปิดดูไฟล์ในเครื่อง)",
       "เปิดเกม Langrisser I & II ผ่าน Steam แล้วบัญชาการศึกดาบศักดิ์สิทธิ์เป็นภาษาไทยได้ทันที"
     ],
@@ -221,24 +221,64 @@ const mods = [
     post: "https://www.nexusmods.com/mods/2?game_id=11099&tab=files"
   },
   {
-    id: "koikatsu-party", title: "Koikatsu Party", thaiTitle: "โคอิคัตสึ! ปาร์ตี้", code: "KP-039",
-    version: "1.0", gameBuild: "Steam · PC", platform: "pc", source: "nexus", store: "https://store.steampowered.com/app/1073440/__Koikatsu_Party/",
-    purchaseLinks: [
-      { label: "ซื้อบน Steam", href: "https://store.steampowered.com/app/1073440/__Koikatsu_Party/" },
-      { label: "เปรียบเทียบราคาจากร้านทางการ", href: "https://isthereanydeal.com/search/?q=Koikatsu%20Party" }
+    "id": "koikatsu-party",
+    "title": "Koikatsu Party",
+    "thaiTitle": "โคอิคัตสึ! ปาร์ตี้",
+    "code": "KP-039",
+    "version": "1.0",
+    "gameBuild": "Steam · PC",
+    "platform": "pc",
+    "source": "mediafire",
+    "store": "https://store.steampowered.com/app/1073440/__Koikatsu_Party/",
+    "purchaseLinks": [
+      {
+        "label": "ซื้อบน Steam",
+        "href": "https://store.steampowered.com/app/1073440/__Koikatsu_Party/"
+      },
+      {
+        "label": "เปรียบเทียบราคาจากร้านทางการ",
+        "href": "https://isthereanydeal.com/search/?q=Koikatsu%20Party"
+      }
     ],
-    statusText: "เร็ว ๆ นี้", date: "2026-11-08", popularity: 100, size: "เร็ว ๆ นี้", translator: "มีเกมก็แปล By.Stamp Nattakit",
-    category: "visual", tags: ["Simulation", "Anime", "Character Customization", "แปลครบ"], colors: ["#2b1429", "#ff5ca8"], cover: "assets/cover-koikatsu-party.png",
-    gallery: [
+    "statusText": "พร้อมโหลด",
+    "date": "2026-12-01",
+    "popularity": 100,
+    "size": "ดูที่ MediaFire",
+    "translator": "มีเกมก็แปล By.Stamp Nattakit",
+    "category": "visual",
+    "tags": [
+      "Simulation",
+      "Anime",
+      "Character Customization",
+      "แปลครบ"
+    ],
+    "colors": [
+      "#2b1429",
+      "#ff5ca8"
+    ],
+    "cover": "assets/cover-koikatsu-party.png",
+    "gallery": [
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1073440/ss_a4fce22ff624dd2b5e15c66eac102a32c16b584e.600x338.jpg?t=1779379786",
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1073440/ss_cbdc0aef202f1bb90daa4d7a4f2996abae51ad52.600x338.jpg?t=1779379786",
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1073440/ss_0b7bca9eb57693183f52c03390e2cb20238e91c0.600x338.jpg?t=1779379786"
-    ], trailerTitle: "Koikatsu Party — Official Steam Trailer",
-    description: "ม็อดภาษาไทยสำหรับ Koikatsu Party (โคอิคัตสึ! ปาร์ตี้) เกมจำลองชีวิตวัยเรียนและสร้างตัวละครอนิเมะ 3D ระดับละเอียดขั้นสุด ออกแบบตัวละครได้อิสระทุกสัดส่วน ทรงผม เสื้อผ้า เครื่องประดับ และบุคลิกนิสัย พร้อมสนุกกับกิจกรรมชมรมและการใช้ชีวิตในรั้วโรงเรียน แปลไทยครบทั้งระบบสร้างตัวละคร (Character Maker) หมวดหมู่การปรับแต่งร่างกายและใบหน้า เครื่องแต่งกาย บุคลิกภาพ บทสนทนาของตัวละคร เหตุการณ์ความสัมพันธ์ เมนู การตั้งค่า และ UI ทั้งหมด 100% พร้อมฟอนต์ไทยคมชัดอ่านง่าย (สถานะ: เร็ว ๆ นี้)",
-    changelog: ["เตรียมเปิดให้ดาวน์โหลดม็อดภาษาไทยเวอร์ชัน 1.0 เร็ว ๆ นี้", "แปลระบบสร้างตัวละคร (Character Maker) หมวดเสื้อผ้า ทรงผม และส่วนปรับแต่งทั้งหมด", "แปลบทสนทนา บุคลิกตัวละคร เมนู การตั้งค่า และ UI ครบ 100%"],
-    install: ["รออัปเดตลิงก์ดาวน์โหลดม็อดภาษาไทยเร็ว ๆ นี้", "เมื่อดาวน์โหลดแล้ว แตกไฟล์ .zip และนำไฟล์ไปวางทับในโฟลเดอร์ตัวเกมหลัก", "เปิดเกม Koikatsu Party แล้วสนุกกับเมนูและบทสนทนาภาษาไทยได้ทันที"],
-    sha: "รออัปเดตลิงก์ดาวน์โหลด", nexus: "", drive: "", mediafire: "",
-    post: "https://www.facebook.com/profile.php?id=61593924362608"
+    ],
+    "trailerTitle": "Koikatsu Party — Official Steam Trailer",
+    "description": "ม็อดภาษาไทยสำหรับ Koikatsu Party (โคอิคัตสึ! ปาร์ตี้) เกมจำลองชีวิตวัยเรียนและสร้างตัวละครอนิเมะ 3D ระดับละเอียดขั้นสุด ออกแบบตัวละครได้อิสระทุกสัดส่วน ทรงผม เสื้อผ้า เครื่องประดับ และบุคลิกนิสัย พร้อมสนุกกับกิจกรรมชมรมและการใช้ชีวิตในรั้วโรงเรียน แปลไทยครบทั้งระบบสร้างตัวละคร (Character Maker) หมวดหมู่การปรับแต่งร่างกายและใบหน้า เครื่องแต่งกาย บุคลิกภาพ บทสนทนาของตัวละคร เหตุการณ์ความสัมพันธ์ เมนู การตั้งค่า และ UI ทั้งหมด 100% พร้อมฟอนต์ไทยคมชัดอ่านง่าย",
+    "changelog": [
+      "เผยแพร่ม็อดภาษาไทยเวอร์ชัน 1.0 สำหรับ Steam บน MediaFire",
+      "แปลระบบสร้างตัวละคร (Character Maker) หมวดเสื้อผ้า ทรงผม และส่วนปรับแต่งทั้งหมด",
+      "แปลบทสนทนา บุคลิกตัวละคร เมนู การตั้งค่า และ UI ครบ 100%"
+    ],
+    "install": [
+      "ดาวน์โหลดไฟล์ Koikatsu_Party_Thai_Patch_v1.0.zip จากลิงก์ MediaFire และแตกไฟล์ .zip",
+      "นำไฟล์หรือโฟลเดอร์ภาษาไทยไปวางทับในโฟลเดอร์ตัวเกมหลัก (Steam: คลิกขวาที่ชื่อเกม > จัดการ > เปิดดูไฟล์ในเครื่อง)",
+      "เปิดเกม Koikatsu Party แล้วสนุกกับเมนูและบทสนทนาภาษาไทยได้ทันที"
+    ],
+    "sha": "ตรวจสอบรายละเอียดไฟล์บน MediaFire",
+    "nexus": "",
+    "drive": "",
+    "mediafire": "https://www.mediafire.com/file/pcj8rf1ejpdsaew/Koikatsu_Party_Thai_Patch_v1.0.zip/file",
+    "post": "https://www.mediafire.com/file/pcj8rf1ejpdsaew/Koikatsu_Party_Thai_Patch_v1.0.zip/file"
   },
   {
     id: "football-manager-27", title: "Football Manager 27", thaiTitle: "ฟุตบอล เมเนเจอร์ 27", code: "FM-038",

@@ -9,9 +9,9 @@ export const version = (value: string) => value === '—' ? 'ดูเวอร�
 export const date = (value: string) => new Intl.DateTimeFormat('th-TH-u-ca-gregory', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Bangkok' }).format(new Date(`${value}T00:00:00+07:00`));
 export const scheduledUnlocks: Record<string, { iso: string; shortLabel: string; fullLabel: string }> = {
   'langrisser-i-and-ii': {
-    iso: '2026-12-01T21:00:00+07:00',
-    shortLabel: '1 ธ.ค. · 21:00 น.',
-    fullLabel: 'วันที่ 1 ธันวาคม เวลา 21:00 น.',
+    iso: '2026-12-03T21:00:00+07:00',
+    shortLabel: '3 ธ.ค. · 21:00 น.',
+    fullLabel: 'วันที่ 3 ธันวาคม เวลา 21:00 น.',
   },
 };
 export const getScheduledUnlock = (mod?: Pick<Mod, 'id'>) => (mod ? scheduledUnlocks[mod.id] : undefined);
