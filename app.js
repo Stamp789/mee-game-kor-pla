@@ -1,5 +1,65 @@
 const mods = [
   {
+    "id": "blue-prince",
+    "title": "Blue Prince",
+    "thaiTitle": "บลู พรินซ์: ปริศนาคฤหาสน์ห้องที่ 46",
+    "code": "BP-047",
+    "version": "1.0",
+    "gameBuild": "Steam · PC",
+    "platform": "pc",
+    "source": "nexus",
+    "store": "https://store.steampowered.com/app/1569580/Blue_Prince/",
+    "purchaseLinks": [
+      {
+        "label": "ซื้อบน Steam",
+        "href": "https://store.steampowered.com/app/1569580/Blue_Prince/"
+      },
+      {
+        "label": "เปรียบเทียบราคาจากร้านทางการ",
+        "href": "https://isthereanydeal.com/search/?q=Blue%20Prince"
+      }
+    ],
+    "statusText": "พร้อมโหลด",
+    "date": "2026-12-01",
+    "popularity": 100,
+    "size": "ดูที่ Nexus Mods",
+    "translator": "มีเกมก็แปล By.Stamp Nattakit",
+    "category": "visual",
+    "tags": [
+      "Puzzle",
+      "Strategy",
+      "Mystery",
+      "แปลครบ"
+    ],
+    "colors": [
+      "#0f1f3d",
+      "#3b82f6"
+    ],
+    "cover": "assets/cover-blue-prince.jpg",
+    "gallery": [
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1569580/ss_7f4511e2454604568f545436f36674451fed6353.600x338.jpg?t=1794319403",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1569580/ss_d04f2e766f538d3680b28574ec97f06b3274aafc.600x338.jpg?t=1794319403",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1569580/ss_f35ec2c097bda6d0d1eb2846be6be0cfc4cdfcc8.600x338.jpg?t=1794319403"
+    ],
+    "trailerTitle": "Blue Prince — Official Steam Trailer",
+    "description": "ม็อดภาษาไทยสำหรับ Blue Prince สุดยอดเกมแนว Architectural Puzzle Strategy แห่งปี ที่พาคุณก้าวเข้าสู่คฤหาสน์ Mt. Holly อันลึกลับซึ่งผังห้องทุกห้องจะเปลี่ยนแปลงใหม่ในทุกเช้า วางแผนเลือกพิมพ์เขียวเปิดประตูทีละบาน สืบหาเบาะแส เอกสาร จดหมายลับ และไขปริศนาอันซับซ้อนเพื่อค้นหา “ห้องที่ 46” ในตำนาน แปลไทยจัดเต็มทั้งชื่อและคำอธิบายห้องทุกแบบ เอกสาร บันทึก จดหมาย ปริศนาคำใบ้ ไอเทม เมนู และ UI ทั้งหมด 100% พร้อมฟอนต์ไทยคมชัดอ่านง่าย (แผ่นที่ 47 แห่งโปรเจกต์ส่งท้าย 55 เกม)",
+    "changelog": [
+      "เผยแพร่ม็อดภาษาไทยเวอร์ชัน 1.0 สำหรับ Steam บน Nexus Mods (แผ่นที่ 47 แห่งโปรเจกต์ส่งท้าย 55 เกม)",
+      "แปลชื่อห้อง พิมพ์เขียว เอกสาร บันทึก จดหมายลับ และคำใบ้ปริศนาทั้งหมด",
+      "แปลไอเทม ระบบการเดินสำรวจ เมนู การตั้งค่า และ UI ครบ 100%"
+    ],
+    "install": [
+      "ดาวน์โหลดม็อดจากแท็บ Files บน Nexus Mods และแตกไฟล์ .zip",
+      "นำไฟล์หรือโฟลเดอร์ภาษาไทยไปวางทับในโฟลเดอร์ตัวเกมหลัก (Steam: คลิกขวาที่ชื่อเกม > จัดการ > เปิดดูไฟล์ในเครื่อง)",
+      "เปิดเกม Blue Prince ผ่าน Steam แล้วออกไขปริศนาคฤหาสน์ Mt. Holly เป็นภาษาไทยได้ทันที"
+    ],
+    "sha": "ตรวจสอบรายละเอียดไฟล์บน Nexus Mods",
+    "nexus": "https://www.nexusmods.com/blueprince/mods/47?tab=files",
+    "drive": "",
+    "mediafire": "",
+    "post": "https://www.nexusmods.com/blueprince/mods/47"
+  },
+  {
     "id": "langrisser-i-and-ii",
     "title": "Langrisser I & II",
     "thaiTitle": "แลงกริสเซอร์ I & II",
@@ -141,12 +201,12 @@ const mods = [
   },
   {
     id: "ys-viii-lacrimosa-of-dana", title: "Ys VIII: Lacrimosa of DANA", thaiTitle: "อีส VIII: ลาครีโมซา ออฟ ดาน่า", code: "YS-044",
-    version: "1.0", gameBuild: "Steam · PC", platform: "pc", source: "drive", store: "https://store.steampowered.com/app/579180/Ys_VIII_Lacrimosa_of_DANA/",
+    version: "2.0", gameBuild: "Steam · PC", platform: "pc", source: "drive", store: "https://store.steampowered.com/app/579180/Ys_VIII_Lacrimosa_of_DANA/",
     purchaseLinks: [
       { label: "ซื้อบน Steam", href: "https://store.steampowered.com/app/579180/Ys_VIII_Lacrimosa_of_DANA/" },
       { label: "เปรียบเทียบราคาจากร้านทางการ", href: "https://isthereanydeal.com/search/?q=Ys%20VIII%3A%20Lacrimosa%20of%20DANA" }
     ],
-    statusText: "พร้อมโหลด", date: "2026-11-22", popularity: 100, size: "ดูที่ Google Drive", translator: "มีเกมก็แปล By.Stamp Nattakit",
+    statusText: "พร้อมโหลด", date: "2026-12-01", popularity: 100, size: "ดูที่ Google Drive", translator: "มีเกมก็แปล By.Stamp Nattakit",
     category: "action", tags: ["Action RPG", "Adventure", "Anime", "แปลครบ"], colors: ["#0c192c", "#0284c7"], cover: "assets/cover-ys-viii-lacrimosa-of-dana.png",
     gallery: [
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/579180/ss_b9edf7c7049f10b352eb5104893c87bebd06ace4.600x338.jpg?t=1732666782",
@@ -154,7 +214,7 @@ const mods = [
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/579180/ss_6939bbd6bdd662090d8e03dfc5fce86516818b83.600x338.jpg?t=1732666782"
     ], trailerTitle: "Ys VIII: Lacrimosa of DANA — Official Steam Trailer",
     description: "ม็อดภาษาไทยสำหรับ Ys VIII: Lacrimosa of DANA (อีส VIII: ลาครีโมซา ออฟ ดาน่า) สุดยอดเกม Action RPG ระดับตำนานจาก Nihon Falcom ติดตามการผจญภัยของ อดอล คริสติน ที่เรืออับปางมาติดเกาะต้องสาปเซเรน รวบรวมผู้รอดชีวิต สร้างหมู่บ้าน ค้นหาความลับของอารยธรรมโบราณและสาวงามปริศนานามว่า ดาน่า ในความฝัน แปลไทยจัดเต็มทั้งเนื้อเรื่องหลัก เควสต์ย่อย บทสนทนาตัวละคร ระบบต่อสู้ สกิล ไอเทม อุปกรณ์ เมนู และ UI ทั้งหมด 100% พร้อมฟอนต์ไทยคมชัดอ่านสบายตา",
-    changelog: ["เผยแพร่ม็อดภาษาไทยเวอร์ชัน 1.0 สำหรับ Steam บน Google Drive (เปิดให้ดาวน์โหลดวันที่ 23/11/69 เวลา 12:00 น.)","แปลเนื้อเรื่องหลัก เควสต์ผู้รอดชีวิต และบทสนทนาทั้งหมด","แปลระบบต่อสู้ สกิล ไอเทม อุปกรณ์ เมนู และ UI ครบ 100%"],
+    changelog: ["อัปเดตม็อดภาษาไทยเวอร์ชัน 2.0 สำหรับ Steam บน Google Drive", "เผยแพร่ม็อดภาษาไทยเวอร์ชัน 1.0 สำหรับ Steam บน Google Drive (เปิดให้ดาวน์โหลดวันที่ 23/11/69 เวลา 12:00 น.)","แปลเนื้อเรื่องหลัก เควสต์ผู้รอดชีวิต และบทสนทนาทั้งหมด","แปลระบบต่อสู้ สกิล ไอเทม อุปกรณ์ เมนู และ UI ครบ 100%"],
     install: ["ดาวน์โหลดไฟล์ม็อดภาษาไทยจากลิงก์ Google Drive (เปิดให้ดาวน์โหลด 23/11/69 เวลา 12:00 น.) และแตกไฟล์ .zip","นำไฟล์หรือโฟลเดอร์ภาษาไทยไปวางทับในโฟลเดอร์ตัวเกมหลัก (Steam: คลิกขวาที่ชื่อเกม > จัดการ > เปิดดูไฟล์ในเครื่อง)","เปิดเกม Ys VIII: Lacrimosa of DANA แล้วสนุกกับการผจญภัยภาษาไทยได้ทันที"],
     sha: "ตรวจสอบรายละเอียดไฟล์บน Google Drive", nexus: "", drive: "https://drive.google.com/file/d/1djowH0hJXqrcFrysChOSHLAeen2wCUZL/view?usp=sharing", mediafire: "",
     post: "https://drive.google.com/file/d/1djowH0hJXqrcFrysChOSHLAeen2wCUZL/view?usp=sharing"
@@ -282,20 +342,20 @@ const mods = [
   },
   {
     id: "football-manager-27", title: "Football Manager 27", thaiTitle: "ฟุตบอล เมเนเจอร์ 27", code: "FM-038",
-    version: "1.5", gameBuild: "Steam · PC", platform: "pc", source: "nexus", store: "https://store.steampowered.com/app/4530370/Football_Manager_27/",
+    version: "1.5 + Thai League 1.0", gameBuild: "Steam · PC", platform: "pc", source: "nexus", store: "https://store.steampowered.com/app/4530370/Football_Manager_27/",
     purchaseLinks: [
       { label: "ซื้อบน Steam", href: "https://store.steampowered.com/app/4530370/Football_Manager_27/" },
       { label: "เปรียบเทียบราคาจากร้านทางการ", href: "https://isthereanydeal.com/search/?q=Football%20Manager%2027" }
     ],
-    statusText: "พร้อมโหลด", date: "2026-11-20", popularity: 100, size: "ดูที่ Nexus Mods", translator: "มีเกมก็แปล By.Stamp Nattakit",
-    category: "visual", tags: ["Simulation", "Sports", "Management", "แปลครบ"], colors: ["#160d29", "#7b2cbf"], cover: "assets/cover-football-manager-27.png",
+    statusText: "พร้อมโหลด", date: "2026-12-01", popularity: 100, size: "ดูที่ Nexus Mods", translator: "มีเกมก็แปล By.Stamp Nattakit",
+    category: "visual", tags: ["Simulation", "Sports", "Management", "แปลครบ", "Thai League"], colors: ["#160d29", "#7b2cbf"], cover: "assets/cover-football-manager-27.png",
     gallery: [
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4530370/5aa99feabe3f860d4e52f4ae234c51195cfff1ca/ss_5aa99feabe3f860d4e52f4ae234c51195cfff1ca.600x338.jpg?t=1793982134",
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4530370/863d78e6d8295701ce0bd395ef4717a7e7ad2868/ss_863d78e6d8295701ce0bd395ef4717a7e7ad2868.600x338.jpg?t=1793982134",
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4530370/acb06ebdf3f9249294e48042d374dbdf77808b7f/ss_acb06ebdf3f9249294e48042d374dbdf77808b7f.600x338.jpg?t=1793982134"
     ], trailerTitle: "Football Manager 27 — Official Steam Trailer",
     description: "ม็อดภาษาไทยสำหรับ Football Manager 27 สุดยอดเกมจำลองการบริหารจัดการสโมสรฟุตบอลระดับโลกจาก Sports Interactive และ SEGA สวมบทผู้จัดการทีมวางแผนแท็กติก แก้เกมข้างสนาม ซื้อขายนักเตะ ปั้นดาวรุ่ง พูดคุยปลุกใจลูกทีมในห้องแต่งตัว และให้สัมภาษณ์สื่อมวลชน แปลไทยจัดเต็มพร้อมตัวติดตั้งใช้งานง่าย ครอบคลุมทั้งเมนูการบริหารสโมสร แท็กติก บทบาทนักเตะ ค่าพลัง รายงานแมวมอง การเจรจาสัญญา ข่าวสารในวงการฟุตบอล บทสนทนาการประชุมทีม สัมภาษณ์สื่อมวลชน การฝึกซ้อม และ UI ทั้งหมด 100% พร้อมฟอนต์ไทยคมชัดอ่านง่าย",
-    changelog: ["อัปเดตม็อดภาษาไทยเวอร์ชัน 1.5 บน Nexus Mods", "อัปเดตม็อดภาษาไทยเวอร์ชัน 1.4 บน Nexus Mods", "อัปเดตม็อดภาษาไทยเวอร์ชัน 1.3 บน Nexus Mods", "เผยแพร่ม็อดภาษาไทยเวอร์ชัน 1.0 (ไฟล์แพ็กเกจพร้อมติดตั้ง) บน Nexus Mods", "แปลเมนูการจัดการสโมสร แผนการเล่น บทบาทตำแหน่ง และค่าพลังนักเตะทั้งหมด", "แปลข่าวสาร รายงานแมวมอง การเจรจาซื้อขาย บทสัมภาษณ์สื่อ และ UI ครบ 100%"],
+    changelog: ["เพิ่มม็อด FM27 Thai League V 1.0 (ไทยลีก) บน Nexus Mods", "อัปเดตม็อดภาษาไทยเวอร์ชัน 1.5 บน Nexus Mods", "อัปเดตม็อดภาษาไทยเวอร์ชัน 1.4 บน Nexus Mods", "อัปเดตม็อดภาษาไทยเวอร์ชัน 1.3 บน Nexus Mods", "เผยแพร่ม็อดภาษาไทยเวอร์ชัน 1.0 (ไฟล์แพ็กเกจพร้อมติดตั้ง) บน Nexus Mods", "แปลเมนูการจัดการสโมสร แผนการเล่น บทบาทตำแหน่ง และค่าพลังนักเตะทั้งหมด", "แปลข่าวสาร รายงานแมวมอง การเจรจาซื้อขาย บทสัมภาษณ์สื่อ และ UI ครบ 100%"],
     install: ["ดาวน์โหลดไฟล์ FM27_Thai_Mod จากลิงก์ Nexus Mods และแตกไฟล์ .zip", "รันตัวติดตั้งหรือทำตามขั้นตอนในไฟล์คู่มือเพื่อนำไฟล์ภาษาไทยไปติดตั้งในโฟลเดอร์เกม Football Manager 27", "เปิดเกม Football Manager 27 เลือกภาษาไทยในหน้าตั้งค่า แล้วเริ่มคุมทีมคว้าแชมป์ได้ทันที"],
     sha: "ตรวจสอบรายละเอียดไฟล์บน Nexus Mods", nexus: "https://www.nexusmods.com/mods/2?game_id=10976", drive: "", mediafire: "",
     post: "https://www.nexusmods.com/mods/2?game_id=10976"
@@ -782,12 +842,12 @@ const mods = [
   },
   {
     id: "songs-of-glimmerwick", title: "Songs of Glimmerwick", thaiTitle: "ซองส์ ออฟ กลิมเมอร์วิก", code: "SG-015",
-    version: "1.8", gameBuild: "Steam · PC", platform: "pc", source: "nexus", store: "https://store.steampowered.com/app/1706510/Songs_of_Glimmerwick/",
+    version: "1.9", gameBuild: "Steam · PC", platform: "pc", source: "nexus", store: "https://store.steampowered.com/app/1706510/Songs_of_Glimmerwick/",
     purchaseLinks: [
       { label: "ซื้อบน Steam", href: "https://store.steampowered.com/app/1706510/Songs_of_Glimmerwick/" },
       { label: "เปรียบเทียบราคาจากร้านทางการ", href: "https://isthereanydeal.com/search/?q=Songs%20of%20Glimmerwick" }
     ],
-    statusText: "พร้อมโหลด", date: "2026-11-28", popularity: 100, size: "ดูที่ Nexus Mods", translator: "มีเกมก็แปล By.Stamp Nattakit",
+    statusText: "พร้อมโหลด", date: "2026-12-01", popularity: 100, size: "ดูที่ Nexus Mods", translator: "มีเกมก็แปล By.Stamp Nattakit",
     category: "visual", tags: ["Cozy", "RPG", "Life Sim", "แปลครบ"], colors: ["#111d33", "#4382c4"], cover: "assets/cover-songs-of-glimmerwick.jpg",
     gallery: [
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1706510/8f81aa9749570b1101434d289e65923e8d0ad3ed/ss_8f81aa9749570b1101434d289e65923e8d0ad3ed.600x338.jpg?t=1790786083",
@@ -795,7 +855,7 @@ const mods = [
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1706510/d1679309c946e407de8e9a7f0caef1cf9710f3d9/ss_d1679309c946e407de8e9a7f0caef1cf9710f3d9.600x338.jpg?t=1790786083"
     ], trailerTitle: "Songs of Glimmerwick — Official Trailer",
     description: "ม็อดภาษาไทยสำหรับ Songs of Glimmerwick เกมแนว Cozy RPG x Witch Life Sim ภาพลายเส้นนิทาน 2D สุดละมุน ดำดิ่งสู่ชีวิตนักเรียนในสถาบันเวทมนตร์กลิมเมอร์วิค ฝึกเป่าขลุ่ยร่ายคาถา ดูแลสวนพฤกษาเวท ผูกมิตรกับเพื่อนร่วมชั้น ทำเควสต์ และไขปริศนาสุดอบอุ่นหัวใจ แปลไทยให้อินกับทุกตัวโน้ต เรื่องราว และระบบการเล่นแบบเพลินตา",
-    changelog: ["อัปเดตม็อดภาษาไทยเวอร์ชัน 1.8 เผยแพร่บน Nexus Mods", "อัปเดตม็อดภาษาไทยเวอร์ชัน 1.7 เผยแพร่บน Nexus Mods", "อัปเดตม็อดภาษาไทยเวอร์ชัน 1.5 เผยแพร่บน Nexus Mods", "อัปเดตม็อดภาษาไทยเวอร์ชัน 1.3 ปรับปรุงบทแปลและเนื้อหาในเกมให้สมบูรณ์ยิ่งขึ้น", "อัปเดตม็อดภาษาไทยเวอร์ชัน 1.2 ปรับปรุงบทแปลและเนื้อหาในเกม", "เผยแพร่ม็อดภาษาไทยเวอร์ชัน 1.0 สำหรับ Steam", "แปลเนื้อเรื่องหลัก บทสนทนาเพื่อนร่วมชั้น และเควสต์ชาวเมืองทั้งหมด", "แปลบทเพลงเวทมนตร์ โน้ตเพลง พืชพรรณเวท ไอเทม วัตถุดิบปรุงยา สมุดบันทึก เมนู และ UI ครบ 100%"],
+    changelog: ["อัปเดตม็อดภาษาไทยเวอร์ชัน 1.9 เผยแพร่บน Nexus Mods", "อัปเดตม็อดภาษาไทยเวอร์ชัน 1.8 เผยแพร่บน Nexus Mods", "อัปเดตม็อดภาษาไทยเวอร์ชัน 1.7 เผยแพร่บน Nexus Mods", "อัปเดตม็อดภาษาไทยเวอร์ชัน 1.5 เผยแพร่บน Nexus Mods", "อัปเดตม็อดภาษาไทยเวอร์ชัน 1.3 ปรับปรุงบทแปลและเนื้อหาในเกมให้สมบูรณ์ยิ่งขึ้น", "อัปเดตม็อดภาษาไทยเวอร์ชัน 1.2 ปรับปรุงบทแปลและเนื้อหาในเกม", "เผยแพร่ม็อดภาษาไทยเวอร์ชัน 1.0 สำหรับ Steam", "แปลเนื้อเรื่องหลัก บทสนทนาเพื่อนร่วมชั้น และเควสต์ชาวเมืองทั้งหมด", "แปลบทเพลงเวทมนตร์ โน้ตเพลง พืชพรรณเวท ไอเทม วัตถุดิบปรุงยา สมุดบันทึก เมนู และ UI ครบ 100%"],
     install: ["ดาวน์โหลดม็อดจากแท็บ Files บน Nexus Mods", "แตกไฟล์ .zip ที่ดาวน์โหลดมา", "นำไฟล์ไปวางทับในโฟลเดอร์ตัวเกมหลัก (Steam: คลิกขวาที่ชื่อเกม > จัดการ > เปิดดูไฟล์ในเครื่อง)", "เข้าเกมแล้วไปเริ่มเทอมใหม่ในโรงเรียนเวทมนตร์ได้ทันที"],
     sha: "ตรวจสอบรายละเอียดไฟล์บน Nexus Mods", nexus: "https://www.nexusmods.com/songsofglimmerwick/mods/4?tab=files", drive: "",
     post: "https://www.nexusmods.com/songsofglimmerwick/mods/4?tab=files"

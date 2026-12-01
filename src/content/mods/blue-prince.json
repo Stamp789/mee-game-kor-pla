@@ -1,0 +1,60 @@
+{
+  "id": "blue-prince",
+  "title": "Blue Prince",
+  "thaiTitle": "บลู พรินซ์: ปริศนาคฤหาสน์ห้องที่ 46",
+  "code": "BP-047",
+  "version": "1.0",
+  "gameBuild": "Steam · PC",
+  "platform": "pc",
+  "source": "nexus",
+  "store": "https://store.steampowered.com/app/1569580/Blue_Prince/",
+  "purchaseLinks": [
+    {
+      "label": "ซื้อบน Steam",
+      "href": "https://store.steampowered.com/app/1569580/Blue_Prince/"
+    },
+    {
+      "label": "เปรียบเทียบราคาจากร้านทางการ",
+      "href": "https://isthereanydeal.com/search/?q=Blue%20Prince"
+    }
+  ],
+  "statusText": "พร้อมโหลด",
+  "date": "2026-12-01",
+  "popularity": 100,
+  "size": "ดูที่ Nexus Mods",
+  "translator": "มีเกมก็แปล By.Stamp Nattakit",
+  "category": "visual",
+  "tags": [
+    "Puzzle",
+    "Strategy",
+    "Mystery",
+    "แปลครบ"
+  ],
+  "colors": [
+    "#0f1f3d",
+    "#3b82f6"
+  ],
+  "cover": "assets/cover-blue-prince.jpg",
+  "gallery": [
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1569580/ss_7f4511e2454604568f545436f36674451fed6353.600x338.jpg?t=1794319403",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1569580/ss_d04f2e766f538d3680b28574ec97f06b3274aafc.600x338.jpg?t=1794319403",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1569580/ss_f35ec2c097bda6d0d1eb2846be6be0cfc4cdfcc8.600x338.jpg?t=1794319403"
+  ],
+  "trailerTitle": "Blue Prince — Official Steam Trailer",
+  "description": "ม็อดภาษาไทยสำหรับ Blue Prince สุดยอดเกมแนว Architectural Puzzle Strategy แห่งปี ที่พาคุณก้าวเข้าสู่คฤหาสน์ Mt. Holly อันลึกลับซึ่งผังห้องทุกห้องจะเปลี่ยนแปลงใหม่ในทุกเช้า วางแผนเลือกพิมพ์เขียวเปิดประตูทีละบาน สืบหาเบาะแส เอกสาร จดหมายลับ และไขปริศนาอันซับซ้อนเพื่อค้นหา “ห้องที่ 46” ในตำนาน แปลไทยจัดเต็มทั้งชื่อและคำอธิบายห้องทุกแบบ เอกสาร บันทึก จดหมาย ปริศนาคำใบ้ ไอเทม เมนู และ UI ทั้งหมด 100% พร้อมฟอนต์ไทยคมชัดอ่านง่าย (แผ่นที่ 47 แห่งโปรเจกต์ส่งท้าย 55 เกม)",
+  "changelog": [
+    "เผยแพร่ม็อดภาษาไทยเวอร์ชัน 1.0 สำหรับ Steam บน Nexus Mods (แผ่นที่ 47 แห่งโปรเจกต์ส่งท้าย 55 เกม)",
+    "แปลชื่อห้อง พิมพ์เขียว เอกสาร บันทึก จดหมายลับ และคำใบ้ปริศนาทั้งหมด",
+    "แปลไอเทม ระบบการเดินสำรวจ เมนู การตั้งค่า และ UI ครบ 100%"
+  ],
+  "install": [
+    "ดาวน์โหลดม็อดจากแท็บ Files บน Nexus Mods และแตกไฟล์ .zip",
+    "นำไฟล์หรือโฟลเดอร์ภาษาไทยไปวางทับในโฟลเดอร์ตัวเกมหลัก (Steam: คลิกขวาที่ชื่อเกม > จัดการ > เปิดดูไฟล์ในเครื่อง)",
+    "เปิดเกม Blue Prince ผ่าน Steam แล้วออกไขปริศนาคฤหาสน์ Mt. Holly เป็นภาษาไทยได้ทันที"
+  ],
+  "sha": "ตรวจสอบรายละเอียดไฟล์บน Nexus Mods",
+  "nexus": "https://www.nexusmods.com/blueprince/mods/47?tab=files",
+  "drive": "",
+  "mediafire": "",
+  "post": "https://www.nexusmods.com/blueprince/mods/47"
+}
