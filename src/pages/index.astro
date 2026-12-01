@@ -6,7 +6,7 @@ import ModCard from '../components/ModCard.astro';
 import Icon from '../components/Icon.astro';
 import { getMods, url, modUrl, cover, date } from '../lib/mods';
 const mods = await getMods();
-const targetTotal = 54;
+const targetTotal = 55;
 const remaining = Math.max(0, targetTotal - mods.length);
 const featured = mods.slice(0, 6);
 const showing = mods.slice(0, 8);
