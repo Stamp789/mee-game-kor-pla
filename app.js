@@ -1,5 +1,65 @@
 const mods = [
   {
+    "id": "ys-ix-monstrum-nox",
+    "title": "Ys IX: Monstrum Nox",
+    "thaiTitle": "อีส IX: มอนสตรัม น็อกซ์",
+    "code": "YS-048",
+    "version": "1.0",
+    "gameBuild": "Steam · PC",
+    "platform": "pc",
+    "source": "nexus",
+    "store": "https://store.steampowered.com/app/1351630/Ys_IX_Monstrum_Nox/",
+    "purchaseLinks": [
+      {
+        "label": "ซื้อบน Steam",
+        "href": "https://store.steampowered.com/app/1351630/Ys_IX_Monstrum_Nox/"
+      },
+      {
+        "label": "เปรียบเทียบราคาจากร้านทางการ",
+        "href": "https://isthereanydeal.com/search/?q=Ys%20IX%3A%20Monstrum%20Nox"
+      }
+    ],
+    "statusText": "พร้อมโหลด",
+    "date": "2026-12-04",
+    "popularity": 100,
+    "size": "ดูที่ Nexus Mods",
+    "translator": "มีเกมก็แปล By.Stamp Nattakit",
+    "category": "action",
+    "tags": [
+      "Action RPG",
+      "JRPG",
+      "Anime",
+      "แปลครบ"
+    ],
+    "colors": [
+      "#1c1226",
+      "#ef4444"
+    ],
+    "cover": "assets/cover-ys-ix-monstrum-nox.png",
+    "gallery": [
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1351630/ss_dafb9a0899961c3ba2efddab1f75514faf223e07.600x338.jpg?t=1770428482",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1351630/ss_06fc2d97514b20af8f2bfa425c2d0a2288c1501.600x338.jpg?t=1770428482",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1351630/ss_4e739a400c611c58c9a0056d425b3fdc868af72c.600x338.jpg?t=1770428482"
+    ],
+    "trailerTitle": "Ys IX: Monstrum Nox — Official Steam Trailer",
+    "description": "ม็อดภาษาไทยสำหรับ Ys IX: Monstrum Nox (อีส IX: มอนสตรัม น็อกซ์) สุดยอดเกม Action JRPG ความเร็วสูงจาก Nihon Falcom สานต่อตำนานนักผจญภัยผมแดง อดอล คริสติน (Adol Christin) เมื่อเขาถูกจองจำในมหานครคุก Balduq และต้องคำสาปให้กลายเป็น “Monstrum” ผู้ครอบครองพลังเหนือธรรมชาติ Crimson King ร่วมมือกับเหล่าผู้ต้องสาปทั้ง 6 ออกทะยานเหนือหลังคาเมือง ไขปริศนาแห่งราตรี Grimwald Nox และค้นหาความจริงเบื้องหลังนครคุก แปลไทยจัดเต็มทั้งเนื้อเรื่องหลัก บทสนทนา คัตซีน เควสต์ชาวเมือง พลังพิเศษ Gifts สกิล อาวุธ อุปกรณ์ ไอเทม สมุดบันทึก เมนู และ UI ทั้งหมด 100% พร้อมฟอนต์ไทยคมชัดสวยงาม",
+    "changelog": [
+      "เผยแพร่ม็อดภาษาไทยเวอร์ชัน 1.0 สำหรับ Steam บน Nexus Mods",
+      "แปลเนื้อเรื่องหลัก คัตซีน บทสนทนาตัวละคร และเควสต์ย่อยทั่วเมือง Balduq ทั้งหมด",
+      "แปลระบบต่อสู้ พลังพิเศษ Monstrum Gifts สกิล ไอเทม สมุดบันทึก เมนู และ UI ครบ 100%"
+    ],
+    "install": [
+      "ดาวน์โหลดม็อดจากแท็บ Files บน Nexus Mods และแตกไฟล์ .zip",
+      "นำไฟล์หรือโฟลเดอร์ภาษาไทยไปวางทับในโฟลเดอร์ตัวเกมหลัก (Steam: คลิกขวาที่ชื่อเกม > จัดการ > เปิดดูไฟล์ในเครื่อง)",
+      "เปิดเกม Ys IX: Monstrum Nox ผ่าน Steam แล้วออกทะยานเหนือนครคุก Balduq เป็นภาษาไทยได้ทันที"
+    ],
+    "sha": "ตรวจสอบรายละเอียดไฟล์บน Nexus Mods",
+    "nexus": "https://www.nexusmods.com/ysix/mods/26?tab=files",
+    "drive": "",
+    "mediafire": "",
+    "post": "https://www.nexusmods.com/ysix/mods/26?published=1"
+  },
+  {
     "id": "blue-prince",
     "title": "Blue Prince",
     "thaiTitle": "บลู พรินซ์: ปริศนาคฤหาสน์ห้องที่ 46",
@@ -79,10 +139,10 @@ const mods = [
         "href": "https://isthereanydeal.com/search/?q=Langrisser%20I%20%26%20II"
       }
     ],
-    "statusText": "พร้อมโหลด",
+    "statusText": "เร็ว ๆ นี้",
     "date": "2026-11-30",
     "popularity": 100,
-    "size": "ดูที่ Nexus Mods",
+    "size": "เร็ว ๆ นี้",
     "translator": "มีเกมก็แปล By.Stamp Nattakit",
     "category": "action",
     "tags": [
@@ -102,22 +162,22 @@ const mods = [
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1060220/ss_9c3b74199c45e608e3c0207182497f336df8abc5.600x338.jpg?t=1732585229"
     ],
     "trailerTitle": "Langrisser I & II — Official Steam Trailer",
-    "description": "ม็อดภาษาไทยสำหรับ Langrisser I & II มหากาพย์เกมวางแผนกลยุทธ์สงคราม Tactical SRPG ระดับตำนานฉบับรีเมก HD ครบทั้ง 2 ภาคในชุดเดียว สัมผัสศึกชิงดาบศักดิ์สิทธิ์ Langrisser และดาบมาร Alhazard ตั้งแต่การกอบกู้อาณาจักรของเจ้าชาย Ledin ในภาคที่ 1 สู่ชะตากรรมหลายเส้นทางของ Elwin ในภาคที่ 2 ที่ทุกการตัดสินใจเปลี่ยนฝั่งพันธมิตรและฉากจบได้อย่างอิสระ แปลไทยจัดเต็มครบทั้ง Langrisser I และ Langrisser II เนื้อเรื่องหลักทุกเส้นทาง ตัวเลือกแตกแขนงชะตากรรม บทสนทนา ระบบเปลี่ยนคลาส ผังสายอาชีพ ทหารรับจ้าง เวทมนตร์ สกิล ไอเทม เมนู และ UI ทั้งหมด 100% พร้อมฟอนต์ไทยคมชัดสวยงาม (แผ่นที่ 46 แห่งโปรเจกต์ส่งท้าย 54 เกม)",
+    "description": "ม็อดภาษาไทยสำหรับ Langrisser I & II มหากาพย์เกมวางแผนกลยุทธ์สงคราม Tactical SRPG ระดับตำนานฉบับรีเมก HD ครบทั้ง 2 ภาคในชุดเดียว สัมผัสศึกชิงดาบศักดิ์สิทธิ์ Langrisser และดาบมาร Alhazard ตั้งแต่การกอบกู้อาณาจักรของเจ้าชาย Ledin ในภาคที่ 1 สู่ชะตากรรมหลายเส้นทางของ Elwin ในภาคที่ 2 ที่ทุกการตัดสินใจเปลี่ยนฝั่งพันธมิตรและฉากจบได้อย่างอิสระ แปลไทยจัดเต็มครบทั้ง Langrisser I และ Langrisser II เนื้อเรื่องหลักทุกเส้นทาง ตัวเลือกแตกแขนงชะตากรรม บทสนทนา ระบบเปลี่ยนคลาส ผังสายอาชีพ ทหารรับจ้าง เวทมนตร์ สกิล ไอเทม เมนู และ UI ทั้งหมด 100% พร้อมฟอนต์ไทยคมชัดสวยงาม (สถานะ: เร็ว ๆ นี้)",
     "changelog": [
-      "เผยแพร่ม็อดภาษาไทยเวอร์ชัน 1.0 สำหรับ Steam บน Nexus Mods (แผ่นที่ 46 แห่งโปรเจกต์ส่งท้าย 55 เกม)",
+      "เตรียมเปิดให้ดาวน์โหลดม็อดภาษาไทยเวอร์ชัน 1.0 เร็ว ๆ นี้",
       "แปลเนื้อเรื่องหลักครบทั้งภาค Langrisser I และ Langrisser II รวมถึงเส้นทางเนื้อเรื่องแยกทุกสายและฉากจบทั้งหมด",
       "แปลระบบเปลี่ยนคลาส ผังสายอาชีพ ทหารรับจ้าง สกิล เวทมนตร์ อุปกรณ์ ไอเทม เมนู และ UI ครบ 100%"
     ],
     "install": [
-      "ดาวน์โหลดม็อดจากแท็บ Files บน Nexus Mods และแตกไฟล์ .zip",
-      "นำไฟล์หรือโฟลเดอร์ภาษาไทยไปวางทับในโฟลเดอร์ตัวเกมหลัก (Steam: คลิกขวาที่ชื่อเกม > จัดการ > เปิดดูไฟล์ในเครื่อง)",
+      "รออัปเดตลิงก์ดาวน์โหลดม็อดภาษาไทยเร็ว ๆ นี้",
+      "เมื่อดาวน์โหลดแล้ว แตกไฟล์ .zip และนำไฟล์ไปวางทับในโฟลเดอร์ตัวเกมหลัก",
       "เปิดเกม Langrisser I & II ผ่าน Steam แล้วบัญชาการศึกดาบศักดิ์สิทธิ์เป็นภาษาไทยได้ทันที"
     ],
-    "sha": "ตรวจสอบรายละเอียดไฟล์บน Nexus Mods",
-    "nexus": "https://www.nexusmods.com/mods/1?game_id=11301&tab=files",
+    "sha": "รออัปเดตลิงก์ดาวน์โหลด",
+    "nexus": "",
     "drive": "",
     "mediafire": "",
-    "post": "https://www.nexusmods.com/mods/1?game_id=11301&published=1"
+    "post": "https://www.facebook.com/profile.php?id=61593924362608"
   },
   {
     "id": "disgaea-2-pc",
