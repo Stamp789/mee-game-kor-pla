@@ -301,7 +301,7 @@ const finalChapters = sortedPool.map((item, idx) => {
   };
 });
 
-const currentCount = mods.length;
+const currentCount = mods.filter(hasDownload).length;
 const releasedInFinal = finalChapters.filter(c => c.released).length;
 const remainingCount = finalChapters.filter(c => !c.released).length;
 const baseShutterPct = Math.min(96, Math.round((currentCount / targetCount) * 76));

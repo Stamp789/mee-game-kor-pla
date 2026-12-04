@@ -6,8 +6,9 @@ import ModCard from '../components/ModCard.astro';
 import Icon from '../components/Icon.astro';
 import { getMods, url, modUrl, cover, date } from '../lib/mods';
 const mods = await getMods();
+const readyCount = mods.filter(m => m.statusText !== 'เร็ว ๆ นี้' && Boolean(m.nexus || m.drive || m.mediafire)).length;
 const targetTotal = 55;
-const remaining = Math.max(0, targetTotal - mods.length);
+const remaining = Math.max(0, targetTotal - readyCount);
 const featured = mods.slice(0, 6);
 const showing = mods.slice(0, 8);
 const shelf = mods.slice(0, 8);
@@ -16,7 +17,7 @@ const shelf = mods.slice(0, 8);
   <section class="street" aria-labelledby="shop-title">
     <div class="neon-sign">
       <h1 id="shop-title" class="neon-main">มีเกมก็แป<span class="neon-flicker-char">ล</span></h1>
-      <p class="neon-sub"><span>ร้านเกมหน้าปากซอย</span><i>•</i><span>{mods.length}/{targetTotal} แผ่น</span><i>•</i><span>คืนสุดท้ายก่อนปิดร้าน</span></p>
+      <p class="neon-sub"><span>ร้านเกมหน้าปากซอย</span><i>•</i><span>{readyCount}/{targetTotal} แผ่น</span><i>•</i><span>คืนสุดท้ายก่อนปิดร้าน</span></p>
     </div>
     <div class="street-farewell-banner">
       <a href="#final-countdown" class="street-farewell-pill">
@@ -24,7 +25,7 @@ const shelf = mods.slice(0, 8);
         <strong>เปิดอ่านบันทึกนับถอยหลัง {remaining} แผ่นสุดท้าย (แผ่นที่ 45 – {targetTotal}) ↓</strong>
       </a>
     </div>
-    <Billboard mods={featured} total={mods.length} />
+    <Billboard mods={featured} total={readyCount} />
     <div class="awning" aria-hidden="true"></div>
   </section>
 
