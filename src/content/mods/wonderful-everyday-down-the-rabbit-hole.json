@@ -1,0 +1,60 @@
+{
+  "id": "wonderful-everyday-down-the-rabbit-hole",
+  "title": "Wonderful Everyday Down the Rabbit-Hole",
+  "thaiTitle": "วันเดอร์ฟูล เอฟวรีเดย์: โพรงกระต่ายสู่ฟากฟ้าและโลกใบเดิม",
+  "code": "WE-049",
+  "version": "1.0",
+  "gameBuild": "Steam · PC",
+  "platform": "pc",
+  "source": "mediafire",
+  "store": "https://store.steampowered.com/app/658620/Wonderful_Everyday_Down_the_RabbitHole/",
+  "purchaseLinks": [
+    {
+      "label": "ซื้อบน Steam",
+      "href": "https://store.steampowered.com/app/658620/Wonderful_Everyday_Down_the_RabbitHole/"
+    },
+    {
+      "label": "เปรียบเทียบราคาจากร้านทางการ",
+      "href": "https://isthereanydeal.com/search/?q=Wonderful%20Everyday%20Down%20the%20Rabbit-Hole"
+    }
+  ],
+  "statusText": "พร้อมโหลด",
+  "date": "2026-12-05",
+  "popularity": 100,
+  "size": "ดูที่ MediaFire",
+  "translator": "มีเกมก็แปล By.Stamp Nattakit",
+  "category": "visual",
+  "tags": [
+    "Visual Novel",
+    "Psychological",
+    "Mystery",
+    "แปลครบ"
+  ],
+  "colors": [
+    "#171d30",
+    "#3b82f6"
+  ],
+  "cover": "assets/cover-wonderful-everyday-down-the-rabbit-hole.png",
+  "gallery": [
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/658620/ss_f9de4a882e3f853618d71323c7a05bccb1efc999.600x338.jpg?t=1790569056",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/658620/ss_26074e2754f3a5d914441bcf02783ae68a970910.600x338.jpg?t=1790569056",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/658620/ss_f159795610cd418a9be5c61202c00ac9c23fd370.600x338.jpg?t=1790569056"
+  ],
+  "trailerTitle": "Wonderful Everyday Down the Rabbit-Hole — Official Steam Trailer",
+  "description": "ม็อดภาษาไทยสำหรับ Wonderful Everyday Down the Rabbit-Hole (Subarashiki Hibi ~Furenzoku Sonzai~) สุดยอดเกมนิยายภาพ Visual Novel แนวปรัชญา จิตวิทยา และลึกลับระดับตำนานที่เล่าเรื่องราวผ่านมุมมองของหลายตัวละคร ตั้งคำถามถึงความหมายของตัวตน ความจริง และ “การใช้ชีวิตอย่างมีความสุข” ดำดิ่งลงสู่โพรงกระต่ายแห่งความทรงจำและปริศนาที่เชื่อมโยงกันทุกบท แปลไทยจัดเต็มครบทุกบทสนทนา บทบรรยายปรัชญา ตัวเลือกเส้นทาง ฉากจบ เมนู การตั้งค่า และ UI ทั้งหมด 100% พร้อมฟอนต์ไทยคมชัดอ่านสบายตา (แผ่นที่ 48 แห่งโปรเจกต์ส่งท้าย 55 เกม)",
+  "changelog": [
+    "เผยแพร่ม็อดภาษาไทยเวอร์ชัน 1.0 สำหรับ Steam บน MediaFire (แผ่นที่ 48 แห่งโปรเจกต์ส่งท้าย 55 เกม)",
+    "แปลเนื้อเรื่องหลักครบทุกบท บทบรรยายเชิงปรัชญา บทสนทนาตัวละคร และฉากจบทั้งหมด",
+    "แปลเมนู ระบบบันทึก การตั้งค่า และ UI ครบ 100%"
+  ],
+  "install": [
+    "ดาวน์โหลดไฟล์ Wonderful_Everyday_Down_the_Rabbit-Hole_ThaiMod_v1.0.zip จากลิงก์ MediaFire และแตกไฟล์ .zip",
+    "นำไฟล์หรือโฟลเดอร์ภาษาไทยไปวางทับในโฟลเดอร์ตัวเกมหลัก (Steam: คลิกขวาที่ชื่อเกม > จัดการ > เปิดดูไฟล์ในเครื่อง)",
+    "เปิดเกม Wonderful Everyday Down the Rabbit-Hole ผ่าน Steam แล้วสัมผัสเรื่องราวเป็นภาษาไทยได้ทันที"
+  ],
+  "sha": "ตรวจสอบรายละเอียดไฟล์บน MediaFire",
+  "nexus": "",
+  "drive": "",
+  "mediafire": "https://www.mediafire.com/file/d2xgce4yr50c97b/Wonderful_Everyday_Down_the_Rabbit-Hole_ThaiMod_v1.0.zip/file",
+  "post": "https://www.mediafire.com/file/d2xgce4yr50c97b/Wonderful_Everyday_Down_the_Rabbit-Hole_ThaiMod_v1.0.zip/file"
+}
