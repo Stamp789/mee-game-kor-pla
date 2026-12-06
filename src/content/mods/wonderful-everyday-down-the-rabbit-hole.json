@@ -3,7 +3,7 @@
   "title": "Wonderful Everyday Down the Rabbit-Hole",
   "thaiTitle": "วันเดอร์ฟูล เอฟวรีเดย์: โพรงกระต่ายสู่ฟากฟ้าและโลกใบเดิม",
   "code": "WE-049",
-  "version": "1.0",
+  "version": "1.3",
   "gameBuild": "Steam · PC",
   "platform": "pc",
   "source": "mediafire",
@@ -19,7 +19,7 @@
     }
   ],
   "statusText": "พร้อมโหลด",
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "popularity": 100,
   "size": "ดูที่ MediaFire",
   "translator": "มีเกมก็แปล By.Stamp Nattakit",
@@ -43,18 +43,19 @@
   "trailerTitle": "Wonderful Everyday Down the Rabbit-Hole — Official Steam Trailer",
   "description": "ม็อดภาษาไทยสำหรับ Wonderful Everyday Down the Rabbit-Hole (Subarashiki Hibi ~Furenzoku Sonzai~) สุดยอดเกมนิยายภาพ Visual Novel แนวปรัชญา จิตวิทยา และลึกลับระดับตำนานที่เล่าเรื่องราวผ่านมุมมองของหลายตัวละคร ตั้งคำถามถึงความหมายของตัวตน ความจริง และ “การใช้ชีวิตอย่างมีความสุข” ดำดิ่งลงสู่โพรงกระต่ายแห่งความทรงจำและปริศนาที่เชื่อมโยงกันทุกบท แปลไทยจัดเต็มครบทุกบทสนทนา บทบรรยายปรัชญา ตัวเลือกเส้นทาง ฉากจบ เมนู การตั้งค่า และ UI ทั้งหมด 100% พร้อมฟอนต์ไทยคมชัดอ่านสบายตา (แผ่นที่ 48 แห่งโปรเจกต์ส่งท้าย 55 เกม)",
   "changelog": [
+    "อัปเดตม็อดภาษาไทยเวอร์ชัน 1.3 สำหรับ Steam บน MediaFire",
     "เผยแพร่ม็อดภาษาไทยเวอร์ชัน 1.0 สำหรับ Steam บน MediaFire (แผ่นที่ 48 แห่งโปรเจกต์ส่งท้าย 55 เกม)",
     "แปลเนื้อเรื่องหลักครบทุกบท บทบรรยายเชิงปรัชญา บทสนทนาตัวละคร และฉากจบทั้งหมด",
     "แปลเมนู ระบบบันทึก การตั้งค่า และ UI ครบ 100%"
   ],
   "install": [
-    "ดาวน์โหลดไฟล์ Wonderful_Everyday_Down_the_Rabbit-Hole_ThaiMod_v1.0.zip จากลิงก์ MediaFire และแตกไฟล์ .zip",
+    "ดาวน์โหลดไฟล์ Wonderful_Everyday_Down_the_Rabbit-Hole_ThaiMod_v1.3.zip จากลิงก์ MediaFire และแตกไฟล์ .zip",
     "นำไฟล์หรือโฟลเดอร์ภาษาไทยไปวางทับในโฟลเดอร์ตัวเกมหลัก (Steam: คลิกขวาที่ชื่อเกม > จัดการ > เปิดดูไฟล์ในเครื่อง)",
     "เปิดเกม Wonderful Everyday Down the Rabbit-Hole ผ่าน Steam แล้วสัมผัสเรื่องราวเป็นภาษาไทยได้ทันที"
   ],
   "sha": "ตรวจสอบรายละเอียดไฟล์บน MediaFire",
   "nexus": "",
   "drive": "",
-  "mediafire": "https://www.mediafire.com/file/d2xgce4yr50c97b/Wonderful_Everyday_Down_the_Rabbit-Hole_ThaiMod_v1.0.zip/file",
-  "post": "https://www.mediafire.com/file/d2xgce4yr50c97b/Wonderful_Everyday_Down_the_Rabbit-Hole_ThaiMod_v1.0.zip/file"
+  "mediafire": "https://www.mediafire.com/file/bbrtbch0buttocz/Wonderful_Everyday_Down_the_Rabbit-Hole_ThaiMod_v1.3.zip/file",
+  "post": "https://www.mediafire.com/file/bbrtbch0buttocz/Wonderful_Everyday_Down_the_Rabbit-Hole_ThaiMod_v1.3.zip/file"
 }
