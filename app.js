@@ -4,7 +4,7 @@ const mods = [
     "title": "Wonderful Everyday Down the Rabbit-Hole",
     "thaiTitle": "วันเดอร์ฟูล เอฟวรีเดย์: โพรงกระต่ายสู่ฟากฟ้าและโลกใบเดิม",
     "code": "WE-049",
-    "version": "1.0",
+    "version": "1.3",
     "gameBuild": "Steam · PC",
     "platform": "pc",
     "source": "mediafire",
@@ -20,7 +20,7 @@ const mods = [
       }
     ],
     "statusText": "พร้อมโหลด",
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "popularity": 100,
     "size": "ดูที่ MediaFire",
     "translator": "มีเกมก็แปล By.Stamp Nattakit",
@@ -44,20 +44,21 @@ const mods = [
     "trailerTitle": "Wonderful Everyday Down the Rabbit-Hole — Official Steam Trailer",
     "description": "ม็อดภาษาไทยสำหรับ Wonderful Everyday Down the Rabbit-Hole (Subarashiki Hibi ~Furenzoku Sonzai~) สุดยอดเกมนิยายภาพ Visual Novel แนวปรัชญา จิตวิทยา และลึกลับระดับตำนานที่เล่าเรื่องราวผ่านมุมมองของหลายตัวละคร ตั้งคำถามถึงความหมายของตัวตน ความจริง และ “การใช้ชีวิตอย่างมีความสุข” ดำดิ่งลงสู่โพรงกระต่ายแห่งความทรงจำและปริศนาที่เชื่อมโยงกันทุกบท แปลไทยจัดเต็มครบทุกบทสนทนา บทบรรยายปรัชญา ตัวเลือกเส้นทาง ฉากจบ เมนู การตั้งค่า และ UI ทั้งหมด 100% พร้อมฟอนต์ไทยคมชัดอ่านสบายตา (แผ่นที่ 48 แห่งโปรเจกต์ส่งท้าย 55 เกม)",
     "changelog": [
+      "อัปเดตม็อดภาษาไทยเวอร์ชัน 1.3 สำหรับ Steam บน MediaFire",
       "เผยแพร่ม็อดภาษาไทยเวอร์ชัน 1.0 สำหรับ Steam บน MediaFire (แผ่นที่ 48 แห่งโปรเจกต์ส่งท้าย 55 เกม)",
       "แปลเนื้อเรื่องหลักครบทุกบท บทบรรยายเชิงปรัชญา บทสนทนาตัวละคร และฉากจบทั้งหมด",
       "แปลเมนู ระบบบันทึก การตั้งค่า และ UI ครบ 100%"
     ],
     "install": [
-      "ดาวน์โหลดไฟล์ Wonderful_Everyday_Down_the_Rabbit-Hole_ThaiMod_v1.0.zip จากลิงก์ MediaFire และแตกไฟล์ .zip",
+      "ดาวน์โหลดไฟล์ Wonderful_Everyday_Down_the_Rabbit-Hole_ThaiMod_v1.3.zip จากลิงก์ MediaFire และแตกไฟล์ .zip",
       "นำไฟล์หรือโฟลเดอร์ภาษาไทยไปวางทับในโฟลเดอร์ตัวเกมหลัก (Steam: คลิกขวาที่ชื่อเกม > จัดการ > เปิดดูไฟล์ในเครื่อง)",
       "เปิดเกม Wonderful Everyday Down the Rabbit-Hole ผ่าน Steam แล้วสัมผัสเรื่องราวเป็นภาษาไทยได้ทันที"
     ],
     "sha": "ตรวจสอบรายละเอียดไฟล์บน MediaFire",
     "nexus": "",
     "drive": "",
-    "mediafire": "https://www.mediafire.com/file/d2xgce4yr50c97b/Wonderful_Everyday_Down_the_Rabbit-Hole_ThaiMod_v1.0.zip/file",
-    "post": "https://www.mediafire.com/file/d2xgce4yr50c97b/Wonderful_Everyday_Down_the_Rabbit-Hole_ThaiMod_v1.0.zip/file"
+    "mediafire": "https://www.mediafire.com/file/bbrtbch0buttocz/Wonderful_Everyday_Down_the_Rabbit-Hole_ThaiMod_v1.3.zip/file",
+    "post": "https://www.mediafire.com/file/bbrtbch0buttocz/Wonderful_Everyday_Down_the_Rabbit-Hole_ThaiMod_v1.3.zip/file"
   },
   {
     "id": "ys-ix-monstrum-nox",
@@ -1002,12 +1003,12 @@ const mods = [
   },
   {
     id: "dressmaker", title: "Dressmaker", thaiTitle: "เดรสเมกเกอร์", code: "DM-011",
-    version: "2.5 (PC) / 2.7 (macOS)", gameBuild: "Steam · PC & macOS", platform: ["pc", "mac"], source: "nexus", store: "https://store.steampowered.com/app/4019220/Dressmaker/",
+    version: "2.6 (PC) / 2.7 (macOS)", gameBuild: "Steam · PC & macOS", platform: ["pc", "mac"], source: "nexus", store: "https://store.steampowered.com/app/4019220/Dressmaker/",
     purchaseLinks: [
       { label: "ซื้อบน Steam", href: "https://store.steampowered.com/app/4019220/Dressmaker/" },
       { label: "เปรียบเทียบราคาจากร้านทางการ", href: "https://isthereanydeal.com/search/?q=Dressmaker" }
     ],
-    statusText: "พร้อมโหลด", date: "2026-11-28", popularity: 100, size: "ดูที่ Nexus Mods", translator: "มีเกมก็แปล By.Stamp Nattakit",
+    statusText: "พร้อมโหลด", date: "2026-12-06", popularity: 100, size: "ดูที่ Nexus Mods", translator: "มีเกมก็แปล By.Stamp Nattakit",
     category: "visual", tags: ["Cozy", "Simulation", "งานฝีมือ", "แปลครบ"], colors: ["#541432", "#e84393"], cover: "assets/cover-dressmaker.jpg",
     gallery: [
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4019220/6b964f0ee4ad9041718877ec563b0079c3353ce1/ss_6b964f0ee4ad9041718877ec563b0079c3353ce1.600x338.jpg?t=1790484978",
@@ -1015,7 +1016,7 @@ const mods = [
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4019220/fa62a65abc68c79812fd1daa771deb4ef2bc0312/ss_fa62a65abc68c79812fd1daa771deb4ef2bc0312.600x338.jpg?t=1790484978"
     ], trailerTitle: "Dressmaker — Official Trailer",
     description: "ม็อดภาษาไทยสำหรับ Dressmaker เกมแนว Cozy Simulation จำลองชีวิตช่างตัดเสื้อสุดผ่อนคลาย สวมบทดีไซเนอร์เปิดร้าน ออกแบบชุดในสมุดสเก็ตช์ เลือกเนื้อผ้า วางแพทเทิร์น เข้าจักรเย็บผ้า ติดโบว์ประดับลูกไม้ ตัดชุดส่งให้ชาวเมืองตามออร์เดอร์ แปลไทยให้อ่านเพลิน เข้าใจทุกขั้นตอนและชนิดผ้า รองรับทั้ง Windows (PC) และ macOS (คำแปลภาษาไทยขับเคลื่อน/แปลโดย Gemini 3.8 Flash)",
-    changelog: ["อัปเดตม็อดภาษาไทยเวอร์ชัน 2.5 สำหรับ PC และเวอร์ชัน 2.7 สำหรับ macOS บน Nexus Mods", "อัปเดตม็อดภาษาไทยเวอร์ชัน 2.2 สำหรับ PC และเวอร์ชัน 2.6 สำหรับ macOS บน Nexus Mods", "อัปเดตม็อดภาษาไทยเวอร์ชัน 2.1 สำหรับ PC และเวอร์ชัน 2.5 สำหรับ macOS บน Nexus Mods", "อัปเดตม็อดภาษาไทยเวอร์ชัน 2.0 สำหรับ PC และเวอร์ชัน 2.4 สำหรับ macOS บน Nexus Mods", "อัปเดตม็อดภาษาไทยเวอร์ชัน 1.8 สำหรับ PC และเวอร์ชัน 2.2 สำหรับ macOS บน Nexus Mods พร้อมสคริปต์ติดตั้งสำหรับ Mac", "อัปเดตม็อดภาษาไทยเวอร์ชัน 1.7 ปรับปรุงบทแปลและความเข้ากันได้กับตัวเกม", "เผยแพร่ม็อดภาษาไทยเวอร์ชัน 1.0 (แปลร่วมกับ Gemini 3.8 Flash)", "แปลเนื้อเรื่อง บทสนทนา และความต้องการสั่งตัดชุดของชาวเมือง", "แปลชื่อชนิดเนื้อผ้า เครื่องมือ แพทเทิร์น ของตกแต่ง เมนู และ Tutorial ครบ 100%"],
+    changelog: ["อัปเดตม็อดภาษาไทยเวอร์ชัน 2.6 สำหรับ PC (และ 2.7 สำหรับ macOS) บน Nexus Mods", "อัปเดตม็อดภาษาไทยเวอร์ชัน 2.5 สำหรับ PC และเวอร์ชัน 2.7 สำหรับ macOS บน Nexus Mods", "อัปเดตม็อดภาษาไทยเวอร์ชัน 2.2 สำหรับ PC และเวอร์ชัน 2.6 สำหรับ macOS บน Nexus Mods", "อัปเดตม็อดภาษาไทยเวอร์ชัน 2.1 สำหรับ PC และเวอร์ชัน 2.5 สำหรับ macOS บน Nexus Mods", "อัปเดตม็อดภาษาไทยเวอร์ชัน 2.0 สำหรับ PC และเวอร์ชัน 2.4 สำหรับ macOS บน Nexus Mods", "อัปเดตม็อดภาษาไทยเวอร์ชัน 1.8 สำหรับ PC และเวอร์ชัน 2.2 สำหรับ macOS บน Nexus Mods พร้อมสคริปต์ติดตั้งสำหรับ Mac", "อัปเดตม็อดภาษาไทยเวอร์ชัน 1.7 ปรับปรุงบทแปลและความเข้ากันได้กับตัวเกม", "เผยแพร่ม็อดภาษาไทยเวอร์ชัน 1.0 (แปลร่วมกับ Gemini 3.8 Flash)", "แปลเนื้อเรื่อง บทสนทนา และความต้องการสั่งตัดชุดของชาวเมือง", "แปลชื่อชนิดเนื้อผ้า เครื่องมือ แพทเทิร์น ของตกแต่ง เมนู และ Tutorial ครบ 100%"],
     install: [
       "ดาวน์โหลดม็อดตามระบบปฏิบัติการที่ใช้งานจากแท็บ Files บน Nexus Mods (PC หรือ macOS) และแตกไฟล์ .zip",
       "สำหรับ PC (Windows): นำไฟล์ไปวางทับในโฟลเดอร์ตัวเกมหลัก (Steam: คลิกขวาที่ชื่อเกม > จัดการ > เปิดดูไฟล์ในเครื่อง)",
