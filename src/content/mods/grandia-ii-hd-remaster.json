@@ -1,0 +1,60 @@
+{
+  "id": "grandia-ii-hd-remaster",
+  "title": "GRANDIA II HD Remaster",
+  "thaiTitle": "แกรนเดีย II เอชดี รีมาสเตอร์",
+  "code": "GR-050",
+  "version": "1.0",
+  "gameBuild": "Steam · PC",
+  "platform": "pc",
+  "source": "nexus",
+  "store": "https://store.steampowered.com/app/330390/GRANDIA_II_HD_Remaster/",
+  "purchaseLinks": [
+    {
+      "label": "ซื้อบน Steam",
+      "href": "https://store.steampowered.com/app/330390/GRANDIA_II_HD_Remaster/"
+    },
+    {
+      "label": "เปรียบเทียบราคาจากร้านทางการ",
+      "href": "https://isthereanydeal.com/search/?q=GRANDIA%20II%20HD%20Remaster"
+    }
+  ],
+  "statusText": "พร้อมโหลด",
+  "date": "2026-12-07",
+  "popularity": 100,
+  "size": "ดูที่ Nexus Mods",
+  "translator": "มีเกมก็แปล By.Stamp Nattakit",
+  "category": "action",
+  "tags": [
+    "JRPG",
+    "Classic RPG",
+    "Turn-Based",
+    "แปลครบ"
+  ],
+  "colors": [
+    "#132230",
+    "#0284c7"
+  ],
+  "cover": "assets/cover-grandia-ii-hd-remaster.jpg",
+  "gallery": [
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/330390/ss_e570be57e4160746f7859383b949f11baeb6fdd1.600x338.jpg?t=1791225085",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/330390/ss_e4ca93f30c61b01cdf9d70acc30745f0e955eb2b.600x338.jpg?t=1791225085",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/330390/ss_b697f5ac58a1560f2c9d7884f7ea16211337078d.600x338.jpg?t=1791225085"
+  ],
+  "trailerTitle": "GRANDIA II HD Remaster — Official Steam Trailer",
+  "description": "ม็อดภาษาไทยสำหรับ GRANDIA II HD Remaster ตำนานเกม Classic JRPG ยุคทองจาก Game Arts ฉบับรีมาสเตอร์ HD สวมบท ริวโด (Ryudo) นักล่าสัตว์ประหลาด Geohound ปากร้ายที่รับภารกิจคุ้มกัน เอเลน่า (Elena) นักร้องประสานเสียงแห่งโบสถ์ Granas ก่อนต้องเข้าไปพัวพันกับปีกแห่งความมืด มิลเลเนีย (Millennia) และชะตากรรมของเทพเจ้าแห่งแสงสว่างและความมืด แปลไทยจัดเต็มทั้งเนื้อเรื่องหลัก บทสนทนา คัตซีน วงสนทนาโต๊ะอาหารในโรงแรม ระบบต่อสู้ IP Gauge ท่าไม้ตาย สกิลเวทมนตร์ Mana Eggs ไอเทม อุปกรณ์ เมนู และ UI ทั้งหมด 100% พร้อมฟอนต์ไทยคมชัดสวยงาม (แผ่นที่ 49 แห่งโปรเจกต์ส่งท้าย 55 เกม)",
+  "changelog": [
+    "เผยแพร่ม็อดภาษาไทยเวอร์ชัน 1.0 สำหรับ Steam บน Nexus Mods (แผ่นที่ 49 แห่งโปรเจกต์ส่งท้าย 55 เกม)",
+    "แปลเนื้อเรื่องหลัก คัตซีน บทสนทนาตัวละคร และฉากคุยโต๊ะอาหารในโรงแรมทั้งหมด",
+    "แปลระบบต่อสู้ ท่าไม้ตาย เวทมนตร์ Mana Eggs ไอเทม อุปกรณ์ เมนู และ UI ครบ 100%"
+  ],
+  "install": [
+    "ดาวน์โหลดม็อดจากแท็บ Files บน Nexus Mods และแตกไฟล์ .zip",
+    "นำไฟล์หรือโฟลเดอร์ภาษาไทยไปวางทับในโฟลเดอร์ตัวเกมหลัก (Steam: คลิกขวาที่ชื่อเกม > จัดการ > เปิดดูไฟล์ในเครื่อง)",
+    "เปิดเกม GRANDIA II HD Remaster ผ่าน Steam แล้วออกผจญภัยยุคทองเป็นภาษาไทยได้ทันที"
+  ],
+  "sha": "ตรวจสอบรายละเอียดไฟล์บน Nexus Mods",
+  "nexus": "https://www.nexusmods.com/grandia2hdremaster/mods/10?tab=files",
+  "drive": "",
+  "mediafire": "",
+  "post": "https://www.nexusmods.com/grandia2hdremaster/mods/10?published=1"
+}
