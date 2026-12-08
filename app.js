@@ -1,5 +1,65 @@
 const mods = [
   {
+    "id": "danganronpa-another-episode-ultra-despair-girls",
+    "title": "Danganronpa Another Episode: Ultra Despair Girls",
+    "thaiTitle": "ดันกันรอนปะ อะนาเธอร์ เอพพิโซด: อัลตร้า เดสแพร์ เกิร์ลส์",
+    "code": "DR-051",
+    "version": "1.0",
+    "gameBuild": "Steam · PC",
+    "platform": "pc",
+    "source": "nexus",
+    "store": "https://store.steampowered.com/app/555950/Danganronpa_Another_Episode_Ultra_Despair_Girls/",
+    "purchaseLinks": [
+      {
+        "label": "ซื้อบน Steam",
+        "href": "https://store.steampowered.com/app/555950/Danganronpa_Another_Episode_Ultra_Despair_Girls/"
+      },
+      {
+        "label": "เปรียบเทียบราคาจากร้านทางการ",
+        "href": "https://isthereanydeal.com/search/?q=Danganronpa%20Another%20Episode%3A%20Ultra%20Despair%20Girls"
+      }
+    ],
+    "statusText": "พร้อมโหลด",
+    "date": "2026-12-08",
+    "popularity": 100,
+    "size": "ดูที่ Nexus Mods",
+    "translator": "มีเกมก็แปล By.Stamp Nattakit",
+    "category": "action",
+    "tags": [
+      "Action Adventure",
+      "Third-Person Shooter",
+      "Danganronpa",
+      "แปลครบ"
+    ],
+    "colors": [
+      "#261020",
+      "#db2777"
+    ],
+    "cover": "assets/cover-danganronpa-another-episode-ultra-despair-girls.jpg",
+    "gallery": [
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/555950/ss_de6e9436c1e5297be2244604bccdc00cce64f33c.600x338.jpg?t=1715701294",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/555950/ss_be5d4db6a29862b7d5506cf32172024c71b55582.600x338.jpg?t=1715701294",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/555950/ss_410548318fde19764a68ba30a7ace0f19ab68f00.600x338.jpg?t=1715701294"
+    ],
+    "trailerTitle": "Danganronpa Another Episode: Ultra Despair Girls — Official Steam Trailer",
+    "description": "ม็อดภาษาไทยสำหรับ Danganronpa Another Episode: Ultra Despair Girls เกมแอ็กชันผจญภัยยิงมุมมองบุคคลที่สามภาคแยกสุดเข้มข้นในจักรวาล Danganronpa ถ่ายทอดเรื่องราวระหว่างภาค 1 และภาค 2 ของ โคมารุ นาเอกิ (Komaru Naegi) และ โทโกะ ฟุกาวะ (Toko Fukawa) ที่ต้องร่วมมือกันเอาชีวิตรอดจากเมืองโทวะ (Towa City) ท่ามกลางกองทัพโมโนคุมะและกลุ่มเด็กสุดโหด Warriors of Hope แปลไทยจัดเต็มทั้งเนื้อเรื่องหลัก บทสนทนา คัตซีน เอกสารสะสมในเมือง (Scrap Notes / Books) กระสุนความจริง Truth Bullets สกิลอัปเกรด เมนู และ UI ครบ 100% (แผ่นที่ 50 แห่งโปรเจกต์ส่งท้าย 55 เกม)",
+    "changelog": [
+      "เผยแพร่ม็อดภาษาไทยเวอร์ชัน 1.0 สำหรับ Steam บน Nexus Mods (แผ่นที่ 50 แห่งโปรเจกต์ส่งท้าย 55 เกม)",
+      "แปลเนื้อเรื่องหลัก บทสนทนา คัตซีน และเอกสารสะสมภายในเมืองโทวะครบถ้วน",
+      "แปลระบบอาวุธ Hacking Gun, กระสุน Truth Bullets, สกิลอัปเกรด, เมนู และ UI ครบ 100%"
+    ],
+    "install": [
+      "ดาวน์โหลดม็อดจากแท็บ Files บน Nexus Mods และแตกไฟล์ .zip",
+      "นำไฟล์หรือโฟลเดอร์ภาษาไทยไปวางทับในโฟลเดอร์ตัวเกมหลัก (Steam: คลิกขวาที่ชื่อเกม > จัดการ > เปิดดูไฟล์ในเครื่อง)",
+      "เปิดเกม Danganronpa Another Episode: Ultra Despair Girls ผ่าน Steam แล้วลุยเมืองโทวะเป็นภาษาไทยได้ทันที"
+    ],
+    "sha": "ตรวจสอบรายละเอียดไฟล์บน Nexus Mods",
+    "nexus": "https://www.nexusmods.com/danganronpaanotherepisodeultradespairgirls/mods/1?tab=files",
+    "drive": "",
+    "mediafire": "",
+    "post": "https://www.nexusmods.com/danganronpaanotherepisodeultradespairgirls/mods/1"
+  },
+  {
     "id": "grandia-ii-hd-remaster",
     "title": "GRANDIA II HD Remaster",
     "thaiTitle": "แกรนเดีย II เอชดี รีมาสเตอร์",
