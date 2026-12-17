@@ -1,0 +1,60 @@
+{
+  "id": "underrail",
+  "title": "UnderRail",
+  "thaiTitle": "อันเดอร์เรล: โลกใต้ดินสายสุดท้าย",
+  "code": "UR-052",
+  "version": "1.0",
+  "gameBuild": "Steam · PC",
+  "platform": "pc",
+  "source": "nexus",
+  "store": "https://store.steampowered.com/app/250520/UnderRail/",
+  "purchaseLinks": [
+    {
+      "label": "ซื้อบน Steam",
+      "href": "https://store.steampowered.com/app/250520/UnderRail/"
+    },
+    {
+      "label": "เปรียบเทียบราคาจากร้านทางการ",
+      "href": "https://isthereanydeal.com/search/?q=UnderRail"
+    }
+  ],
+  "statusText": "พร้อมโหลด",
+  "date": "2026-12-17",
+  "popularity": 100,
+  "size": "ดูที่ Nexus Mods",
+  "translator": "มีเกมก็แปล By.Stamp Nattakit",
+  "category": "rpg",
+  "tags": [
+    "CRPG",
+    "Turn-Based",
+    "Post-Apocalyptic",
+    "แปลครบ"
+  ],
+  "colors": [
+    "#1c1917",
+    "#d97706"
+  ],
+  "cover": "assets/cover-underrail.png",
+  "gallery": [
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/250520/09bd29c005732e96088b2049464fbcb3d035a1af/ss_09bd29c005732e96088b2049464fbcb3d035a1af.600x338.jpg?t=1766066755",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/250520/ba4ba5883fd807577b4ca87d97310abdca604a27/ss_ba4ba5883fd807577b4ca87d97310abdca604a27.600x338.jpg?t=1766066755",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/250520/55e83539bafef5cd5814aaba316007282ef07739/ss_55e83539bafef5cd5814aaba316007282ef07739.600x338.jpg?t=1766066755"
+  ],
+  "trailerTitle": "UnderRail — Official Steam Trailer",
+  "description": "ม็อดภาษาไทยสำหรับ UnderRail สุดยอดเกม Isometric Turn-Based CRPG แนวเอาชีวิตรอดหลังวันสิ้นโลกในเครือข่ายสถานีรถไฟใต้ดินอันกว้างใหญ่จาก Stygian Software ที่ขึ้นชื่อเรื่องความลึกซึ้งของระบบสร้างตัวละคร สกิล พลังจิต Psionics การคราฟต์อุปกรณ์ และการตัดสินใจที่ส่งผลต่อโลกใต้ดิน แปลไทยจัดเต็มทั้งเนื้อเรื่องหลัก เควสต์ บทสนทนา ข้อมูลไอเทม สูตรคราฟต์ ฟีต สกิล เมนู และ UI ครบ 100% พร้อมฟอนต์ไทยคมชัดอ่านง่าย (แผ่นที่ 51 แห่งโปรเจกต์ส่งท้าย 60 เกม)",
+  "changelog": [
+    "เผยแพร่ม็อดภาษาไทยเวอร์ชัน 1.0 สำหรับ Steam บน Nexus Mods (แผ่นที่ 51 แห่งโปรเจกต์ส่งท้าย 60 เกม)",
+    "แปลเนื้อเรื่องหลัก เควสต์ บทสนทนาตัวละคร และบันทึกข้อมูลในโลกใต้ดินครบถ้วน",
+    "แปลระบบสกิล ฟีต พลังจิต Psionics สูตรคราฟต์ ไอเทม อุปกรณ์ เมนู และ UI ครบ 100%"
+  ],
+  "install": [
+    "ดาวน์โหลดม็อดจากแท็บ Files บน Nexus Mods และแตกไฟล์ .zip",
+    "นำไฟล์หรือโฟลเดอร์ภาษาไทยไปวางทับในโฟลเดอร์ตัวเกมหลัก (Steam: คลิกขวาที่ชื่อเกม > จัดการ > เปิดดูไฟล์ในเครื่อง)",
+    "เปิดเกม UnderRail ผ่าน Steam แล้วออกสำรวจโลกใต้ดินเป็นภาษาไทยได้ทันที"
+  ],
+  "sha": "ตรวจสอบรายละเอียดไฟล์บน Nexus Mods",
+  "nexus": "https://www.nexusmods.com/underrailexpedition/mods/49?tab=files",
+  "drive": "",
+  "mediafire": "",
+  "post": "https://www.nexusmods.com/underrailexpedition/mods/49?published=1"
+}
