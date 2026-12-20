@@ -1,0 +1,60 @@
+{
+  "id": "postal-2",
+  "title": "POSTAL 2",
+  "thaiTitle": "โพสทัล 2: สัปดาห์สุดป่วนเมืองพาราไดซ์",
+  "code": "P2-054",
+  "version": "1.0",
+  "gameBuild": "Steam · PC",
+  "platform": "pc",
+  "source": "nexus",
+  "store": "https://store.steampowered.com/app/223470/POSTAL_2/",
+  "purchaseLinks": [
+    {
+      "label": "ซื้อบน Steam",
+      "href": "https://store.steampowered.com/app/223470/POSTAL_2/"
+    },
+    {
+      "label": "เปรียบเทียบราคาจากร้านทางการ",
+      "href": "https://isthereanydeal.com/search/?q=POSTAL%202"
+    }
+  ],
+  "statusText": "พร้อมโหลด",
+  "date": "2026-12-20",
+  "popularity": 100,
+  "size": "ดูที่ Nexus Mods",
+  "translator": "มีเกมก็แปล By.Stamp Nattakit",
+  "category": "action",
+  "tags": [
+    "FPS",
+    "Sandbox",
+    "Dark Humor",
+    "แปลครบ"
+  ],
+  "colors": [
+    "#240b0b",
+    "#dc2626"
+  ],
+  "cover": "assets/cover-postal-2.jpg",
+  "gallery": [
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/223470/ss_13e460aa2915fb31bdbd723365e7965c9accf117.600x338.jpg?t=1794195312",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/223470/ss_9d4e64b002c7142fa9ddb6ea868c9d54e7a1798b.600x338.jpg?t=1794195312",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/223470/ss_92337c91044cd4ad767c856469db49d31841bf6b.600x338.jpg?t=1794195312"
+  ],
+  "trailerTitle": "POSTAL 2 — Official Steam Trailer",
+  "description": "ม็อดภาษาไทยสำหรับ POSTAL 2 เกมยิง FPS Sandbox ตลกร้ายเสียดสีสังคมระดับตำนานจาก Running With Scissors สวมบท Postal Dude ใช้ชีวิต 5 วันทำงาน (จันทร์–ศุกร์) ในเมือง Paradise ที่ภารกิจแสนธรรมดาอย่างซื้อนม คืนหนังสือ หรือล่ารายชื่อคำร้องสามารถบานปลายกลายเป็นความโกลาหลสุดป่วนได้ทุกเมื่อ แปลไทยจัดเต็มทั้งรายการภารกิจรายวัน บทสนทนา มุกตลกร้าย ป้ายข้อความ อาวุธ ไอเทม เมนู การตั้งค่า และ UI ครบ 100% พร้อมฟอนต์ไทยอ่านง่าย (แผ่นที่ 53 แห่งโปรเจกต์ส่งท้าย 60 เกม)",
+  "changelog": [
+    "เผยแพร่ม็อดภาษาไทยเวอร์ชัน 1.0 สำหรับ Steam บน Nexus Mods (แผ่นที่ 53 แห่งโปรเจกต์ส่งท้าย 60 เกม)",
+    "แปลรายการภารกิจรายวัน บทสนทนา มุกเสียดสี และข้อความในเกมครบถ้วน",
+    "แปลชื่ออาวุธ ไอเทม เมนู การตั้งค่า และ UI ครบ 100%"
+  ],
+  "install": [
+    "ดาวน์โหลดม็อดจากแท็บ Files บน Nexus Mods และแตกไฟล์ .zip",
+    "นำไฟล์หรือโฟลเดอร์ภาษาไทยไปวางทับในโฟลเดอร์ตัวเกมหลัก (Steam: คลิกขวาที่ชื่อเกม > จัดการ > เปิดดูไฟล์ในเครื่อง)",
+    "เปิดเกม POSTAL 2 ผ่าน Steam แล้วออกป่วนเมือง Paradise เป็นภาษาไทยได้ทันที"
+  ],
+  "sha": "ตรวจสอบรายละเอียดไฟล์บน Nexus Mods",
+  "nexus": "https://www.nexusmods.com/postal2/mods/11?tab=files",
+  "drive": "",
+  "mediafire": "",
+  "post": "https://www.nexusmods.com/postal2/mods/11"
+}
