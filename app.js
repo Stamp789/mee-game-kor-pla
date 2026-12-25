@@ -1,5 +1,65 @@
 const mods = [
   {
+    "id": "fuga-melodies-of-steel",
+    "title": "Fuga: Melodies of Steel",
+    "thaiTitle": "ฟูกะ: ท่วงทำนองแห่งเหล็กกล้า",
+    "code": "FG-055",
+    "version": "1.0",
+    "gameBuild": "Steam · PC",
+    "platform": "pc",
+    "source": "mediafire",
+    "store": "https://store.steampowered.com/app/1357860/Fuga_Melodies_of_Steel/",
+    "purchaseLinks": [
+      {
+        "label": "ซื้อบน Steam",
+        "href": "https://store.steampowered.com/app/1357860/Fuga_Melodies_of_Steel/"
+      },
+      {
+        "label": "เปรียบเทียบราคาจากร้านทางการ",
+        "href": "https://isthereanydeal.com/search/?q=Fuga%3A%20Melodies%20of%20Steel"
+      }
+    ],
+    "statusText": "พร้อมโหลด",
+    "date": "2026-12-25",
+    "popularity": 100,
+    "size": "ดูที่ MediaFire",
+    "translator": "มีเกมก็แปล By.Stamp Nattakit",
+    "category": "rpg",
+    "tags": [
+      "Tactical RPG",
+      "Turn-Based Strategy",
+      "Story Rich",
+      "แปลครบ"
+    ],
+    "colors": [
+      "#241811",
+      "#d97706"
+    ],
+    "cover": "assets/cover-fuga-melodies-of-steel.jpg",
+    "gallery": [
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1357860/ss_654909519bb078591733b0a141dfff3173bd24c0.600x338.jpg?t=1795047038",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1357860/ss_45e5cf227a054a2d46c30b32662db0d22e91b9e0.600x338.jpg?t=1795047038",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1357860/ss_610dcfeb6c34829c7941f06dc1e8f4f21c8cc89e.600x338.jpg?t=1795047038"
+    ],
+    "trailerTitle": "Fuga: Melodies of Steel — Official Steam Trailer",
+    "description": "ม็อดภาษาไทยสำหรับ Fuga: Melodies of Steel เกม RPG วางแผนกลยุทธ์สุดซาบซึ้งและบีบคั้นหัวใจจาก CyberConnect2 เมื่อหมู่บ้านอันสงบสุขถูกเปลวเพลิงสงครามเผาผลาญ เหล่าเด็กตัวเล็ก ๆ จึงต้องร่วมมือกันขึ้นควบคุมรถถังยักษ์โบราณ Taranis ออกเดินทางฝ่ากองทัพจักรวรรดิเบอร์แมนเพื่อช่วยเหลือครอบครัว วางแผนสลับป้อมปืน จัดการความสัมพันธ์ระหว่างเด็ก ๆ ในช่วงพักค่าย และเผชิญหน้ากับการตัดสินใจอันหนักหน่วงของปืนใหญ่ Soul Cannon แปลไทยจัดเต็มทั้งเนื้อเรื่องหลัก บทสนทนาช่วงพักค่าย ระบบต่อสู้ สกิล อัปเกรดรถถัง เมนู และ UI ครบ 100% (แผ่นที่ 55 แห่งโปรเจกต์ส่งท้าย 60 เกม)",
+    "changelog": [
+      "เผยแพร่ม็อดภาษาไทยเวอร์ชัน 1.0 สำหรับ Steam บน MediaFire (แผ่นที่ 55 แห่งโปรเจกต์ส่งท้าย 60 เกม)",
+      "แปลเนื้อเรื่องหลัก บทสนทนาช่วง Intermission คัตซีน และเหตุการณ์ความสัมพันธ์ครบถ้วน",
+      "แปลระบบต่อสู้ ป้อมปืน สกิล การอัปเกรดรถถัง Taranis ไอเทม เมนู และ UI ครบ 100%"
+    ],
+    "install": [
+      "ดาวน์โหลดไฟล์ Fuga_Melodies_of_Steel_ThaiMod_v1.0.zip จากลิงก์ MediaFire และแตกไฟล์ .zip",
+      "นำไฟล์หรือโฟลเดอร์ภาษาไทยไปวางทับในโฟลเดอร์ตัวเกมหลัก (Steam: คลิกขวาที่ชื่อเกม > จัดการ > เปิดดูไฟล์ในเครื่อง)",
+      "เปิดเกม Fuga: Melodies of Steel ผ่าน Steam แล้วออกเดินทางไปกับรถถัง Taranis เป็นภาษาไทยได้ทันที"
+    ],
+    "sha": "ตรวจสอบรายละเอียดไฟล์บน MediaFire",
+    "nexus": "",
+    "drive": "",
+    "mediafire": "https://www.mediafire.com/file/7bbzc8wtikn8jvk/Fuga_Melodies_of_Steel_ThaiMod_v1.0.zip/file",
+    "post": "https://www.mediafire.com/file/7bbzc8wtikn8jvk/Fuga_Melodies_of_Steel_ThaiMod_v1.0.zip/file"
+  },
+  {
     "id": "langrisser-i-and-ii",
     "title": "Langrisser I & II",
     "thaiTitle": "แลงกริสเซอร์ I & II",
