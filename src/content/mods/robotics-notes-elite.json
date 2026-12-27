@@ -1,0 +1,60 @@
+{
+  "id": "robotics-notes-elite",
+  "title": "ROBOTICS;NOTES ELITE",
+  "thaiTitle": "โรโบติกส์;โน้ตส์ อีลิท",
+  "code": "RN-056",
+  "version": "1.0",
+  "gameBuild": "Steam · PC",
+  "platform": "pc",
+  "source": "nexus",
+  "store": "https://store.steampowered.com/app/1111380/ROBOTICSNOTES_ELITE/",
+  "purchaseLinks": [
+    {
+      "label": "ซื้อบน Steam",
+      "href": "https://store.steampowered.com/app/1111380/ROBOTICSNOTES_ELITE/"
+    },
+    {
+      "label": "เปรียบเทียบราคาจากร้านทางการ",
+      "href": "https://isthereanydeal.com/search/?q=ROBOTICS%3BNOTES%20ELITE"
+    }
+  ],
+  "statusText": "พร้อมโหลด",
+  "date": "2026-12-27",
+  "popularity": 100,
+  "size": "ดูที่ Nexus Mods / MediaFire",
+  "translator": "มีเกมก็แปล By.Stamp Nattakit",
+  "category": "visual",
+  "tags": [
+    "Visual Novel",
+    "Sci-Fi",
+    "Science Adventure",
+    "แปลครบ"
+  ],
+  "colors": [
+    "#0f1f36",
+    "#0284c7"
+  ],
+  "cover": "assets/cover-robotics-notes-elite.jpg",
+  "gallery": [
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1111380/ss_844e8d2fc1705095cee3fec3e537634588435f8f.600x338.jpg?t=1715703445",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1111380/ss_0ce59b62324d022c76bfc5d9e5fb89dc23c32c58.600x338.jpg?t=1715703445",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1111380/ss_73594e22fd6dfced0772999341e946425fd11ffe.600x338.jpg?t=1715703445"
+  ],
+  "trailerTitle": "ROBOTICS;NOTES ELITE — Official Steam Trailer",
+  "description": "ม็อดภาษาไทยสำหรับ ROBOTICS;NOTES ELITE สุดยอดเกมนิยายภาพ Sci-Fi Visual Novel ในซีรีส์ Science Adventure (ร่วมจักรวาลเดียวกับ Steins;Gate และ CHAOS;CHILD) จาก MAGES. และ Spike Chunsoft เรื่องราวบนเกาะทาเนะกาชิมะในปี 2019 เมื่อ ไคโตะ ยาชิโอะ และ อากิโฮะ เซโนมิยะ แห่งชมรมหุ่นยนต์ต้องลงมือสร้างหุ่นยนต์ยักษ์ขนาดเท่าของจริงเพื่อไม่ให้ชมรมถูกยุบ พร้อมไขปริศนารายงานลับ Kimijima Report ที่สั่นสะเทือนโลก แปลไทยจัดเต็มครบทุกบทสนทนา โพสต์ Twipo รายงานลับ ระบบ PokeCom คำศัพท์ TIPS เมนู และ UI ทั้งหมด 100% พร้อมฟอนต์ไทยคมชัดอ่านง่าย (แผ่นที่ 56 แห่งโปรเจกต์ส่งท้าย 60 เกม)",
+  "changelog": [
+    "เผยแพร่ม็อดภาษาไทยเวอร์ชัน 1.0 สำหรับ Steam บน Nexus Mods และ MediaFire (แผ่นที่ 56 แห่งโปรเจกต์ส่งท้าย 60 เกม)",
+    "แปลเนื้อเรื่องหลักครบทุกเฟส บทสนทนา โพสต์ Twipo และรายงานลับ Kimijima Report ทั้งหมด",
+    "แปลระบบ PokeCom, คำศัพท์ TIPS, เมนู, การตั้งค่า และ UI ครบ 100%"
+  ],
+  "install": [
+    "ดาวน์โหลดไฟล์ม็อดจากแท็บ Files บน Nexus Mods หรือจากลิงก์ MediaFire และแตกไฟล์ .zip",
+    "นำไฟล์หรือโฟลเดอร์ภาษาไทยไปวางทับในโฟลเดอร์ตัวเกมหลัก (Steam: คลิกขวาที่ชื่อเกม > จัดการ > เปิดดูไฟล์ในเครื่อง)",
+    "เปิดเกม ROBOTICS;NOTES ELITE ผ่าน Steam แล้วออกลุยภารกิจสร้างหุ่นยนต์ยักษ์เป็นภาษาไทยได้ทันที"
+  ],
+  "sha": "ตรวจสอบรายละเอียดไฟล์บน Nexus Mods / MediaFire",
+  "nexus": "https://www.nexusmods.com/mods/1?game_id=11814&tab=files",
+  "drive": "",
+  "mediafire": "https://www.mediafire.com/file/f4lrw8gmv07n0iv/ROBOTICS_NOTES_ELITE_ThaiMod_v1.0.zip/file",
+  "post": "https://www.nexusmods.com/mods/1?game_id=11814&published=1"
+}
