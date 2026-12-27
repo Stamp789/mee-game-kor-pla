@@ -3,7 +3,7 @@
   "title": "Tales of Eternia Remastered",
   "thaiTitle": "เทลส์ ออฟ เอเทอร์เนีย รีมาสเตอร์",
   "code": "TE-029",
-  "version": "1.2",
+  "version": "1.4",
   "gameBuild": "Steam · PC",
   "platform": "pc",
   "source": "nexus",
@@ -19,7 +19,7 @@
     }
   ],
   "statusText": "พร้อมโหลด",
-  "date": "2026-10-22",
+  "date": "2026-12-27",
   "popularity": 100,
   "size": "ดูที่ Nexus Mods",
   "translator": "มีเกมก็แปล By.Stamp Nattakit",
@@ -43,6 +43,7 @@
   "trailerTitle": "Tales of Eternia Remastered — Launch Trailer",
   "description": "ม็อดภาษาไทยสำหรับ Tales of Eternia Remastered ฉบับรีมาสเตอร์ของหนึ่งในเกมระดับตำนานยุคคลาสสิกของซีรีส์ Tales จากค่าย Bandai Namco Entertainment ร่วมเดินทางไปกับ รีด เฮอร์เชล (Reid Hershel), ฟาราห์ เออร์สเตด (Farah Oersted), คีล ไซเบิล (Keele Zeibel) และ เมอร์ริดี (Meredy) เพื่อหยุดยั้งมหันตภัยการล่มสลายระหว่างสองพิภพ อินเฟอเรีย (Inferia) และ เซเลสเทีย (Celestia) ในปรากฏการณ์ The Great Fall สัมผัสความสนุกของระบบต่อสู้ 2D Linear Motion Battle System (LMBS) อันเร้าใจ แปลไทยจัดเต็มทั้งเนื้อเรื่องหลัก คัตซีน บทสนทนาเควสต์ย่อย ระบบต่อสู้ สกิล ไม้ตาย ท่าผสาน อาวุธ อุปกรณ์สวมใส่ ไอเทม คัมภีร์เวท เครยเมล (Craymel) เมนู และ UI ทั้งหมด 100% พร้อมฟอนต์ไทยคมชัดเข้ากับบรรยากาศการผจญภัยแฟนตาซี",
   "changelog": [
+    "อัปเดตม็อดภาษาไทยเวอร์ชัน 1.4 บน Nexus Mods",
     "อัปเดตม็อดภาษาไทยเวอร์ชัน 1.2 บน Nexus Mods",
     "อัปเดตม็อดภาษาไทยเวอร์ชัน 1.1 บน Nexus Mods",
     "เผยแพร่ม็อดภาษาไทยเวอร์ชัน 1.0 บน Nexus Mods",

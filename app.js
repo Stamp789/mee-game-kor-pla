@@ -660,13 +660,12 @@ const mods = [
     "mediafire": "",
     "post": "https://www.nexusmods.com/blueprince/mods/47"
   },
-
   {
     "id": "disgaea-2-pc",
     "title": "Disgaea 2 PC",
     "thaiTitle": "ดิสไกอา 2 พีซี",
     "code": "DG-045",
-    "version": "1.0",
+    "version": "1.2",
     "gameBuild": "Steam · PC",
     "platform": "pc",
     "source": "nexus",
@@ -682,7 +681,7 @@ const mods = [
       }
     ],
     "statusText": "พร้อมโหลด",
-    "date": "2026-11-29",
+    "date": "2026-12-27",
     "popularity": 100,
     "size": "ดูที่ Nexus Mods",
     "translator": "มีเกมก็แปล By.Stamp Nattakit",
@@ -706,6 +705,7 @@ const mods = [
     "trailerTitle": "Disgaea 2 PC — Official Steam Trailer",
     "description": "ม็อดภาษาไทยสำหรับ Disgaea 2 PC สุดยอดเกม Tactical Turn-Based RPG ระดับตำนานจาก Nippon Ichi Software เมื่อคำสาปของจอมมาร Zenon เปลี่ยนผู้คนในโลก Veldime ให้กลายเป็นปีศาจ ยกเว้นเพียง Adell ชายหนุ่มผู้ยึดมั่นในคำสัญญาที่ตัดสินใจทำพิธีอัญเชิญจอมมารออกมาปราบ แต่กลับได้ตัว Rozalin ลูกสาวจอมมารผู้เอาแต่ใจมาแทน! แปลไทยจัดเต็มครบทั้งเนื้อเรื่องหลักของ Adell โหมดเนื้อเรื่องเสริม Axel Mode คัตซีน มุกตลกสุดกวน ระบบสภามืด (Dark Assembly) โลกไอเทม (Item World) ศาลปีศาจ สกิล ท่าไม้ตาย อาวุธ อุปกรณ์ เมนู และ UI ทั้งหมด 100% พร้อมฟอนต์ไทยคมชัดอ่านง่าย (แผ่นที่ 45 แห่งโปรเจกต์ส่งท้าย 54 เกม)",
     "changelog": [
+      "อัปเดตม็อดภาษาไทยเวอร์ชัน 1.2 บน Nexus Mods",
       "เผยแพร่ม็อดภาษาไทยเวอร์ชัน 1.0 สำหรับ Steam บน Nexus Mods (เปิดฉากแผ่นที่ 45 ของโปรเจกต์ส่งท้าย 54 เกม)",
       "แปลเนื้อเรื่องหลัก เนื้อเรื่องเสริม Axel Mode บทสนทนาตัวละคร และมุกตลกครบทุกฉาก",
       "แปลระบบการต่อสู้ สกิล ท่าไม้ตาย Dark Assembly Item World ไอเทม เมนู และ UI ครบ 100%"
@@ -974,7 +974,7 @@ const mods = [
     "title": "Annihilated",
     "thaiTitle": "แอนไนอิเลเต็ด",
     "code": "AN-040",
-    "version": "1.4",
+    "version": "1.5",
     "gameBuild": "Steam · PC",
     "platform": "pc",
     "source": "nexus",
@@ -990,7 +990,7 @@ const mods = [
       }
     ],
     "statusText": "พร้อมโหลด",
-    "date": "2026-12-20",
+    "date": "2026-12-27",
     "popularity": 100,
     "size": "ดูที่ Nexus Mods",
     "translator": "มีเกมก็แปล By.Stamp Nattakit",
@@ -1014,6 +1014,7 @@ const mods = [
     "trailerTitle": "Annihilated — Official Steam Trailer",
     "description": "ม็อดภาษาไทยสำหรับ Annihilated เกมแนว Story-Driven Roguelite RPG สุดเข้มข้น เมื่อปาร์ตี้ของผู้กล้าถูกบดขยี้จนย่อยยับในดันเจี้ยนต้องสาป คุณต้องแบกรับหนึ่งในผู้กล้าที่แตกสลายหนีตายออกจากห้วงลึก เรียนรู้บาดแผลในอดีตที่ทำให้พวกเขาพังทลาย และสะสางบัญชีแค้นไปด้วยกันผ่าน 4 เส้นทาง 4 ผู้กล้า และ 4 บทสรุปแห่งชะตากรรม แปลไทยจัดเต็มทั้งเนื้อเรื่องหลักครบทั้ง 4 รูท บทสนทนา คัตซีน เหตุการณ์ในดันเจี้ยน ระบบต่อสู้ สกิล อาวุธ ไอเทม เมนู และ UI ทั้งหมด 100% พร้อมฟอนต์ไทยคมชัดเข้ากับบรรยากาศดาร์กแฟนตาซี",
     "changelog": [
+      "อัปเดตม็อดภาษาไทยเวอร์ชัน 1.5 บน Nexus Mods",
       "อัปเดตม็อดภาษาไทยเวอร์ชัน 1.4 บน Nexus Mods",
       "อัปเดตม็อดภาษาไทยเวอร์ชัน 1.3 บน Nexus Mods",
       "อัปเดตม็อดภาษาไทยเวอร์ชัน 1.2 บน Nexus Mods",
@@ -1647,7 +1648,7 @@ const mods = [
     "title": "Tales of Eternia Remastered",
     "thaiTitle": "เทลส์ ออฟ เอเทอร์เนีย รีมาสเตอร์",
     "code": "TE-029",
-    "version": "1.2",
+    "version": "1.4",
     "gameBuild": "Steam · PC",
     "platform": "pc",
     "source": "nexus",
@@ -1663,7 +1664,7 @@ const mods = [
       }
     ],
     "statusText": "พร้อมโหลด",
-    "date": "2026-10-22",
+    "date": "2026-12-27",
     "popularity": 100,
     "size": "ดูที่ Nexus Mods",
     "translator": "มีเกมก็แปล By.Stamp Nattakit",
@@ -1687,6 +1688,7 @@ const mods = [
     "trailerTitle": "Tales of Eternia Remastered — Launch Trailer",
     "description": "ม็อดภาษาไทยสำหรับ Tales of Eternia Remastered ฉบับรีมาสเตอร์ของหนึ่งในเกมระดับตำนานยุคคลาสสิกของซีรีส์ Tales จากค่าย Bandai Namco Entertainment ร่วมเดินทางไปกับ รีด เฮอร์เชล (Reid Hershel), ฟาราห์ เออร์สเตด (Farah Oersted), คีล ไซเบิล (Keele Zeibel) และ เมอร์ริดี (Meredy) เพื่อหยุดยั้งมหันตภัยการล่มสลายระหว่างสองพิภพ อินเฟอเรีย (Inferia) และ เซเลสเทีย (Celestia) ในปรากฏการณ์ The Great Fall สัมผัสความสนุกของระบบต่อสู้ 2D Linear Motion Battle System (LMBS) อันเร้าใจ แปลไทยจัดเต็มทั้งเนื้อเรื่องหลัก คัตซีน บทสนทนาเควสต์ย่อย ระบบต่อสู้ สกิล ไม้ตาย ท่าผสาน อาวุธ อุปกรณ์สวมใส่ ไอเทม คัมภีร์เวท เครยเมล (Craymel) เมนู และ UI ทั้งหมด 100% พร้อมฟอนต์ไทยคมชัดเข้ากับบรรยากาศการผจญภัยแฟนตาซี",
     "changelog": [
+      "อัปเดตม็อดภาษาไทยเวอร์ชัน 1.4 บน Nexus Mods",
       "อัปเดตม็อดภาษาไทยเวอร์ชัน 1.2 บน Nexus Mods",
       "อัปเดตม็อดภาษาไทยเวอร์ชัน 1.1 บน Nexus Mods",
       "เผยแพร่ม็อดภาษาไทยเวอร์ชัน 1.0 บน Nexus Mods",
