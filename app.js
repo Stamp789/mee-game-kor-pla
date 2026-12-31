@@ -1,5 +1,65 @@
 const mods = [
   {
+    "id": "atelier-sophie-dx",
+    "title": "Atelier Sophie: The Alchemist of the Mysterious Book DX",
+    "thaiTitle": "อเทลิเยร์ โซฟี: นักเล่นแร่แปรธาตุแห่งตำราพิศวง DX",
+    "code": "AS-057",
+    "version": "1.0",
+    "gameBuild": "Steam · PC",
+    "platform": "pc",
+    "source": "nexus",
+    "store": "https://store.steampowered.com/app/1502970/Atelier_Sophie_The_Alchemist_of_the_Mysterious_Book_DX/",
+    "purchaseLinks": [
+      {
+        "label": "ซื้อบน Steam",
+        "href": "https://store.steampowered.com/app/1502970/Atelier_Sophie_The_Alchemist_of_the_Mysterious_Book_DX/"
+      },
+      {
+        "label": "เปรียบเทียบราคาจากร้านทางการ",
+        "href": "https://isthereanydeal.com/search/?q=Atelier%20Sophie%3A%20The%20Alchemist%20of%20the%20Mysterious%20Book%20DX"
+      }
+    ],
+    "statusText": "พร้อมโหลด",
+    "date": "2026-12-31",
+    "popularity": 100,
+    "size": "ดูที่ Nexus Mods",
+    "translator": "มีเกมก็แปล By.Stamp Nattakit",
+    "category": "rpg",
+    "tags": [
+      "JRPG",
+      "Alchemy",
+      "Turn-Based",
+      "แปลครบ"
+    ],
+    "colors": [
+      "#241634",
+      "#ec4899"
+    ],
+    "cover": "assets/cover-atelier-sophie-dx.png",
+    "gallery": [
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1502970/ss_b589227b0f4c8de95b97ad88551a2f7bff1309c1.600x338.jpg?t=1793770941",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1502970/ss_76e008304bad5811bed5b6789d0f17d5d9423a7d.600x338.jpg?t=1793770941",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1502970/ss_cd93f2dd6be98639069902e3aab3e9d83134ce91.600x338.jpg?t=1793770941"
+    ],
+    "trailerTitle": "Atelier Sophie: The Alchemist of the Mysterious Book DX — Official Steam Trailer",
+    "description": "ม็อดภาษาไทยสำหรับ Atelier Sophie: The Alchemist of the Mysterious Book DX เกม JRPG เล่นแร่แปรธาตุสุดอบอุ่นหัวใจจากค่าย Gust ฉบับ DX รวมเนื้อหาเสริมครบชุด เรื่องราวของ โซฟี นอยเอนมึลเลอร์ (Sophie Neuenmuller) นักเล่นแร่แปรธาตุฝึกหัดที่ได้พบกับ พลาคต้า (Plachta) ตำราพูดได้ที่สูญเสียความทรงจำ ออกตามหาวัตถุดิบ คิดค้นสูตรผสมยา และฟื้นคืนความทรงจำให้ตำราพิศวงผ่านระบบ Alchemy แบบจัดวางลงหม้อสุดเพลิน แปลไทยจัดเต็มทั้งเนื้อเรื่องหลัก เนื้อเรื่องเสริม DX บทสนทนาตัวละคร สูตรปรุงยา คุณสมบัติ Traits ไอเทม สกิล เมนู และ UI ครบ 100% (แผ่นที่ 57 แห่งโปรเจกต์ส่งท้าย 60 เกม)",
+    "changelog": [
+      "เผยแพร่ม็อดภาษาไทยเวอร์ชัน 1.0 สำหรับ Steam บน Nexus Mods (แผ่นที่ 57 แห่งโปรเจกต์ส่งท้าย 60 เกม)",
+      "แปลเนื้อเรื่องหลัก อีเวนต์ตัวละคร บทสนทนา และเนื้อหาเสริมฉบับ DX ครบถ้วน",
+      "แปลระบบเล่นแร่แปรธาตุ Alchemy สูตรปรุงยา คุณสมบัติ Traits เอฟเฟกต์ สกิล เมนู และ UI ครบ 100%"
+    ],
+    "install": [
+      "ดาวน์โหลดม็อดจากแท็บ Files บน Nexus Mods และแตกไฟล์ .zip",
+      "นำไฟล์หรือโฟลเดอร์ภาษาไทยไปวางทับในโฟลเดอร์ตัวเกมหลัก (Steam: คลิกขวาที่ชื่อเกม > จัดการ > เปิดดูไฟล์ในเครื่อง)",
+      "เปิดเกม Atelier Sophie: The Alchemist of the Mysterious Book DX ผ่าน Steam แล้วเริ่มปรุงยาเป็นภาษาไทยได้ทันที"
+    ],
+    "sha": "ตรวจสอบรายละเอียดไฟล์บน Nexus Mods",
+    "nexus": "https://www.nexusmods.com/ateliersophiethealchemistofthemysteriousbook/mods/3?tab=files",
+    "drive": "",
+    "mediafire": "",
+    "post": "https://www.nexusmods.com/ateliersophiethealchemistofthemysteriousbook/mods/3"
+  },
+  {
     "id": "robotics-notes-elite",
     "title": "ROBOTICS;NOTES ELITE",
     "thaiTitle": "โรโบติกส์;โน้ตส์ อีลิท",
