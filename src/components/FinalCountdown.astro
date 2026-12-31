@@ -14,6 +14,7 @@ interface RawChapter {
   steamAppId: string;
   plannedOrder: number;
   pinFinale?: boolean;
+  pinDisc?: number;
   title: string;
   thaiTitle: string;
   stageTitle: string;
@@ -284,6 +285,7 @@ const rawPool: RawChapter[] = [
   {
     steamAppId: '1502970',
     plannedOrder: 9,
+    pinDisc: 59,
     title: 'Atelier Sophie: The Alchemist of the Mysterious Book DX',
     thaiTitle: 'อเทลิเยร์ โซฟี: นักเล่นแร่แปรธาตุแห่งตำราพิศวง DX',
     stageTitle: 'แผ่นรองสุดท้าย · เปิดหน้าแรกของตำราแห่งความทรงจำ',
@@ -303,6 +305,7 @@ const rawPool: RawChapter[] = [
     steamAppId: '1621310',
     plannedOrder: 10,
     pinFinale: true,
+    pinDisc: 60,
     title: 'Atelier Sophie 2: The Alchemist of the Mysterious Dream',
     thaiTitle: 'อเทลิเยร์ โซฟี 2: นักเล่นแร่แปรธาตุแห่งความฝันอันลึกลับ',
     stageTitle: 'FINAL CURTAIN · หม้อปรุงยาใบสุดท้ายในห้วงความฝัน',
@@ -333,15 +336,34 @@ const enriched = rawPool.map(entry => {
 });
 
 // Dynamic disc assignment rule:
-// Any game in the farewell pool that gets its download link added FIRST automatically swaps up to the earliest disc slot (45, 46, ...),
-// ordered by release order (code number / date), followed by unreleased games in their planned order!
-const sortedPool = enriched.slice().sort((a, b) => {
-  if (a.released !== b.released) return a.released ? -1 : 1;
-  if (a.released && b.released) {
-    return codeNum(a.matchedMod?.code) - codeNum(b.matchedMod?.code) || a.matchedMod!.date.localeCompare(b.matchedMod!.date);
+// Pinned discs (e.g., Disc 59 Atelier Sophie DX, Disc 60 Atelier Sophie 2) stay fixed at their exact disc numbers.
+// All other games in the farewell pool auto-swap up to the earliest open slot (45, 46, ...) as soon as they get a download link!
+type EnrichedChapter = (typeof enriched)[number];
+const pinnedItems = enriched.filter(item => item.pinDisc !== undefined);
+const dynamicItems = enriched
+  .filter(item => item.pinDisc === undefined)
+  .sort((a, b) => {
+    if (a.released !== b.released) return a.released ? -1 : 1;
+    if (a.released && b.released) {
+      return codeNum(a.matchedMod?.code) - codeNum(b.matchedMod?.code) || a.matchedMod!.date.localeCompare(b.matchedMod!.date);
+    }
+    return a.plannedOrder - b.plannedOrder;
+  });
+
+const slotted: (EnrichedChapter | undefined)[] = new Array(enriched.length);
+for (const item of pinnedItems) {
+  const idx = item.pinDisc! - startDisc;
+  if (idx >= 0 && idx < slotted.length) {
+    slotted[idx] = item;
   }
-  return a.plannedOrder - b.plannedOrder;
-});
+}
+let dynIdx = 0;
+for (let i = 0; i < slotted.length; i++) {
+  if (!slotted[i] && dynIdx < dynamicItems.length) {
+    slotted[i] = dynamicItems[dynIdx++];
+  }
+}
+const sortedPool = slotted.filter((x): x is EnrichedChapter => Boolean(x));
 
 const totalFinal = sortedPool.length; // 16 chapters (45..60)
 const clockMarks = [
