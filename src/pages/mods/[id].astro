@@ -1,52 +1,249 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Billboard from '../../components/Billboard.astro';
 import Icon from '../../components/Icon.astro';
 import ModCard from '../../components/ModCard.astro';
 import { getMods, cover, url, date, version, provider, getScheduledUnlock, type Mod } from '../../lib/mods';
 import { downloadUrl } from '../../lib/downloads';
-export async function getStaticPaths() { return (await getMods()).map(mod => ({ params: { id: mod.id }, props: { mod } })); }
+
+export async function getStaticPaths() {
+  return (await getMods()).map(mod => ({ params: { id: mod.id }, props: { mod } }));
+}
 interface Props { mod: Mod; }
 const { mod } = Astro.props;
 const all = await getMods();
-const related = all.filter(item => item.id !== mod.id && (item.category === mod.category || item.tags.some(tag => mod.tags.includes(tag)))).slice(0, 4);
+const related = all
+  .filter(item => item.id !== mod.id && (item.category === mod.category || item.tags.some(tag => mod.tags.includes(tag))))
+  .slice(0, 4);
 const downloads = [
-  { source: 'nexus', href: mod.nexus }, { source: 'drive', href: mod.drive }, { source: 'mediafire', href: mod.mediafire },
-].filter(item => item.href).map(item => ({ ...item, href: downloadUrl(item.source, item.href!) })).sort((a, b) => Number(b.source === mod.source) - Number(a.source === mod.source));
+  { source: 'nexus', href: mod.nexus },
+  { source: 'drive', href: mod.drive },
+  { source: 'mediafire', href: mod.mediafire },
+]
+  .filter(item => item.href)
+  .map(item => ({ ...item, href: downloadUrl(item.source, item.href!) }))
+  .sort((a, b) => Number(b.source === mod.source) - Number(a.source === mod.source));
+
 const hasChecksum = /^[a-f0-9]{64}$/i.test(mod.sha);
-const seatNo = (all.findIndex(item => item.id === mod.id) + 1);
+const seatNo = all.findIndex(item => item.id === mod.id) + 1;
 const sched = getScheduledUnlock(mod);
 const unlockAt = sched?.iso;
+const mainCover = cover(mod);
+const screenshots = [mainCover, ...mod.gallery.filter(src => src && src !== mainCover).slice(0, 5)];
+const isComingSoon = mod.statusText === 'เร็ว ๆ นี้';
 ---
-<BaseLayout title={`${mod.title} — ม็อดภาษาไทย | ร้านเกมมีเกมก็แปล`} description={mod.description.slice(0, 160)} image={cover(mod)} page="detail">
-  <nav class="breadcrumb shop-crumb" aria-label="เส้นทางหน้า"><a href={url()}>หน้าร้าน</a><span>/</span><a href={url('mods/')}>ชั้นวางแผ่น</a><span>/</span><span aria-current="page">{mod.title}</span></nav>
-  <section class="street street--detail" style={`--c0:${mod.colors[0]};--c1:${mod.colors[1] || mod.colors[0]}`}>
-    <Billboard mods={[mod]} heading="h1" detail />
-    <div class="detail-actions"><button type="button" data-favorite={mod.id} aria-pressed="false" class="round-button favorite-button" aria-label={`จองแผ่น ${mod.title}`}><Icon name="heart" /></button><button class="round-button share-button" type="button" aria-label="คัดลอกลิงก์หน้านี้"><Icon name="copy" size={17} /></button><div class="detail-tags">{mod.tags.map(tag => <span>{tag}</span>)}</div></div>
-  </section>
-
-  <div class="detail-layout" id="downloads"><div class="detail-main">
-    <section id="overview" class="detail-section handbill"><p class="handbill-kicker">ใบปลิว</p><h2>เรื่องย่อ</h2><p class="detail-description">{mod.description}</p></section>
-    <section id="installation" class="detail-section handbill"><p class="handbill-kicker">ติดไว้ข้างจอ</p><h2>วิธีลงม็อด</h2><p class="detail-note">ปิดเกม แล้วสำรองไฟล์เดิมก่อนทุกครั้ง เช็กวิธีล่าสุดที่หน้าดาวน์โหลดประกอบด้วยนะ</p><ol class="install-list">{mod.install.map((step, index) => <li><span class="step-index">{index + 1}</span><p>{step}</p></li>)}</ol><div class="help-note"><strong>ลงแล้วมีปัญหา?</strong><p>แจ้งชื่อเกม เวอร์ชันม็อด และแคปหน้าจอมาได้เลย — <a href="https://www.facebook.com/profile.php?id=61593924362608" target="_blank" rel="noopener noreferrer">ทักเพจมีเกมก็แปล ↗</a></p></div></section>
-    <section id="changelog" class="detail-section handbill"><p class="handbill-kicker">ประวัติการฉาย</p><div class="changelog-heading"><h2>บันทึกอัปเดต</h2><span class="version-chip">{version(mod.version)}</span></div><p class="muted">ลงชั้นวันที่ {date(mod.date)}</p><ul class="changelog-list">{mod.changelog.map(item => <li>{item}</li>)}</ul>{hasChecksum && <div class="checksum"><span class="micro">SHA-256</span><code>{mod.sha}</code></div>}</section>
-    <section class="detail-section handbill purchase-section"><p class="handbill-kicker">อุดหนุนของแท้</p><h2>ซื้อเกมแท้</h2><p>เลือกร้านที่ซื้อ แล้วเช็กว่ารุ่นที่ซื้อใช้กับม็อดนี้ได้</p><div class="purchase-links">{mod.purchaseLinks.map(link => <a href={link.href} target="_blank" rel="noopener noreferrer" class="purchase-link">{link.label}<Icon size={16} /></a>)}</div></section>
-  </div><aside class="download-column"><section id="download-panel" class="download-panel ticket">
-    <div class="ticket-main">
-      <p class="ticket-head"><span>มีเกมก็แปล</span><span>ตั๋วฟรี</span></p>
-      <h2>{mod.thaiTitle}</h2>
-      <p class="ticket-en">{mod.title}</p>
-      <dl><div><dt>โรง</dt><dd>{mod.gameBuild}</dd></div><div><dt>ที่นั่ง</dt><dd>ไหนก็ได้ ({String(seatNo).padStart(2, '0')})</dd></div><div><dt>ฉบับ</dt><dd data-unlock-version={unlockAt} data-unlocked-version={version(mod.version)}>{sched ? `${version(mod.version)} (เปิดโหลด ${sched.shortLabel})` : mod.statusText === 'เร็ว ๆ นี้' ? 'Coming Soon (เร็ว ๆ นี้)' : version(mod.version)}</dd></div><div><dt>ขนาด</dt><dd data-unlock-badge={unlockAt} data-unlocked-text={mod.size}>{sched ? 'รอเผยพร้อมช่องทางดาวน์โหลด' : mod.size}</dd></div><div><dt>ผู้แปล</dt><dd>{mod.translator}</dd></div></dl>
-      <div class="download-links">
-        {sched && <span class="ticket-link primary" data-unlock-placeholder={sched.iso} data-unlock-label={sched.fullLabel} aria-disabled="true" style="pointer-events:none;opacity:0.92">⏳ เปิดให้โหลด {sched.fullLabel}</span>}
-        {mod.statusText === 'เร็ว ๆ นี้' || downloads.length === 0
-          ? <span class="ticket-link primary" aria-disabled="true" style="pointer-events:none;opacity:0.88">เร็ว ๆ นี้ (Coming Soon) · ยังไม่มีให้โหลด</span>
-          : downloads.map((item, i) => <a class:list={['ticket-link', { primary: i === 0 }]} href={item.href} hidden={Boolean(unlockAt)} data-unlock-at={unlockAt} data-expires-at={mod.id === 'annihilated' && item.source === 'drive' ? '2026-11-16T12:00:00+07:00' : undefined} target="_blank" rel="noopener noreferrer" aria-label={`รับม็อด ${mod.title} จาก ${provider(item.source)} (เปิดแท็บใหม่)`}>โหลดจาก {provider(item.source)} <Icon name="download" size={18} /></a>)}
+<BaseLayout
+  title={`${mod.title} — ม็อดภาษาไทย | มีเกมก็แปล // NEO-ARCADE OS`}
+  description={mod.description.slice(0, 160)}
+  image={mainCover}
+  page="detail"
+>
+  <div data-mission-page data-accent-color={mod.colors[1] || mod.colors[0] || '#00f0ff'}>
+    <!-- FULL-BLEED 3D WEBGL MISSION BRIEFING HERO -->
+    <section class="mission-hero" style={`--c0:${mod.colors[0]};--c1:${mod.colors[1] || mod.colors[0]}`}>
+      <div class="arcade-bg-stage" aria-hidden="true">
+        <img class="arcade-bg-img" src={mainCover} alt="" width="1440" height="810" fetchpriority="high" />
+        <canvas class="cyber-3d-canvas" data-cyber-webgl></canvas>
+        <div class="arcade-bg-vignette"></div>
       </div>
-      <p class="download-footnote" data-unlock-footnote={unlockAt} data-unlocked-footnote={downloads.some(item => item.source === 'nexus') ? 'เปิดหน้าดาวน์โหลดต้นทาง เช็กไฟล์ล่าสุดก่อนลง · ต้องล็อกอิน Nexus Mods ก่อนโหลด' : 'เปิดหน้าดาวน์โหลดต้นทาง เช็กไฟล์ล่าสุดก่อนลง'}>{sched ? `ช่องทางและปุ่มดาวน์โหลดจะเปิดเผยอัตโนมัติใน${sched.fullLabel}` : mod.statusText === 'เร็ว ๆ นี้' || downloads.length === 0 ? 'ม็อดนี้อยู่ในสถานะ Coming Soon (เร็ว ๆ นี้) ยังไม่เปิดให้ดาวน์โหลดในขณะนี้' : <>เปิดหน้าดาวน์โหลดต้นทาง เช็กไฟล์ล่าสุดก่อนลง{downloads.some(item => item.source === 'nexus') && <> · ต้องล็อกอิน Nexus Mods ก่อนโหลด</>}</>}</p>
-      {mod.post && <a href={mod.post} hidden={Boolean(unlockAt)} data-unlock-at={unlockAt} class="original-post" target="_blank" rel="noopener noreferrer">ดูโพสต์ต้นทาง <Icon size={15} /></a>}
-    </div>
-    <div class="ticket-stub" aria-hidden="true"><span>ADMIT ONE</span><b>{mod.code}</b></div>
-  </section></aside></div>
 
-  {related.length > 0 && <section class="shop-section related-section"><header class="sign-head"><h2 class="painted-head painted-head--small">เรื่องอื่นที่น่าดู</h2><a class="shop-link" href={url('mods/')}>ดูทั้งร้าน <Icon size={16} /></a></header><div class="case-grid">{related.map((item, index) => <ModCard mod={item} index={index} />)}</div></section>}
+      <div class="mission-hero-inner">
+        <nav class="breadcrumb" aria-label="เส้นทางหน้า">
+          <a href={url()}>ตู้เลือกเกม</a><span>/</span><a href={url('mods/')}>คลัง ROM</a><span>/</span><span aria-current="page">{mod.title}</span>
+        </nav>
+
+        <div class="mission-hero-grid">
+          <!-- Interactive Screenshot Stage + Thumbnails -->
+          <div>
+            <div class="mission-stage-frame">
+              <div class="mission-stage-screen" data-mission-zoom role="button" tabindex="0" aria-label="คลิกเพื่อขยายภาพเต็มจอ">
+                <img data-mission-stage-img src={mainCover} alt={`ภาพปก ${mod.title}`} width="1280" height="720" fetchpriority="high" />
+                <div class="monitor-scanbeam" aria-hidden="true"></div>
+                <span class="mission-zoom-hint">🔍 CLICK TO EXPAND</span>
+              </div>
+              {screenshots.length > 1 && (
+                <div class="mission-thumbs" aria-label="เลือกดูภาพตัวอย่างในเกม">
+                  {screenshots.map((src, i) => (
+                    <button
+                      type="button"
+                      class:list={['mission-thumb', { 'is-active': i === 0 }]}
+                      data-mission-thumb={src}
+                      aria-label={`ภาพตัวอย่าง ${i + 1}`}
+                    >
+                      <img src={src} alt="" width="240" height="135" loading="lazy" referrerpolicy="no-referrer" />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+
+          <!-- Mission Briefing Copy & Quick Actions -->
+          <div class="mission-brief">
+            <div class="mission-code-row">
+              <span class="mon-tag-p1">SLOT #{String(seatNo).padStart(2, '0')} · {mod.code}</span>
+              <span class="mon-tag-code">{isComingSoon ? 'COMING SOON' : `${version(mod.version)} · ${mod.gameBuild}`}</span>
+            </div>
+
+            <h1 class="mission-title">{mod.thaiTitle}</h1>
+            <p class="mission-en">{mod.title}</p>
+
+            <div class="monitor-tags">
+              {mod.tags.map(tag => <span>{tag}</span>)}
+            </div>
+
+            <div class="mission-action-row">
+              <a class="arc-push-start" href="#download-panel">
+                <span>{isComingSoon ? '⏳ COMING SOON' : '▶ ไปยังช่องดาวน์โหลด'}</span>
+                <Icon name="download" size={18} />
+              </a>
+              <button
+                type="button"
+                data-favorite={mod.id}
+                aria-pressed="false"
+                class="arc-push-fav favorite-button"
+                aria-label={`บันทึก ${mod.title}`}
+              >
+                <Icon name="heart" size={18} />
+              </button>
+              <button class="round-button share-button" type="button" aria-label="คัดลอกลิงก์หน้านี้">
+                <Icon name="copy" size={17} />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN CONTENT & DOWNLOAD REACTOR PANEL -->
+    <div class="detail-layout" id="downloads">
+      <div class="detail-main">
+        <section id="overview" class="handbill">
+          <p class="handbill-kicker">DATA_01 // BRIEFING</p>
+          <h2>เรื่องย่อและข้อมูลม็อด</h2>
+          <p class="detail-description">{mod.description}</p>
+        </section>
+
+        <section id="installation" class="handbill">
+          <p class="handbill-kicker">DATA_02 // DEPLOYMENT CHECKLIST</p>
+          <h2>วิธีลงม็อด (คลิกติ๊กทีละขั้นได้)</h2>
+          <p class="detail-note">ปิดเกม แล้วสำรองไฟล์เดิมก่อนทุกครั้ง เช็กวิธีล่าสุดที่หน้าดาวน์โหลดประกอบด้วยนะ</p>
+          <div class="install-progress-bar">
+            <span data-install-label>CHECKLIST 0/{mod.install.length} (0%)</span>
+            <div class="install-progress-track" aria-hidden="true">
+              <div class="install-progress-fill" data-install-progress></div>
+            </div>
+          </div>
+          <ol class="install-list">
+            {mod.install.map((step, index) => (
+              <li data-install-step>
+                <span class="step-index">{index + 1}</span>
+                <p>{step}</p>
+              </li>
+            ))}
+          </ol>
+          <div class="help-note">
+            <strong>ลงแล้วมีปัญหา?</strong>
+            <p>แจ้งชื่อเกม เวอร์ชันม็อด และแคปหน้าจอมาได้เลย — <a href="https://www.facebook.com/profile.php?id=61593924362608" target="_blank" rel="noopener noreferrer">ทักเพจมีเกมก็แปล ↗</a></p>
+          </div>
+        </section>
+
+        <section id="changelog" class="handbill">
+          <p class="handbill-kicker">DATA_03 // PATCH LOG</p>
+          <div class="changelog-heading">
+            <h2>บันทึกอัปเดต</h2>
+            <span class="version-chip">{version(mod.version)}</span>
+          </div>
+          <p class="muted">อัปเดตล่าสุด {date(mod.date)}</p>
+          <ul class="changelog-list">{mod.changelog.map(item => <li>{item}</li>)}</ul>
+          {hasChecksum && (
+            <div class="checksum">
+              <div class="checksum-row">
+                <span class="micro">SHA-256 VERIFICATION HASH</span>
+                <button type="button" class="copy-hash-btn" data-copy-hash={mod.sha}>COPY HASH</button>
+              </div>
+              <code>{mod.sha}</code>
+            </div>
+          )}
+        </section>
+
+        <section class="handbill purchase-section">
+          <p class="handbill-kicker">DATA_04 // OFFICIAL STORE</p>
+          <h2>ซื้อเกมแท้</h2>
+          <p>อุดหนุนเกมแท้จากร้านค้าทางการ และตรวจสอบรุ่นที่รองรับก่อนติดตั้งม็อด</p>
+          <div class="purchase-links">
+            {mod.purchaseLinks.map(link => (
+              <a href={link.href} target="_blank" rel="noopener noreferrer" class="purchase-link">
+                {link.label}<Icon size={16} />
+              </a>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      <aside class="download-column">
+        <section id="download-panel" class="download-panel ticket">
+          <div class="ticket-main">
+            <p class="ticket-head"><span>DOWNLOAD REACTOR</span><span>FREE PLAY</span></p>
+            <h2>{mod.thaiTitle}</h2>
+            <p class="ticket-en">{mod.title}</p>
+            <dl>
+              <div><dt>แพลตฟอร์ม</dt><dd>{mod.gameBuild}</dd></div>
+              <div><dt>สล็อตคลัง</dt><dd>#{String(seatNo).padStart(2, '0')}</dd></div>
+              <div><dt>เวอร์ชัน</dt><dd data-unlock-version={unlockAt} data-unlocked-version={version(mod.version)}>{sched ? `${version(mod.version)} (เปิดโหลด ${sched.shortLabel})` : isComingSoon ? 'Coming Soon' : version(mod.version)}</dd></div>
+              <div><dt>ขนาดไฟล์</dt><dd data-unlock-badge={unlockAt} data-unlocked-text={mod.size}>{sched ? 'รอเผยพร้อมช่องทางดาวน์โหลด' : mod.size}</dd></div>
+              <div><dt>ผู้แปล</dt><dd>{mod.translator}</dd></div>
+            </dl>
+            <div class="download-links">
+              {sched && <span class="ticket-link primary" data-unlock-placeholder={sched.iso} data-unlock-label={sched.fullLabel} aria-disabled="true" style="pointer-events:none;opacity:0.92">⏳ เปิดให้โหลด {sched.fullLabel}</span>}
+              {isComingSoon || downloads.length === 0
+                ? <span class="ticket-link primary" aria-disabled="true" style="pointer-events:none;opacity:0.88">เร็ว ๆ นี้ (Coming Soon) · ยังไม่มีให้โหลด</span>
+                : downloads.map((item, i) => (
+                  <a
+                    class:list={['ticket-link', { primary: i === 0 }]}
+                    href={item.href}
+                    hidden={Boolean(unlockAt)}
+                    data-unlock-at={unlockAt}
+                    data-expires-at={mod.id === 'annihilated' && item.source === 'drive' ? '2026-11-16T12:00:00+07:00' : undefined}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`รับม็อด ${mod.title} จาก ${provider(item.source)} (เปิดแท็บใหม่)`}
+                  >
+                    โหลดจาก {provider(item.source)} <Icon name="download" size={18} />
+                  </a>
+                ))}
+            </div>
+            <p class="download-footnote" data-unlock-footnote={unlockAt} data-unlocked-footnote={downloads.some(item => item.source === 'nexus') ? 'เปิดหน้าดาวน์โหลดต้นทาง เช็กไฟล์ล่าสุดก่อนลง · ต้องล็อกอิน Nexus Mods ก่อนโหลด' : 'เปิดหน้าดาวน์โหลดต้นทาง เช็กไฟล์ล่าสุดก่อนลง'}>
+              {sched
+                ? `ช่องทางและปุ่มดาวน์โหลดจะเปิดเผยอัตโนมัติใน${sched.fullLabel}`
+                : isComingSoon || downloads.length === 0
+                  ? 'ม็อดนี้อยู่ในสถานะ Coming Soon (เร็ว ๆ นี้) ยังไม่เปิดให้ดาวน์โหลดในขณะนี้'
+                  : <>เปิดหน้าดาวน์โหลดต้นทาง เช็กไฟล์ล่าสุดก่อนลง{downloads.some(item => item.source === 'nexus') && <> · ต้องล็อกอิน Nexus Mods ก่อนโหลด</>}</>}
+            </p>
+            {mod.post && <a href={mod.post} hidden={Boolean(unlockAt)} data-unlock-at={unlockAt} class="original-post" target="_blank" rel="noopener noreferrer">ดูโพสต์ต้นทาง <Icon size={15} /></a>}
+          </div>
+          <div class="ticket-stub" aria-hidden="true"><span>TH-LOC VERIFIED</span><b>{mod.code}</b></div>
+        </section>
+      </aside>
+    </div>
+
+    {related.length > 0 && (
+      <section class="shop-section related-section">
+        <header class="sign-head">
+          <h2 class="painted-head painted-head--small">โมดูลอื่นที่คล้ายกัน</h2>
+          <a class="shop-link" href={url('mods/')}>ดูคลังทั้งหมด <Icon size={16} /></a>
+        </header>
+        <div class="case-grid">{related.map((item, index) => <ModCard mod={item} index={index} />)}</div>
+      </section>
+    )}
+  </div>
+
+  <dialog id="shot-lightbox" class="lightbox-dialog" aria-label="ดูภาพตัวอย่างขนาดเต็ม">
+    <div class="dialog-top">
+      <span class="micro">FULLSCREEN VISUAL FEED // {mod.title}</span>
+      <button type="button" class="round-button dialog-close" aria-label="ปิดภาพขยาย"><Icon name="close" /></button>
+    </div>
+    <img data-lightbox-img src={mainCover} alt={`ภาพขยาย ${mod.title}`} />
+  </dialog>
+
+  <script>import '../../scripts/mission-detail';</script>
 </BaseLayout>

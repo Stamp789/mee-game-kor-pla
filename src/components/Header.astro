@@ -4,24 +4,24 @@ import { url } from '../lib/mods';
 const { page = 'home' } = Astro.props;
 ---
 <header class="site-header">
-  <a class="wordmark" href={url()} aria-label="ร้านเกมมีเกมก็แปล — หน้าแรก">
+  <a class="wordmark" href={url()} aria-label="มีเกมก็แปล — หน้าแรก">
     <img src={url('assets/brand.webp')} width="36" height="36" alt="" />
-    <span>มีเกมก็แปล<small>ร้านเกม · แปลไทย</small></span>
+    <span>มีเกมก็แปล<small>NEO-ARCADE OS</small></span>
   </a>
   <nav class="desktop-nav" aria-label="เมนูหลัก">
-    <a href={url('#final-countdown')} class="nav-finale">✦ ปัจฉิมบท 60 เกม</a>
-    <a href={url('mods/')} aria-current={page === 'catalog' ? 'page' : undefined}>ชั้นวางแผ่น</a>
-    <a href={url('#guide')}>กฎของร้าน</a>
-    <a href={url('#about')}>เจ้าของร้าน</a>
+    <a href={url('#cabinet')} aria-current={page === 'home' ? 'page' : undefined}><span>[A] ตู้เลือกเกม</span></a>
+    <a href={url('#cabinet')} class="nav-finale" data-jump-random><span>🎲 [B] สุ่มเกม</span></a>
+    <a href={url('mods/')} aria-current={page === 'catalog' ? 'page' : undefined}><span>[C] คลัง ROM ทั้งหมด</span></a>
+    <a href={url('#guide')}><span>[D] วิธีติดตั้ง</span></a>
   </nav>
   <div class="header-actions">
-    <button class="donate-btn" type="button" data-support-open><span class="donate-coin" aria-hidden="true">฿</span><span>ช่วยค่าไฟ</span></button>
-    <button class="lights-toggle theme-mode-btn" type="button" aria-pressed="true" aria-label="สลับธีมวันวาน (สดใส) / ธีมเตรียมจากลา"><span class="bulb" aria-hidden="true"></span><span class="theme-mode-label" data-theme-label>ธีมจากลา</span></button>
+    <button class="donate-btn" type="button" data-support-open><span class="donate-coin" aria-hidden="true">฿</span><span>INSERT COIN</span></button>
+    <button class="lights-toggle theme-mode-btn" type="button" aria-pressed="true" aria-label="สลับโหมด NEO ARCADE / ASTRO WHITE"><span class="bulb" aria-hidden="true"></span><span class="theme-mode-label" data-theme-label>NEO ARCADE</span></button>
     <button class="round-button search-open" aria-label="ค้นหาม็อด" type="button"><Icon name="search" size={18} /></button>
     <button class="menu-open round-button" aria-label="เปิดเมนู" aria-controls="mobile-menu" type="button"><span class="menu-lines"></span></button>
   </div>
 </header>
 <dialog id="mobile-menu" class="menu-dialog">
-  <div class="dialog-top"><span class="micro">เดินดูในร้าน</span><button class="round-button dialog-close" type="button" aria-label="ปิดเมนู"><Icon name="close" /></button></div>
-  <nav aria-label="เมนูมือถือ"><a href={url()}>หน้าร้าน</a><a href={url('#final-countdown')}>✦ ปัจฉิมบท 60 เกม</a><a href={url('mods/')}>ชั้นวางแผ่น</a><a href={url('mods/?saved=1')}>แผ่นที่จองไว้</a><a href={url('#guide')}>กฎของร้าน</a><a href={url('#support')}>ช่วยค่าไฟร้าน</a></nav>
+  <div class="dialog-top"><span class="micro">ARCADE MENU</span><button class="round-button dialog-close" type="button" aria-label="ปิดเมนู"><Icon name="close" /></button></div>
+  <nav aria-label="เมนูมือถือ"><a href={url()}>[A] ตู้เลือกเกม</a><a href={url('mods/')}>[C] คลัง ROM ทั้งหมด</a><a href={url('mods/?saved=1')}>♥ เกมที่บันทึกไว้</a><a href={url('#guide')}>[D] วิธีติดตั้ง</a><a href={url('#support')}>🪙 หยอดเหรียญสนับสนุน</a></nav>
 </dialog>

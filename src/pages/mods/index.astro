@@ -7,21 +7,21 @@ import { genres, modGenres } from '../../lib/catalog';
 
 const mods = await getMods();
 ---
-<BaseLayout title="ชั้นวางแผ่น — ร้านเกมมีเกมก็แปล" page="catalog">
+<BaseLayout title="คลัง ROM ม็อดภาษาไทย — มีเกมก็แปล // NEO-ARCADE OS" page="catalog">
   <div class="archive-page">
     <nav class="archive-breadcrumb" aria-label="เส้นทางหน้า">
-      <a href={url()}>หน้าร้าน</a><span>/</span><span aria-current="page">ชั้นวางแผ่น</span>
+      <a href={url()}>ตู้เลือกเกม</a><span>/</span><span aria-current="page">คลัง ROM ทั้งหมด</span>
     </nav>
 
     <section class="archive-hero" aria-labelledby="archive-title">
       <div>
-        <p class="micro section-kicker">ทุกแผ่นในร้าน · แปลไทยแล้ว</p>
-        <h1 id="archive-title" class="painted-head">ชั้นวางแผ่น</h1>
-        <p class="archive-tagline">หยิบเกมที่ชอบ แล้วเล่นเป็นภาษาไทย</p>
+        <p class="micro section-kicker">ALL ROM MODULES · THAI LOCALIZED</p>
+        <h1 id="archive-title" class="painted-head">คลัง ROM ม็อดภาษาไทย</h1>
+        <p class="archive-tagline">เลือกเกมที่ชอบ แล้วเปิดโลกใหม่เป็นภาษาไทย</p>
       </div>
       <div class="archive-intro">
-        <span class="archive-total">{String(mods.length).padStart(2, '0')}<small>จาก 60 แผ่นก่อนปิดร้าน</small></span>
-        <div><p>เรื่องราวใหม่ในภาษาที่คุ้นเคย<br />รวมม็อดแปลไทยจากมีเกมก็แปล<br />พร้อมรายละเอียดและวิธีติดตั้ง</p><span class="archive-updated">อัปเดตล่าสุดในคลัง · {date(mods[0].date)} · <a href={url('#final-countdown')} class="shop-link">อ่านเรื่องราวนับถอยหลัง 16 แผ่นสุดท้าย (45–60) ↗</a></span></div>
+        <span class="archive-total">{String(mods.length).padStart(2, '0')}<small>เกมแปลไทยในคลัง</small></span>
+        <div><p>เรื่องราวใหม่ในภาษาที่คุ้นเคย<br />รวมม็อดแปลไทยจากมีเกมก็แปล<br />พร้อมรายละเอียดและวิธีติดตั้ง</p><span class="archive-updated">อัปเดตล่าสุดในคลัง · {date(mods[0].date)}</span></div>
       </div>
     </section>
 

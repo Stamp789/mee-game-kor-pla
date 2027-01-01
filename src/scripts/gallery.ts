@@ -10,8 +10,8 @@ function syncToggle() {
   if (!toggle) return;
   const dark = isDark();
   toggle.setAttribute('aria-pressed', String(dark));
-  toggle.setAttribute('aria-label', dark ? 'สลับกลับไปใช้ธีมสดใสเดิม (โหมดวันวาน)' : 'สลับเป็นธีมเตรียมจากลา (โหมดคืนอำลา)');
-  if (themeLabel) themeLabel.textContent = dark ? '🕯️ ธีมจากลา' : '☀️ ธีมสดใสเดิม';
+  toggle.setAttribute('aria-label', dark ? 'สลับเป็นโหมด ASTRO WHITE (ตู้ขาวไซไฟ)' : 'สลับเป็นโหมด NEO ARCADE (ไซเบอร์พังค์อาเขต)');
+  if (themeLabel) themeLabel.textContent = dark ? 'NEO ARCADE' : 'ASTRO WHITE';
 }
 syncToggle();
 toggle?.addEventListener('click', () => {

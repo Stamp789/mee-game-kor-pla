@@ -3,10 +3,9 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Search from '../components/Search.astro';
 import { url } from '../lib/mods';
-import '../styles/gallery.css';
-import '../styles/thai-shop.css';
+import '../styles/cyber-arcade.css';
 interface Props { title?: string; description?: string; image?: string; page?: string; }
-const { title = 'ร้านเกมมีเกมก็แปล — ม็อดแปลไทย', description = 'ค้นพบม็อดแปลเกมภาษาไทยจากมีเกมก็แปล พร้อมรายละเอียดเวอร์ชัน วิธีติดตั้ง และลิงก์ดาวน์โหลดจากผู้แปล', image, page } = Astro.props;
+const { title = 'มีเกมก็แปล — คลังม็อดภาษาไทย', description = 'ค้นพบม็อดแปลเกมภาษาไทยจากมีเกมก็แปล พร้อมรายละเอียดเวอร์ชัน วิธีติดตั้ง และลิงก์ดาวน์โหลดจากผู้แปล', image, page } = Astro.props;
 ---
 <!DOCTYPE html>
 <html lang="th" data-theme="dark">
@@ -14,7 +13,7 @@ const { title = 'ร้านเกมมีเกมก็แปล — ม็�
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0d0914" />
+    <meta name="theme-color" content="#05070e" />
     {page === 'not-found' && <meta name="robots" content="noindex" />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -26,7 +25,7 @@ const { title = 'ร้านเกมมีเกมก็แปล — ม็�
     <script is:inline>try{var t=localStorage.getItem('shop-theme-v2');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;else document.documentElement.dataset.theme='dark'}catch(e){}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Chonburi&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Kanit:wght@300;400;600;800&family=Sriracha&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,600;0,700;1,700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Orbitron:wght@600;700;800;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
     <title>{title}</title>
   </head>
   <body data-base={url()} data-page={page || 'home'}>
