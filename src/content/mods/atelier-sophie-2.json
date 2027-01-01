@@ -1,0 +1,61 @@
+{
+  "id": "atelier-sophie-2",
+  "title": "Atelier Sophie 2: The Alchemist of the Mysterious Dream",
+  "thaiTitle": "อเทลิเยร์ โซฟี 2: นักเล่นแร่แปรธาตุแห่งความฝันอันลึกลับ",
+  "code": "AS2-060",
+  "version": "1.0",
+  "gameBuild": "Steam · PC",
+  "platform": "pc",
+  "source": "nexus",
+  "store": "https://store.steampowered.com/app/1621310/Atelier_Sophie_2_The_Alchemist_of_the_Mysterious_Dream/",
+  "purchaseLinks": [
+    {
+      "label": "ซื้อบน Steam",
+      "href": "https://store.steampowered.com/app/1621310/Atelier_Sophie_2_The_Alchemist_of_the_Mysterious_Dream/"
+    },
+    {
+      "label": "เปรียบเทียบราคาจากร้านทางการ",
+      "href": "https://isthereanydeal.com/search/?q=Atelier%20Sophie%202%3A%20The%20Alchemist%20of%20the%20Mysterious%20Dream"
+    }
+  ],
+  "statusText": "พร้อมโหลด",
+  "date": "2027-01-01",
+  "popularity": 100,
+  "size": "ดูที่ Nexus Mods",
+  "translator": "มีเกมก็แปล By.Stamp Nattakit",
+  "category": "rpg",
+  "tags": [
+    "JRPG",
+    "Alchemy",
+    "Turn-Based",
+    "แปลครบ"
+  ],
+  "colors": [
+    "#1d1736",
+    "#38bdf8"
+  ],
+  "cover": "assets/cover-atelier-sophie-2.png",
+  "gallery": [
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1621310/ss_87183c43d7d50bc699e61e07435665c134177af5.600x338.jpg?t=1793770763",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1621310/ss_fcab4971069ac745f250ac28f8a2ba68729ee01e.600x338.jpg?t=1793770763",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1621310/ss_1cb2fb74d23538e9616c9a9d3bc95b39c0ddc3a1.600x338.jpg?t=1793770763",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1621310/ss_2763a2ef59fefb1fb1b2e0427fe83665e0ee6d42.600x338.jpg?t=1793770763"
+  ],
+  "trailerTitle": "Atelier Sophie 2: The Alchemist of the Mysterious Dream — Official Steam Trailer",
+  "description": "ม็อดภาษาไทยสำหรับ Atelier Sophie 2: The Alchemist of the Mysterious Dream ภาคต่อการผจญภัยเล่นแร่แปรธาตุสุดละมุนจากค่าย Gust เมื่อโซฟีและพลาคต้าถูกดูดเข้าสู่โลกแห่งความฝัน Erde Wiege และพลัดพรากจากกัน โซฟีจึงออกเดินทางเคียงข้างพ้องเพื่อนใหม่เพื่อตามหาพลาคต้า พร้อมระบบต่อสู้ไร้รอยต่อแบบ Multi-Link Turn Battle ระบบควบคุมสภาพอากาศ และระบบปรุงยาแบบกระดานพาเนลสุดเพลิน แปลไทยครบทั้งเนื้อเรื่องหลัก บทสนทนาตัวละคร เควสต์ สูตรปรุงยา Traits ไอเทม สกิล เมนู และ UI ครบถ้วน",
+  "changelog": [
+    "เผยแพร่ม็อดภาษาไทยเวอร์ชัน 1.0 สำหรับ Steam บน Nexus Mods",
+    "แปลเนื้อเรื่องหลัก อีเวนต์ตัวละคร เควสต์ และบทสนทนาครบถ้วน",
+    "แปลระบบเล่นแร่แปรธาตุ Alchemy สูตรปรุงยา คุณสมบัติ Traits เอฟเฟกต์ สกิล เมนู และ UI ครบ 100%"
+  ],
+  "install": [
+    "ดาวน์โหลดม็อดจากแท็บ Files บน Nexus Mods และแตกไฟล์ .zip",
+    "นำไฟล์หรือโฟลเดอร์ภาษาไทยไปวางทับในโฟลเดอร์ตัวเกมหลัก (Steam: คลิกขวาที่ชื่อเกม > จัดการ > เปิดดูไฟล์ในเครื่อง)",
+    "เปิดเกม Atelier Sophie 2: The Alchemist of the Mysterious Dream ผ่าน Steam แล้วเริ่มผจญภัยในโลกแห่งความฝันเป็นภาษาไทยได้ทันที"
+  ],
+  "sha": "ตรวจสอบรายละเอียดไฟล์บน Nexus Mods",
+  "nexus": "https://www.nexusmods.com/ateliersophie2/mods/4?tab=files",
+  "drive": "",
+  "mediafire": "",
+  "post": "https://www.nexusmods.com/ateliersophie2/mods/4"
+}

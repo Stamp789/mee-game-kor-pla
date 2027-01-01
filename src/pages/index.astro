@@ -1,83 +1,330 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Billboard from '../components/Billboard.astro';
 import VisitorStats from '../components/VisitorStats.astro';
-import FinalCountdown from '../components/FinalCountdown.astro';
-import ModCard from '../components/ModCard.astro';
 import Icon from '../components/Icon.astro';
-import { getMods, url, modUrl, cover, date } from '../lib/mods';
+import { getMods, url, modUrl, cover, date, version } from '../lib/mods';
+import { genres, modGenres } from '../lib/catalog';
+import { searchTerms } from '../lib/search';
+
 const mods = await getMods();
-const readyCount = mods.filter(m => m.statusText !== 'เร็ว ๆ นี้' && Boolean(m.nexus || m.drive || m.mediafire)).length;
-const targetTotal = 60;
-const remaining = Math.max(0, targetTotal - readyCount);
-const featured = mods.slice(0, 6);
-const showing = mods.slice(0, 8);
-const shelf = mods.slice(0, 8);
+const readyMods = mods.filter(m => m.statusText !== 'เร็ว ๆ นี้' && Boolean(m.nexus || m.drive || m.mediafire));
+const readyCount = readyMods.length;
+
+// Prepare full interactive cabinet ROM roster including in-game screenshots + search index
+const roster = mods.map((m, idx) => {
+  const isComingSoon = m.statusText === 'เร็ว ๆ นี้';
+  const mainCover = cover(m);
+  const shots = [mainCover, ...m.gallery.filter(s => s && s !== mainCover).slice(0, 4)];
+  return {
+    id: m.id,
+    slot: String(idx + 1).padStart(2, '0'),
+    code: m.code,
+    title: m.title,
+    thaiTitle: m.thaiTitle,
+    cover: mainCover,
+    shots,
+    href: modUrl(m),
+    version: isComingSoon ? 'COMING SOON' : version(m.version),
+    date: isComingSoon ? 'STANDBY' : date(m.date),
+    gameBuild: m.gameBuild,
+    description: m.description.trim().length > 155 ? `${m.description.trim().slice(0, 152).trimEnd()}…` : m.description.trim(),
+    tags: m.tags.slice(0, 4),
+    genres: modGenres(m),
+    search: searchTerms(m),
+    isNew: idx < 12,
+    isReady: !isComingSoon && Boolean(m.nexus || m.drive || m.mediafire),
+    c0: m.colors[0],
+    c1: m.colors[1] || m.colors[0],
+  };
+});
+
+const firstGame = roster[0];
+const tickerMods = roster.slice(0, 10);
+
+const channelGenres = genres
+  .filter(g => g.id !== 'all')
+  .map(g => ({
+    ...g,
+    count: roster.filter(m => m.genres.includes(g.id)).length,
+  }))
+  .filter(g => g.count > 0);
 ---
-<BaseLayout page="home" title={`ร้านเกมมีเกมก็แปล — ม็อดแปลไทย (นับถอยหลังโปรเจกต์ส่งท้าย ${targetTotal} เกม ก่อนปิดร้าน)`}>
-  <section class="street" aria-labelledby="shop-title">
-    <div class="neon-sign">
-      <h1 id="shop-title" class="neon-main">มีเกมก็แป<span class="neon-flicker-char">ล</span></h1>
-      <p class="neon-sub"><span>ร้านเกมหน้าปากซอย</span><i>•</i><span>{readyCount}/{targetTotal} แผ่น</span><i>•</i><span>คืนสุดท้ายก่อนปิดร้าน</span></p>
+<BaseLayout page="home" title="มีเกมก็แปล // HYPER-ARCADE CYBERDECK OS">
+  <!-- MAIN 3-PANEL HYPER-ARCADE COMMAND COCKPIT WITH LIVE THREE.JS 3D STAGE -->
+  <section
+    class="arcade-os-wrap"
+    id="cabinet"
+    aria-labelledby="arcade-game-title"
+    data-arcade-cabinet
+    data-roster={JSON.stringify(roster)}
+    style={`--c0:${firstGame.c0};--c1:${firstGame.c1}`}
+  >
+    <div class="arcade-bg-stage" aria-hidden="true">
+      <img class="arcade-bg-img" data-arc-bg src={firstGame.cover} alt="" width="1440" height="810" fetchpriority="high" />
+      <canvas class="cyber-3d-canvas" data-cyber-webgl></canvas>
+      <div class="arcade-bg-vignette"></div>
     </div>
-    <VisitorStats />
-    <div class="street-farewell-banner">
-      <a href="#final-countdown" class="street-farewell-pill">
-        <span>🕯️ ประกาศแจ้งปิดร้านถาวรเมื่อครบ {targetTotal} เกม</span>
-        <strong>เปิดอ่านบันทึกนับถอยหลัง {remaining} แผ่นสุดท้าย (แผ่นที่ 45 – {targetTotal}) ↓</strong>
-      </a>
+
+    <div class="arcade-shell">
+      <!-- Top Coin-Op Tactical Status Bar -->
+      <div class="cabinet-status-bar">
+        <div class="cab-status-left">
+          <span class="pixel-pill"><i aria-hidden="true"></i> 1P ONLINE · 3D HUD</span>
+          <span class="pixel-pill pixel-pill--yellow">FREE PLAY // {readyCount} ROMS</span>
+          <span class="cab-key-hint">คีย์ลัดตู้เกม: <kbd>←</kbd> <kbd>→</kbd> เลือก · <kbd>R</kbd> ไฮเปอร์สุ่ม · <kbd>ENTER</kbd> เปิดโหลด</span>
+        </div>
+        <div class="cab-status-right">
+          <button type="button" class="sfx-toggle" data-arc-sfx aria-pressed="false" aria-label="เปิดหรือปิดเสียงเอฟเฟกต์อาเขต">
+            <span data-arc-sfx-label>🔇 SFX: OFF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3-Panel Command Cockpit: Left Telemetry Rail | Center 3D Tilt Monitor | Right Roster Matrix -->
+      <div class="arcade-cockpit-grid">
+        <!-- PANEL 1: LEFT VERTICAL TELEMETRY RAIL -->
+        <aside class="cockpit-rail" aria-hidden="true">
+          <span class="rail-badge">HYPER-OS // V2.9</span>
+          <div class="rail-eq"><i></i><i></i><i></i><i></i></div>
+          <div class="rail-combo">
+            <small>COMBO</small>
+            <strong data-arc-combo>x01</strong>
+          </div>
+          <div class="rail-hex">
+            <span>SIGNAL</span>
+            <b>100%</b>
+            <span data-arc-rail-code>{firstGame.code}</span>
+          </div>
+          <div class="rail-color-swatch" title="Active Game Aura Spectrum"></div>
+          <span class="rail-badge">TH-LOC</span>
+        </aside>
+
+        <!-- PANEL 2: CENTER 3D TILT MONITOR + IN-GAME SCREENSHOTS + 3D ARCADE CONTROLS -->
+        <div class="arcade-monitor" data-arc-monitor>
+          <div class="monitor-bezel" data-arc-bezel>
+            <img data-arc-img src={firstGame.cover} alt={`ภาพปก ${firstGame.title}`} width="960" height="540" fetchpriority="high" />
+            <div class="monitor-reticle" aria-hidden="true"></div>
+            <div class="monitor-scanbeam" aria-hidden="true"></div>
+            <div class="monitor-overlay-top">
+              <span class="mon-tag-p1" data-arc-slot>SLOT #{firstGame.slot} · LOCKED</span>
+              <span class="mon-tag-code" data-arc-code>{firstGame.code}</span>
+            </div>
+            <span class="monitor-combo-pop" data-arc-combo-pop>COMBO x1</span>
+            <div class="monitor-overlay-bottom">
+              <h1 id="arcade-game-title" class="mon-title-th" data-arc-thai>{firstGame.thaiTitle}</h1>
+              <p class="mon-title-en" data-arc-en>{firstGame.title}</p>
+            </div>
+          </div>
+
+          <!-- Live In-Game Screenshot Sub-Strip (click to project onto main 3D monitor!) -->
+          <div class="monitor-shots" data-arc-shots aria-label="ภาพตัวอย่างในเกม">
+            {firstGame.shots.map((src, i) => (
+              <button
+                type="button"
+                class:list={['monitor-shot-btn', { 'is-active': i === 0 }]}
+                data-arc-shot={src}
+                aria-label={`ดูภาพตัวอย่างที่ ${i + 1}`}
+              >
+                <img src={src} alt="" width="240" height="135" loading="lazy" referrerpolicy="no-referrer" />
+              </button>
+            ))}
+          </div>
+
+          <div class="monitor-specs">
+            <div class="spec-box">
+              <small>PATCH VER</small>
+              <strong data-arc-ver>{firstGame.version}</strong>
+              <span class="spec-bar" aria-hidden="true"><i style="width:100%"></i></span>
+            </div>
+            <div class="spec-box">
+              <small>PLATFORM</small>
+              <strong data-arc-build>{firstGame.gameBuild}</strong>
+              <span class="spec-bar" aria-hidden="true"><i style="width:88%"></i></span>
+            </div>
+            <div class="spec-box">
+              <small>RELEASE</small>
+              <strong data-arc-date>{firstGame.date}</strong>
+              <span class="spec-bar" aria-hidden="true"><i style="width:94%"></i></span>
+            </div>
+          </div>
+
+          <p class="monitor-desc" data-arc-desc>{firstGame.description}</p>
+
+          <div class="monitor-tags" data-arc-tags>
+            {firstGame.tags.map(tag => <span>{tag}</span>)}
+          </div>
+
+          <div class="arcade-btn-deck">
+            <a class="arc-push-start" href={firstGame.href} data-arc-start>
+              <span>▶ PRESS START · ดาวน์โหลดม็อด</span>
+              <Icon name="right" size={18} />
+            </a>
+            <button type="button" class="arc-push-random" data-arc-random>
+              <span>⚡ OVERDRIVE RANDOM</span>
+            </button>
+            <button
+              type="button"
+              class="arc-push-fav"
+              data-arc-fav
+              data-favorite={firstGame.id}
+              aria-pressed="false"
+              aria-label={`บันทึก ${firstGame.title}`}
+            >
+              <Icon name="heart" size={18} />
+            </button>
+          </div>
+        </div>
+
+        <!-- PANEL 3: RIGHT INTERACTIVE ROSTER SELECT MATRIX WITH INSTANT TERMINAL FILTER -->
+        <aside class="arcade-roster-panel" aria-label="เลือกเกมจากตู้เกม">
+          <div class="roster-head">
+            <h2 class="roster-title">SELECT YOUR <span>GAME</span></h2>
+            <span class="roster-counter" data-arc-count>{roster.length} TITLES</span>
+          </div>
+
+          <div class="roster-search-box">
+            <span aria-hidden="true">&gt;_</span>
+            <label for="roster-filter-input" class="sr-only">พิมพ์กรองชื่อเกมบนตู้</label>
+            <input id="roster-filter-input" type="search" data-arc-search placeholder="พิมพ์ค้นหาเกมทันที (ไทย / EN)..." autocomplete="off" />
+            <button type="button" class="roster-search-clear" data-arc-search-clear hidden>CLR</button>
+          </div>
+
+          <div class="roster-channels" role="group" aria-label="กรองหมวดเกมบนตู้">
+            <button type="button" class="channel-btn" data-arc-channel="all" aria-pressed="true">
+              <span>ALL</span><small>{roster.length}</small>
+            </button>
+            <button type="button" class="channel-btn" data-arc-channel="new" aria-pressed="false">
+              <span>🔥 NEW</span><small>12</small>
+            </button>
+            {channelGenres.map(g => (
+              <button type="button" class="channel-btn" data-arc-channel={g.id} aria-pressed="false">
+                <span>{g.label}</span><small>{g.count}</small>
+              </button>
+            ))}
+            <button type="button" class="channel-btn" data-arc-channel="saved" aria-pressed="false">
+              <span>♥ SAVED</span><small data-arc-saved-count>0</small>
+            </button>
+          </div>
+
+          <div class="roster-grid" data-arc-grid role="listbox" aria-label="รายชื่อม็อดภาษาไทย">
+            {roster.map((item, i) => (
+              <button
+                type="button"
+                class:list={['roster-tile', { 'is-selected': i === 0 }]}
+                data-arc-tile={item.id}
+                data-genres={item.genres.join(' ')}
+                data-search={item.search}
+                data-is-new={item.isNew ? '1' : '0'}
+                role="option"
+                aria-selected={i === 0 ? 'true' : 'false'}
+              >
+                <span class="roster-tile-slot">#{item.slot}</span>
+                <img src={item.cover} alt="" width="240" height="135" loading={i < 12 ? 'eager' : 'lazy'} />
+                <span class="roster-tile-name">{item.title}</span>
+              </button>
+            ))}
+            <p class="roster-empty" data-arc-empty hidden>ไม่พบเกมที่ตรงเงื่อนไข — ลองล้างคำค้นหรือเปลี่ยนหมวดดูนะ</p>
+          </div>
+
+          <div class="roster-footer">
+            <span class="micro">คลิกพรีวิว · ดับเบิลคลิกเข้าหน้าโหลด</span>
+            <a href={url('mods/')} class="shop-link">คลังเต็ม ({roster.length}) <Icon size={15} /></a>
+          </div>
+        </aside>
+      </div>
     </div>
-    <Billboard mods={featured} total={readyCount} />
-    <div class="awning" aria-hidden="true"></div>
   </section>
 
-  <FinalCountdown mods={mods} />
-
-  <section class="piggy" id="support" aria-labelledby="support-title">
-    <div class="piggy-box" aria-hidden="true"><span class="piggy-slot"></span><span class="coin c-a">฿</span><span class="coin c-b">฿</span><span class="piggy-label">ตู้รับบริจาค</span></div>
-    <div class="piggy-copy">
-      <h2 id="support-title" class="painted-head painted-head--small">ช่วยค่าไฟร้านหน่อย</h2>
-      <p class="hand">ทุกเกมในร้านแปลฟรี ถ้าชอบงานแปล อยากร่วมส่งท้ายอีก {remaining} แผ่นสุดท้ายก่อนปิดร้านที่ {targetTotal} เกม หยอดตู้ได้ตามสะดวก ไม่บังคับจ้า</p>
-    </div>
-    <button class="bb-cta piggy-cta" type="button" data-support-open>หยอดตู้ช่วยร้าน <Icon name="right" size={18} /></button>
-  </section>
-
-  <section class="shop-section" id="featured" aria-labelledby="showing-title">
-    <header class="sign-head"><h2 id="showing-title" class="painted-head">เข้าฉายแล้ว</h2><p class="hand">เรื่องใหม่ล่าสุดของร้าน แปลไทยมาสด ๆ</p><a href={url('mods/?sort=latest')} class="shop-link">ดูโปรแกรมทั้งหมด <Icon size={16} /></a></header>
-    <div class="poster-strip">
-      {showing.map((mod, i) => (
-        <a class="poster" href={modUrl(mod)} style={`--c0:${mod.colors[0]};--c1:${mod.colors[1] || mod.colors[0]};--tilt:${((i * 37) % 5) - 2}deg`}>
-          <span class="poster-art"><img src={cover(mod)} alt="" width="960" height="540" loading="lazy" /></span>
-          <span class="poster-thai">{mod.thaiTitle}</span>
-          <span class="poster-en">{mod.title}</span>
-          <span class="poster-date">{mod.statusText === 'เร็ว ๆ นี้' ? 'เร็ว ๆ นี้ (Coming Soon)' : `เข้าฉาย ${date(mod.date)}`}</span>
+  <!-- INFINITE NEON ARCADE TICKER MARQUEE -->
+  <div class="arcade-ticker" aria-label="อัปเดตล่าสุด">
+    <div class="ticker-track">
+      {[...tickerMods, ...tickerMods].map(item => (
+        <a href={item.href} class="ticker-item">
+          <b>★ NEW</b>
+          <span>{item.thaiTitle} ({item.title})</span>
+          <small>[{item.version}]</small>
         </a>
       ))}
     </div>
-  </section>
+  </div>
 
-  <section class="shop-section shelf-section" aria-labelledby="shelf-title">
-    <header class="sign-head"><h2 id="shelf-title" class="painted-head">ชั้นวางแผ่น</h2><p class="hand">หยิบดูได้ ไม่ว่ากัน — ในร้านมี {mods.length} แผ่น</p><a href={url('mods/')} class="shop-link">เดินดูทั้งร้าน <Icon size={16} /></a></header>
-    <div class="case-grid">{shelf.map((mod, index) => <ModCard mod={mod} index={index} />)}</div>
-  </section>
+  <!-- LOWER CONTROL DECK: SCOREBOARD + COMMAND MOVE-LIST + OPERATOR -->
+  <div class="control-deck-section">
+    <section class="scoreboard-grid" aria-label="สถิติตู้เกมและสนับสนุน">
+      <div class="score-panel">
+        <span class="micro">HIGH SCORE // ARCHIVE</span>
+        <strong class="score-num">{String(readyCount).padStart(4, '0')}<span>+ ROMS</span></strong>
+        <p class="score-sub">อัปเดตล่าสุด {date(mods[0].date)} · {channelGenres.length} หมวดแนวเกม</p>
+      </div>
 
-  <section class="shop-section notice-board" id="guide" aria-labelledby="guide-title">
-    <header class="sign-head"><h2 id="guide-title" class="painted-head">กฎของร้าน</h2><p class="hand">อ่านก่อนลงม็อดนะ เจ้าของร้านเตือนแล้ว</p></header>
-    <ol class="notices">
-      <li class="notice"><span class="notice-no">ข้อ 1</span><h3>เลือกแผ่นให้ตรงเครื่อง</h3><p>ดูให้ดีว่าม็อดรองรับเกมรุ่นไหน Steam หรือแพลตฟอร์มอื่น แล้วค่อยกดโหลดจากหน้าต้นทาง</p></li>
-      <li class="notice"><span class="notice-no">ข้อ 2</span><h3>สำรองเซฟก่อนลง</h3><p>ก๊อปไฟล์เกมกับเซฟเก็บไว้ก่อนทุกครั้ง แล้วลงตามวิธีของแต่ละเกม ไม่งั้นอย่าหาว่าร้านไม่เตือน!</p></li>
-      <li class="notice"><span class="notice-no">ข้อ 3</span><h3>เจอบั๊ก บอกร้านได้</h3><p>เล่นแล้วเจอปัญหา แจ้งชื่อเกม เวอร์ชันม็อด และแคปหน้าจอมาที่เพจ เจ้าของร้านจะรีบดูให้</p></li>
-    </ol>
-  </section>
+      <div class="score-panel score-panel--live">
+        <VisitorStats />
+      </div>
 
-  <section class="shop-section owner" id="about" aria-labelledby="owner-title">
-    <figure class="polaroid"><img src={url('assets/brand.webp')} width="200" height="200" alt="โลโก้มีเกมก็แปล" loading="lazy" /><figcaption>เจ้าของร้าน</figcaption></figure>
-    <div class="owner-letter">
-      <h2 id="owner-title" class="painted-head painted-head--small">จากเจ้าของร้าน</h2>
-      <p>เกมดี ๆ มันพาเราไปได้ไกล แต่ถ้าอ่านรู้เรื่องด้วย มันจะพาเราไปได้ลึกกว่าเดิมเยอะ ร้านนี้เลยตั้งใจแปลทุกบทสนทนาให้เป็นภาษาไทยที่อ่านแล้วรู้สึกตาม ไม่ใช่แค่อ่านออก และในโค้งสุดท้ายก่อนที่ร้านจะปิดตัวลงเมื่อครบ {targetTotal} เกม ขอบคุณทุกคนที่แวะมาหยิบแผ่นและร่วมเดินทางไปด้วยกันจนถึงบทสุดท้ายครับ</p>
-      <p class="hand owner-sign">— มีเกมก็แปล By.Stamp Nattakit</p>
-      <a href="https://www.facebook.com/profile.php?id=61593924362608" target="_blank" rel="noopener noreferrer" class="shop-link">ทักมาคุยที่เพจ <Icon size={16} /></a>
-    </div>
-  </section>
+      <div class="score-panel score-panel--coin" id="support">
+        <div>
+          <span class="micro">INSERT COIN // REACTOR SUPPORT</span>
+          <p class="score-sub">ทุกม็อดเล่นฟรี 100% หยอดเหรียญช่วยค่าไฟ/ค่ากาแฟผู้แปลได้ตามสะดวก</p>
+        </div>
+        <button type="button" class="bb-cta" data-support-open>🪙 หยอดเหรียญสนับสนุน</button>
+      </div>
+    </section>
 
+    <section class="lower-split" id="guide" aria-label="วิธีติดตั้งและข้อมูลผู้แปล">
+      <div class="movelist-card">
+        <div>
+          <span class="panel-kicker">COMMAND LIST // HOW TO PLAY</span>
+          <h2 class="panel-heading">3 คอมโบเตรียมพร้อมก่อนลงม็อด</h2>
+        </div>
+        <ol class="movelist">
+          <li>
+            <span class="move-btn-icon" aria-hidden="true">A</span>
+            <div>
+              <span class="move-combo-seq"><em>↓</em> <em>↘</em> <em>→</em> + CHECK BUILD</span>
+              <h3>เช็กเวอร์ชันและแพลตฟอร์มให้ตรง</h3>
+              <p>ดูรุ่นเกมที่รองรับ (เช่น Steam หรือแพลตฟอร์มอื่น) ในหน้าเกม แล้วโหลดจากลิงก์ต้นทางที่ยืนยันแล้ว</p>
+            </div>
+          </li>
+          <li>
+            <span class="move-btn-icon" aria-hidden="true">B</span>
+            <div>
+              <span class="move-combo-seq"><em>←</em> <em>↙</em> <em>↓</em> + BACKUP</span>
+              <h3>สำรองไฟล์เกมและเซฟก่อนลงเสมอ</h3>
+              <p>ก๊อปไฟล์ต้นฉบับและเซฟเก็บไว้ก่อนทุกครั้ง แล้วทำตามขั้นตอนติดตั้งเฉพาะของเกมนั้น</p>
+            </div>
+          </li>
+          <li>
+            <span class="move-btn-icon" aria-hidden="true">C</span>
+            <div>
+              <span class="move-combo-seq"><em>→</em> <em>↓</em> <em>↘</em> + REPORT</span>
+              <h3>เจอบั๊กหรือข้อความเพี้ยน ส่งสัญญาณมาได้</h3>
+              <p>แจ้งชื่อเกม เวอร์ชันม็อด พร้อมภาพหน้าจอมาที่เพจได้เลย ผู้แปลพร้อมตรวจสอบให้ครับ</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="operator-card" id="about">
+        <div>
+          <span class="panel-kicker">PLAYER 1 // CABINET OPERATOR</span>
+          <h2 class="panel-heading">จากใจผู้แปล — มีเกมก็แปล</h2>
+        </div>
+        <div class="operator-top">
+          <img src={url('assets/brand.webp')} width="148" height="148" alt="โลโก้มีเกมก็แปล" loading="lazy" />
+          <div>
+            <p class="operator-sign">By.Stamp Nattakit</p>
+            <p class="score-sub">ผู้ดูแลตู้เกมและแปลม็อดภาษาไทย</p>
+          </div>
+        </div>
+        <p class="operator-bio">
+          เกมดี ๆ พาเราออกเดินทางไปได้ไกล แต่ถ้าได้อ่านเนื้อเรื่องเป็นภาษาไทยที่ลื่นไหลและเข้าถึงอารมณ์ มันจะพาเราอินไปได้ลึกกว่าเดิมอีกหลายเท่า ที่นี่จึงตั้งใจแปลทุกบทสนทนาด้วยความใส่ใจ เพื่อให้เกมเมอร์ไทยได้สนุกกับโลกของเกมเหล่านี้อย่างเต็มอิ่มครับ
+        </p>
+        <div>
+          <a href="https://www.facebook.com/profile.php?id=61593924362608" target="_blank" rel="noopener noreferrer" class="shop-link">เชื่อมต่อเพจ Facebook ↗</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>import '../scripts/arcade-cabinet';</script>
 </BaseLayout>
