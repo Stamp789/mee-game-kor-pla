@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Billboard from '../components/Billboard.astro';
+import VisitorStats from '../components/VisitorStats.astro';
 import FinalCountdown from '../components/FinalCountdown.astro';
 import ModCard from '../components/ModCard.astro';
 import Icon from '../components/Icon.astro';
@@ -19,6 +20,7 @@ const shelf = mods.slice(0, 8);
       <h1 id="shop-title" class="neon-main">มีเกมก็แป<span class="neon-flicker-char">ล</span></h1>
       <p class="neon-sub"><span>ร้านเกมหน้าปากซอย</span><i>•</i><span>{readyCount}/{targetTotal} แผ่น</span><i>•</i><span>คืนสุดท้ายก่อนปิดร้าน</span></p>
     </div>
+    <VisitorStats />
     <div class="street-farewell-banner">
       <a href="#final-countdown" class="street-farewell-pill">
         <span>🕯️ ประกาศแจ้งปิดร้านถาวรเมื่อครบ {targetTotal} เกม</span>
